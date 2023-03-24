@@ -36,29 +36,28 @@ let private downloadUrl (uri: Uri) =
 
 let refresh =
     async {
-        let baseUrl = "https://mui.com"
+        let baseUrl = "https://v5.mui.com"
 
         Directory.Delete(cacheFolder, true)
 
         let! testApiPage = ComponentApiPage.AsyncLoad(baseUrl + "/material-ui/api/app-bar")
 
         let apiPageUrls =
-            testApiPage.Html.CssSelect("nav ul li").[2]
-                .CssSelect("ul li")
+            (testApiPage.Html.CssSelect("nav ul li")[2]).CssSelect("ul li")
             |> List.choose (fun menuItem ->
                 let links = menuItem.CssSelect("a")
 
                 if List.isEmpty links then
                     None
                 else
-                    let relUrl = links.[0].AttributeValue("href")
+                    let relUrl = links[0].AttributeValue("href")
                     baseUrl + relUrl |> Uri |> Some)
 
         let datePickersIndexUrlString = baseUrl + "/x/api/date-pickers/index"
         let! datePickersApiPage = MuiXDatePickersApiIndex.AsyncLoad(datePickersIndexUrlString)
 
         let datePickersApiUrls =
-            let anchors = datePickersApiPage.Lists.Components.Html.CssSelect("li a")
+            let anchors = datePickersApiPage.Html.CssSelect("li a")
 
             [ yield Uri(datePickersIndexUrlString)
               for a in anchors do

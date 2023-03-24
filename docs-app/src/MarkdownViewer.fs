@@ -1,4 +1,4 @@
-﻿module MarkdonViewer
+﻿module MarkdownViewer
 
 #nowarn "44" // Supress "deprecated" warnings, caused by `Feliz.Markdown` package
 
@@ -84,7 +84,7 @@ let MarkdownLoaderView (state: State) dispatch =
             | _ -> Html.none
         ), [| state |]
     )
-    
+
     match state with
     | Initial -> Html.none
     | Loading ->

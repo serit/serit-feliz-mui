@@ -19,23 +19,26 @@ let writeMuiComponentsApiFiles
 
 [<EntryPoint>]
 let main argv =
-    if argv |> Array.contains "--refresh" then
-        HtmlCache.refresh |> Async.RunSynchronously
-    
-    let api = ApiParser.parseApi ()
-    do api |> writeMuiComponentsApiFiles [] @"../../../../Feliz.MaterialUI"
+    async {
+        if argv |> Array.contains "--refresh" then
+            do! HtmlCache.refresh
 
-    let datePickersCommunityApi = ApiParser.parseDatePickersApi false
-    do datePickersCommunityApi
-        |> writeMuiComponentsApiFiles ["open Feliz.MaterialUI"] @"../../../../Feliz.MuiX.DatePickers"
+        let api = ApiParser.parseApi ()
+        do api |> writeMuiComponentsApiFiles [] @"../../../../Feliz.MaterialUI"
 
-    let datePickersProApi = ApiParser.parseDatePickersApi true
-    do datePickersProApi
-        |> writeMuiComponentsApiFiles ["open Feliz.MaterialUI"] @"../../../../Feliz.MuiX.DatePickersPro"
+        let datePickersCommunityApi = ApiParser.parseDatePickersApi false
+        do datePickersCommunityApi
+            |> writeMuiComponentsApiFiles ["open Feliz.MaterialUI"] @"../../../../Feliz.MuiX.DatePickers"
 
-    let localization = LocalizationParser.parse ()
-    File.WriteAllText(@"../../../../Feliz.MaterialUI/Localization.fs", Render.localizationDocument localization)
+        let datePickersProApi = ApiParser.parseDatePickersApi true
+        do datePickersProApi
+            |> writeMuiComponentsApiFiles ["open Feliz.MaterialUI"] @"../../../../Feliz.MuiX.DatePickersPro"
 
-    let icons = MaterialIconsParser.parseIcons()
-    File.WriteAllText(@"../../../../Feliz.MaterialUI.Icons/MaterialIcons.fs", Render.materialIconsDocument icons)
-    0
+        let localization = LocalizationParser.parse ()
+        File.WriteAllText(@"../../../../Feliz.MaterialUI/Localization.fs", Render.localizationDocument localization)
+
+        let icons = MaterialIconsParser.parseIcons()
+        File.WriteAllText(@"../../../../Feliz.MaterialUI.Icons/MaterialIcons.fs", Render.materialIconsDocument icons)
+        return 0
+    }
+    |> Async.RunSynchronously

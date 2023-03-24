@@ -12,7 +12,6 @@ open Elmish.React
 open Elmish.Debug
 open Elmish.HMR
 
-
 open Fable.Core.JsInterop
 open Fable.Core.DynamicExtensions
 open Browser.Dom

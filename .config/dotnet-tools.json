@@ -2,14 +2,8 @@
   "version": 1,
   "isRoot": true,
   "tools": {
-    "paket": {
-      "version": "7.1.5",
-      "commands": [
-        "paket"
-      ]
-    },
     "femto": {
-      "version": "0.15.0",
+      "version": "0.17.1",
       "commands": [
         "femto"
       ]
@@ -21,7 +15,7 @@
       ]
     },
     "fable": {
-      "version": "4.0.0-theta-018",
+      "version": "3.7.20",
       "commands": [
         "fable"
       ]

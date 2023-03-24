@@ -105,30 +105,22 @@ Target.create "RegenerateFromCache" (fun _ ->
     |> getExitCode
     |> failIfNonZero)
 
-Target.create "Pack" (fun _ ->
-    DotnetExecFromRoot "paket" "pack dist"
-    |> getExitCode
-    |> failIfNonZero)
 
 Target.create "Docs:NpmInstall" (fun _ ->
-    Pnpm.install (fun c -> { c with WorkingDirectory = docsAppDirPath }))
+    Npm.install (fun c -> { c with WorkingDirectory = docsAppDirPath }))
 
 Target.create "Docs:Run" (fun _ ->
-    Pnpm.exec "start" (fun c -> { c with WorkingDirectory = docsAppDirPath }))
+    Npm.exec "start" (fun c -> { c with WorkingDirectory = docsAppDirPath }))
 
 Target.create "Docs:Build" (fun _ ->
-    Pnpm.run "build" (fun c -> { c with WorkingDirectory = docsAppDirPath }))
+    Npm.run "build" (fun c -> { c with WorkingDirectory = docsAppDirPath }))
 
 Target.create "Docs:Publish" (fun _ ->
     Shell.Exec("node", "publish.js", docsAppDirPath)
     |> failIfNonZero)
 
 Target.create "UpdatePackages" (fun _ ->
-    DotnetExecFromRoot "paket" "update"
-    |> getExitCode
-    |> failIfNonZero
-
-    Pnpm.exec "up" (fun c -> { c with WorkingDirectory = docsAppDirPath })
+    Npm.exec "up" (fun c -> { c with WorkingDirectory = docsAppDirPath })
 
     DotnetExecFromRoot "femto" $"--resolve {docsAppSrcDirPath}"
     |> getExitCode
@@ -220,13 +212,13 @@ Target.create "CiBuild" ignore
 open Fake.Core.TargetOperators
 
 let dependencies = [
-    "CleanLibsOnly" ==> "DotNetRestore" ==> "Build" ==> "Pack"
+    "CleanLibsOnly" ==> "DotNetRestore" ==> "Build" //  ==> "Pack"
 
     "Build" ==> "RegenerateFromLive"
 
     "Build" ==> "RegenerateFromCache"
 
-    "Build" ==> "Pack"
+    // "Build" ==> "Pack"
 
     "UpdateFemtoVersionMetadata"
         ==> "UpdatePackages"
@@ -245,7 +237,7 @@ let dependencies = [
 
     "Docs:Build" ==> "Docs:Publish"
 
-    "Pack" ==> "CiBuild"
+    // "Pack" ==> "CiBuild"
 
     "Docs:Build" ==> "CiBuild"
 ]

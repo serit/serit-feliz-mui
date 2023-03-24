@@ -7,7 +7,7 @@ open Browser.Dom
 open Feliz
 open Feliz.MaterialUI
 open Feliz.Router
-open MarkdonViewer
+open MarkdownViewer
 
 module MuiIcons = Feliz.MaterialUI.Icons
 
@@ -293,7 +293,7 @@ let Drawer model dispatch =
                 ]
             ]
         ]
-    
+
     Mui.drawer [
         //drawer.classes.root c.drawer
         //drawer.classes.paper c.drawerPaper
@@ -394,7 +394,7 @@ let AppView model dispatch =
                                     Toolbar model dispatch
                                 ]
                             ]
-                            
+
                             Mui.box [
                                 box.component' "nav"
                                 box.sx [

@@ -9,7 +9,19 @@
     <Compile Include="Build.fs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="paket.references" />
+    <PackageReference Update="Microsoft.Build.Framework">
+      <Version>17.3.2</Version>
+    </PackageReference>
+    <PackageReference Update="Microsoft.Build.Utilities.Core">
+      <Version>17.3.2</Version>
+    </PackageReference>
+    <PackageReference Update="Microsoft.NET.StringTools">
+      <Version>17.3.2</Version>
+    </PackageReference>
+    <PackageReference Include="FAKE.Core" Version="5.16.0" />
+    <PackageReference Include="Fake.Core.Target" Version="6.0.0" />
+    <PackageReference Include="Fake.Core.Xml" Version="6.0.0" />
+    <PackageReference Include="Fake.DotNet.Cli" Version="6.0.0" />
+    <PackageReference Include="Fake.JavaScript.Npm" Version="6.0.0" />
   </ItemGroup>
-  <Import Project="..\.paket\Paket.Restore.targets" />
 </Project>

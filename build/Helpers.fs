@@ -7,12 +7,12 @@ open Fake.IO
 open Fake.JavaScript
 open Fake.Testing.Common
 
-module Pnpm =
+module Npm =
 
      /// The Npm parameter type
-    type PnpmParams = 
+    type NpmParams =
         { Src: string
-          PnpmFilePath: string
+          NpmFilePath: string
           WorkingDirectory: string
           Timeout: TimeSpan }
 
@@ -30,15 +30,15 @@ module Pnpm =
         | Test
         | Custom of string
 
-    let pnpmFileName =
-        ProcessUtils.tryFindFileOnPath "pnpm"
+    let npmFileName =
+        ProcessUtils.tryFindFileOnPath "npm"
         |> Option.defaultWith (fun () ->
-            invalidOp "Couldn't find pnpm in Path"
+            invalidOp "Couldn't find npm in Path"
         )
-    
-    let defaultPnpmParams : PnpmParams = 
+
+    let defaultNpmParams : NpmParams =
         { Src = ""
-          PnpmFilePath = pnpmFileName
+          NpmFilePath = npmFileName
           WorkingDirectory = "."
           Timeout = TimeSpan.MaxValue }
 
@@ -47,7 +47,7 @@ module Pnpm =
         | Forced -> " --force"
 
     let private parse = function
-        | Install installArgs -> sprintf "install %s" (installArgs |> parseInstallArgs)
+        | Install installArgs -> sprintf "install%s" (installArgs |> parseInstallArgs)
         | Run str -> sprintf "run %s" str
         | RunSilent str -> sprintf "run --silent %s" str
         | RunTest str -> sprintf "run --silent %s" str
@@ -55,15 +55,15 @@ module Pnpm =
         | Test -> "test --silent"
 
      /// Runs the given process and returns the process result.
-    let private execute (pnpmParams: PnpmParams) command =
+    let private execute (npmParams: NpmParams) command =
         let mutable result = None
-        let pnpmPath = Path.GetFullPath(pnpmParams.PnpmFilePath)
+        let npmPath = Path.GetFullPath(npmParams.NpmFilePath)
         let args = command |> parse
-        try 
+        try
             let procResult =
-                CreateProcess.fromRawCommand pnpmPath [args]
-                |> CreateProcess.withWorkingDirectory pnpmParams.WorkingDirectory
-                |> CreateProcess.withTimeout pnpmParams.Timeout
+                CreateProcess.fromRawCommand npmPath [args]
+                |> CreateProcess.withWorkingDirectory npmParams.WorkingDirectory
+                |> CreateProcess.withTimeout npmParams.Timeout
                 |> Proc.run
 
             let exitCode = procResult.ExitCode
@@ -80,9 +80,9 @@ module Pnpm =
             | Test -> raise (FailedTestsException("Test(s) Failed"))
             | _ -> failwith msg
 
-    let private npm setParams = defaultPnpmParams |> setParams |> execute
+    let private npm setParams = defaultNpmParams |> setParams |> execute
 
-    let install setParams = npm setParams <| Install Standard 
+    let install setParams = npm setParams <| Install Standard
 
     let exec command setParams = npm setParams <| Custom command
 

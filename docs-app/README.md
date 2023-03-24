@@ -3,27 +3,29 @@
 
 ## Development
 
-Before doing anything, start with installing npm dependencies using `pnpm install` or `npm install` command depending on the used package manager ([pnpm](https://pnpm.io) or [npm](https://www.npmjs.com/package/npm)).
+Before doing anything, start with installing npm dependencies using `npm
+install` command depending on the used package manager
+[npm](https://www.npmjs.com/package/npm)).
 
 Then to start development mode with hot module reloading, run:
-```bash
-pnpm start
-```
-or
+
+
 ```bash
 npm start
 ```
-This will start the development server after compiling the project, once it is finished, navigate to [http://localhost:48080](http://localhost:48080) to view the application .
+
+This will start the development server after compiling the project, once it is
+finished, navigate to [http://localhost:48080](http://localhost:48080) to view
+the application .
 
 To build the application and make ready for production:
-```bash
-pnpm run build
-```
-or
+
 ```bash
 npm run build
 ```
-This command builds the application and puts the generated files into the `deploy` directory (can be overwritten in webpack.config.js).
+
+This command builds the application and puts the generated files into the
+`deploy` directory (can be overwritten in webpack.config.js).
 
 <!--### Tests
 
@@ -43,10 +45,6 @@ Publishing
 
 To publish, run this command:
 
-```bash
-pnpm run build && node publish.js
-```
-or
 ```bash
 npm run build && node publish.js
 ```

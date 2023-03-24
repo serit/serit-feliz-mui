@@ -1495,7 +1495,9 @@ let parseComponent
     let html = page.Html
 
     let importDefaultMatchesOpt =
-        Regex.Matches(html.CssSelect("pre").[0].InnerText(), "import ?({.+?}) ?from ?'(.+?)'")
+        let preHtml = html.CssSelect("pre")[0]
+        let preHtmlInnerText = preHtml.InnerText()
+        Regex.Matches(preHtmlInnerText, "import ?({.+?}) ?from ?'(.+?)'")
         |> Seq.tryFind (fun m -> m.Groups[2].Value |> importMatchFilter)
 
     match importDefaultMatchesOpt with
@@ -1521,13 +1523,15 @@ let parseComponent
                 matches.Groups.[1].Value |> String.lowerFirst, Some matches.Groups.[1].Value
 
         let noteNodes1 =
-            html.CssSelect(".markdown-body").[0].Elements()
+            let markdownBody = html.CssSelect(".markdown-body")[0]
+            markdownBody.Elements()
             |> List.skipWhile (fun n -> n.Name() <> "table")
             |> List.trySkip 1
             |> List.takeWhile (fun n -> n.Name() = "p")
 
         let noteNodes2 =
-            html.CssSelect(".markdown-body").[0].Elements()
+            let markdownBody = html.CssSelect(".markdown-body")[0]
+            markdownBody.Elements()
             |> List.skipWhile (fun n -> n.Name() <> "h2" || n.InnerText() <> "Notes")
             |> List.trySkip 1
             |> List.takeWhile (fun n -> n.Name() = "p")
@@ -1560,7 +1564,7 @@ let parseComponent
         let props =
             page.Tables.Props.Rows
             |> Array.mapi (fun i r ->
-                let rowHtml = page.Tables.Props.Html.CssSelect("tbody > tr").[i]
+                let rowHtml = page.Tables.Props.Html.CssSelect("tbody > tr")[i]
                 parseProp compMethodName r rowHtml)
 
         let props =
@@ -1679,7 +1683,7 @@ let parseComponent
             let rowsAndHtml =
                 try
                     page.Tables.CSS.Rows
-                    |> Array.mapi (fun i r -> r, page.Tables.CSS.Html.CssSelect("tbody > tr").[i])
+                    |> Array.mapi (fun i r -> r, page.Tables.CSS.Html.CssSelect("tbody > tr")[i])
                     |> Array.toList
                 with
                 | :? KeyNotFoundException -> []
@@ -1760,7 +1764,7 @@ let parseApi () =
     let api =
         ComponentApi.create "Feliz.MaterialUI" "Mui"
         |> ComponentApi.setComponentsPrelude [
-            
+
         ]
         |> ComponentApi.setPropsPrelude [
             "[<Erase>]"
@@ -1803,7 +1807,7 @@ let parseDatePickersApi (isPro: bool) =
                     if isPro then s.Contains "-pro"
                     else not (s.Contains "-pro"))
                 (fun () ->
-                    printfn "Import match not found." 
+                    printfn "Import match not found."
                     None))
         |> Array.toList
 
@@ -1830,14 +1834,14 @@ let parseDatePickersApi (isPro: bool) =
             ""
             Render.indent 1 "static member inline renderElementCallback (renderer: #seq<IReactProperty> -> ReactElement): Func<'Props, ReactElement> ="
             Render.indent 2   "let outputCallback (propsObj: 'Props)  ="
-            Render.indent 3     "let propsArray = JS.Constructors.Object.entries propsObj"
+            Render.indent 3     "let propsArray = JS.Constructors.Object.keys propsObj"
             Render.indent 3     "renderer (!!propsArray)"
             Render.indent 2   "Func<'Props, ReactElement> outputCallback"
             ""
             Render.indent 1 "static member inline renderElementCallback2 (renderer: #seq<IReactProperty> -> #seq<IReactProperty> -> ReactElement): Func<'Props, 'Props, ReactElement> ="
             Render.indent 2   "let outputCallback (propsObj1: 'Props) (propsObj2: 'Props)  ="
-            Render.indent 3     "let propsArray1 = JS.Constructors.Object.entries propsObj1"
-            Render.indent 3     "let propsArray2 = JS.Constructors.Object.entries propsObj2"
+            Render.indent 3     "let propsArray1 = JS.Constructors.Object.keys propsObj1"
+            Render.indent 3     "let propsArray2 = JS.Constructors.Object.keys propsObj2"
             Render.indent 3     "renderer (!!propsArray1) (!!propsArray2)"
             Render.indent 2   "Func<_, _, _> outputCallback"
         ]

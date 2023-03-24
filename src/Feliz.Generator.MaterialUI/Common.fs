@@ -5,16 +5,17 @@ open FSharp.Data
 open ReverseMarkdown
 open Domain
 
-type ComponentApiPage = HtmlProvider<"cache/material-ui/api/app-bar.html">
+type ComponentApiPage = HtmlProvider<"https://mui.com/material-ui/api/app-bar/">
 
-type LocalizationPage = HtmlProvider<"cache/material-ui/guides/localization.html">
+type LocalizationPage = HtmlProvider<"https://mui.com/material-ui/guides/localization/">
 
-type MuiXDatePickersApiIndex = HtmlProvider<"cache/x/api/date-pickers/index.html">
+type MuiXDatePickersApiIndex = HtmlProvider<"https://mui.com/x/api/date-pickers/">
 
-//type SystemPropertiesApi = HtmlProvider<"https://mui.com/system/properties">
+// type SystemPropertiesApi = HtmlProvider<"https://mui.com/system/properties">
 
-//type MaterialIconsPage = HtmlProvider<"https://mui.com/material-ui/material-icons/">
-type MaterialIconsPage = HtmlProvider<"cache/material-ui/material-icons.html">
+type MaterialIconsPage = HtmlProvider<"https://mui.com/material-ui/material-icons/">
+
+// type MaterialIconsPage = HtmlProvider<"cache/material-ui/material-icons.html">
 
 let kebabCaseToCamelCase (s: string) =
     let pieces = s.Split("-")
@@ -248,7 +249,7 @@ module RegularPropOverload =
         |> createConfigObjectLike
 
 
-    /// Overload with an optional parameter for each of the default MUI breakpoints: "xs", "sm", "md", "lg", "xl". 
+    /// Overload with an optional parameter for each of the default MUI breakpoints: "xs", "sm", "md", "lg", "xl".
     let createWithMuiBreakpoints (breakpointPropType: ParamTypeSignature) =
         let breakpoints = ["xs"; "sm"; "md"; "lg"; "xl"]
         createWithBreakpoints breakpoints breakpointPropType
