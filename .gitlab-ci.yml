@@ -1,0 +1,9 @@
+variables:
+  DEPLOY_NAME: Serit.Feliz.MaterialUI
+  DEPLOY_NAMESPACE: default
+  SKIP_TESTS: "true"
+
+include:
+  - project: serit/gitlab-ci
+    ref: gitops
+    file: DotnetPackage.gitlab-ci.yml
