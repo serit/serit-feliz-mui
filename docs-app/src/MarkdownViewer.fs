@@ -2,6 +2,7 @@
 
 #nowarn "44" // Supress "deprecated" warnings, caused by `Feliz.Markdown` package
 
+open Browser
 open Elmish
 open Fable.Core.JsInterop
 open Fable.React
@@ -78,6 +79,7 @@ let MarkdownLoaderView (state: State) dispatch =
             | Loaded (Ok (path, _)) ->
                 if props.language = "sample" then
                     let path = path.[0 .. path.Length - 2] @ [ props.value ]
+                    console.log $"Viewing path: {path}"
                     SampleViewer path
                 else
                     CommonViews.Code props.language props.value
@@ -127,22 +129,21 @@ let MarkdownLoaderView (state: State) dispatch =
             ]
             Markdown.markdown [
                 markdown.source content
-                markdown.escapeHtml false
-                markdown.renderers [
-                    markdown.renderers.paragraph (fun props ->
+                markdown.components [
+                    markdown.components.p (fun props ->
                         Mui.typography [
                             typography.paragraph true
                             typography.children props.children
                         ])
-                    markdown.renderers.link (fun props ->
+                    markdown.components.linkReference (fun props ->
                         Mui.link [
                             prop.href props.href
                             link.children props.children
                         ])
 
-                    markdown.renderers.code markdownCodeRender
+                    markdown.components.code markdownCodeRender
 
-                    markdown.renderers.heading (fun props ->
+                    markdown.components.h1 (fun props ->
                         Mui.typography [
                             match props.level with
                             | 1 -> typography.variant.h1

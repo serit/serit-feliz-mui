@@ -165,8 +165,6 @@ module classesProps =
       static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
       /// Styles applied to the root element if `fullWidth={true}`.
       static member inline fullWidth(className: string) : IReactProperty = unbox ("classes.fullWidth", className)
-      /// State class applied to the root element if the listbox is displayed.
-      static member inline expanded(className: string) : IReactProperty = unbox ("classes.expanded", className)
       /// State class applied to the root element if focused.
       static member inline focused(className: string) : IReactProperty = unbox ("classes.focused", className)
       /// Styles applied to the tag elements, e.g. the chips.
@@ -1845,12 +1843,10 @@ module classesProps =
     /// Override or extend the styles applied to the component.
     [<Erase>]
     type classes =
-      /// Class name applied to the root element.
+      /// Styles applied to the root element.
       static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
-      /// Class name applied to the root element if the `Modal` has exited.
+      /// Styles applied to the root element if the `Modal` has exited.
       static member inline hidden(className: string) : IReactProperty = unbox ("classes.hidden", className)
-      /// Class name applied to the backdrop element.
-      static member inline backdrop(className: string) : IReactProperty = unbox ("classes.backdrop", className)
   
   
   module nativeSelect =

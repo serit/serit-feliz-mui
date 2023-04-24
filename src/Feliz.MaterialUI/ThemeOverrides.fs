@@ -156,8 +156,6 @@ module themeOverrides =
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAutocomplete.styleOverrides.root", createObj !!styles)
         /// Styles applied to the root element if `fullWidth={true}`.
         static member inline fullWidth(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAutocomplete.styleOverrides.fullWidth", createObj !!styles)
-        /// State class applied to the root element if the listbox is displayed.
-        static member inline expanded(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAutocomplete.styleOverrides.expanded", createObj !!styles)
         /// State class applied to the root element if focused.
         static member inline focused(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAutocomplete.styleOverrides.focused", createObj !!styles)
         /// Styles applied to the tag elements, e.g. the chips.
@@ -1667,12 +1665,10 @@ module themeOverrides =
       type muiModal =
         /// Allows to create new variants for Material UI components. These new variants can specify what styles the component should have when that specific variant prop value is applied.
         static member inline variants([<ParamArray>] values: {| props: #seq<IReactProperty>; style: #seq<IStyleAttribute> |} []) : IThemeProp = theme.componentVariants("MuiModal", !!values)
-        /// Class name applied to the root element.
+        /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiModal.styleOverrides.root", createObj !!styles)
-        /// Class name applied to the root element if the `Modal` has exited.
+        /// Styles applied to the root element if the `Modal` has exited.
         static member inline hidden(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiModal.styleOverrides.hidden", createObj !!styles)
-        /// Class name applied to the backdrop element.
-        static member inline backdrop(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiModal.styleOverrides.backdrop", createObj !!styles)
 
       [<Erase>]
       type muiNativeSelect =

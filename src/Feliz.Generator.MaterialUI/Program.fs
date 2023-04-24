@@ -20,6 +20,8 @@ let writeMuiComponentsApiFiles
 [<EntryPoint>]
 let main argv =
     async {
+        Array.iter (printfn "%s") argv
+
         if argv |> Array.contains "--refresh" then
             do! HtmlCache.refresh
 

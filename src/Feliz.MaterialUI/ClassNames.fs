@@ -138,8 +138,6 @@ type [<Erase>] autocomplete =
   static member inline root : string = ".MuiAutocomplete-root"
   /// Styles applied to the root element if `fullWidth={true}`.
   static member inline fullWidth : string = ".MuiAutocomplete-fullWidth"
-  /// State class applied to the root element if the listbox is displayed.
-  static member inline expanded : string = ".Mui-expanded"
   /// State class applied to the root element if focused.
   static member inline focused : string = ".Mui-focused"
   /// Styles applied to the tag elements, e.g. the chips.
@@ -1188,7 +1186,7 @@ type [<Erase>] inputBase =
   /// Styles applied to the root element if `hiddenLabel={true}`.
   static member inline hiddenLabel : string = ".MuiInputBase-hiddenLabel"
   /// State class applied to the root element if `readOnly={true}`.
-  static member inline readOnly : string = ".Mui-readOnly"
+  static member inline readOnly : string = ".MuiInputBase-readOnly"
   /// Styles applied to the input element.
   static member inline input : string = ".MuiInputBase-input"
   /// Styles applied to the input element if `size="small"`.
@@ -1587,12 +1585,10 @@ type [<Erase>] mobileStepper =
 
 type [<Erase>] modal =
 
-  /// Class name applied to the root element.
+  /// Styles applied to the root element.
   static member inline root : string = ".MuiModal-root"
-  /// Class name applied to the root element if the `Modal` has exited.
+  /// Styles applied to the root element if the `Modal` has exited.
   static member inline hidden : string = ".MuiModal-hidden"
-  /// Class name applied to the backdrop element.
-  static member inline backdrop : string = ".MuiModal-backdrop"
 
 
 type [<Erase>] nativeSelect =
@@ -1791,7 +1787,7 @@ type [<Erase>] rating =
   /// Styles applied to the root element if `size="large"`.
   static member inline sizeLarge : string = ".MuiRating-sizeLarge"
   /// Styles applied to the root element if `readOnly={true}`.
-  static member inline readOnly : string = ".Mui-readOnly"
+  static member inline readOnly : string = ".MuiRating-readOnly"
   /// State class applied to the root element if `disabled={true}`.
   static member inline disabled : string = ".Mui-disabled"
   /// State class applied to the root element if keyboard focused.

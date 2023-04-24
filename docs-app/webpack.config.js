@@ -20,7 +20,7 @@ var CONFIG = {
     cssEntry: "./sass/main.sass",
     outputDir: "./deploy",
     assetsDir: "./public",
-    devServerPort: 48080,
+    devServerPort: 8080,
     // When using webpack-dev-server, you may need to redirect some calls
     // to a external API server. See https://webpack.js.org/configuration/dev-server/#devserver-proxy
     devServerProxy: undefined,
@@ -57,7 +57,7 @@ module.exports = function (env, arg) {
     const isProduction = mode === 'production';
 
     console.log(`Bundling for ${env.test ? 'test' : 'run'} - ${mode} ...`);
-    
+
     return {
         // In development, bundle styles together with the code so they can also
         // trigger hot reloads. In production, put them in a separate CSS file.
@@ -105,23 +105,21 @@ module.exports = function (env, arg) {
                 }),
             ])
             : commonPlugins.concat([
-                new webpack.HotModuleReplacementPlugin(),
             ]),
         resolve: {
             // See https://github.com/fable-compiler/Fable/issues/1490
             symlinks: false,
             modules: [resolve("./node_modules")],
-            fallback: {"path": require.resolve("path-browserify") }
+            fallback: {"path": require.resolve("path-browserify")}
         },
         // Configuration for webpack-dev-server
         devServer: {
             static: {
+                publicPath: '/',
                 directory: resolve(CONFIG.assetsDir),
-                publicPath: '/'
             },
             port: CONFIG.devServerPort,
-            proxy: CONFIG.devServerProxy,
-            hot: true
+            hot: false
         },
         // - babel-loader: transforms JS to old syntax (compatible with old browsers)
         // - sass-loaders: transforms SASS/SCSS into JS

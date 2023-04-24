@@ -802,7 +802,7 @@ type autocomplete =
   ///
   /// *option:* The highlighted option.
   ///
-  /// *reason:* Can be: `"keyboard"`, `"auto"`, `"mouse"`, `"touch"`.
+  /// *reason:* Can be: `"keyboard"`, `"auto"`, `"mouse"`.
   static member inline onHighlightChange (handler: Event -> 'option -> AutocompleteHighlightChangeReason -> unit) = Interop.mkAttr "onHighlightChange" (Func<_,_,_,_> handler)
   /// Callback fired when the highlight option changes.
   ///
@@ -814,7 +814,7 @@ type autocomplete =
   ///
   /// *option:* The highlighted option.
   ///
-  /// *reason:* Can be: `"keyboard"`, `"auto"`, `"mouse"`, `"touch"`.
+  /// *reason:* Can be: `"keyboard"`, `"auto"`, `"mouse"`.
   static member inline onHighlightChange (handler: 'option -> AutocompleteHighlightChangeReason -> unit) = Interop.mkAttr "onHighlightChange" (Func<_,_,_,_> (fun _ o r -> handler o r))
   /// Callback fired when the highlight option changes.
   ///
@@ -826,7 +826,7 @@ type autocomplete =
   ///
   /// *option:* The highlighted option.
   ///
-  /// *reason:* Can be: `"keyboard"`, `"auto"`, `"mouse"`, `"touch"`.
+  /// *reason:* Can be: `"keyboard"`, `"auto"`, `"mouse"`.
   static member inline onHighlightChange (handler: 'option -> unit) = Interop.mkAttr "onHighlightChange" (Func<_,_,_,_> (fun _ o _ -> handler o))
   /// Callback fired when the input value changes.
   ///
@@ -1174,8 +1174,6 @@ type backdrop =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
-  /// The component used for the transition. [Follow this guide](https://mui.com/material-ui/transitions/#transitioncomponent-prop) to learn more about the requirements for this component.
-  static member inline TransitionComponent (value: ReactElementType) = Interop.mkAttr "TransitionComponent" value
   /// The duration for the transition, in milliseconds.
   static member inline transitionDuration (value: int) = Interop.mkAttr "transitionDuration" value
   /// The duration for the transition, in milliseconds.
@@ -1547,10 +1545,6 @@ type breadcrumbs =
   static member inline separator (value: int) = Interop.mkAttr "separator" value
   /// Custom separator node.
   static member inline separator (value: float) = Interop.mkAttr "separator" value
-  /// The props used for each slot inside the Breadcumb.
-  static member inline slotProps (?collapsedIcon: seq<IReactProperty>) = Interop.mkAttr "slotProps" (let x = createEmpty<obj> in (if collapsedIcon.IsSome then x?``collapsedIcon`` <- (createObj !! collapsedIcon.Value)); x)
-  /// The components used for each slot inside the Breadcumb. Either a string to use a HTML element or a component.
-  static member inline slots (?CollapsedIcon: ReactElementType) = Interop.mkAttr "slots" (let x = createEmpty<obj> in (if CollapsedIcon.IsSome then x?``CollapsedIcon`` <- CollapsedIcon.Value); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (styleOverrides: #seq<IStyleAttribute>) = Interop.mkAttr "sx" (createObj !!styleOverrides)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
@@ -9136,9 +9130,7 @@ type stack =
   static member inline children (value: int) = Interop.mkAttr "children" value
   /// The content of the component.
   static member inline children (value: float) = Interop.mkAttr "children" value
-  /// The component used for the root node. Either a string to use a HTML element or a component.
   static member inline component' (value: string) = Interop.mkAttr "component" value
-  /// The component used for the root node. Either a string to use a HTML element or a component.
   static member inline component' (value: ReactElementType) = Interop.mkAttr "component" value
   /// Defines the `flex-direction` style property. It is applied for all screen sizes.
   static member inline direction (direction: FlexDirection) = Interop.mkAttr "direction" direction
@@ -10688,14 +10680,6 @@ type tabList =
   static member inline selectionFollowsFocus (value: bool) = Interop.mkAttr "selectionFollowsFocus" value
   /// *Inherited from `tabs`*
   ///
-  /// The extra props for the slot components. You can override the existing props or add new ones.
-  static member inline slotProps (?endScrollButtonIcon: seq<IReactProperty>, ?startScrollButtonIcon: seq<IReactProperty>) = Interop.mkAttr "slotProps" (let x = createEmpty<obj> in (if endScrollButtonIcon.IsSome then x?``endScrollButtonIcon`` <- (createObj !! endScrollButtonIcon.Value)); (if startScrollButtonIcon.IsSome then x?``startScrollButtonIcon`` <- (createObj !! startScrollButtonIcon.Value)); x)
-  /// *Inherited from `tabs`*
-  ///
-  /// The components used for each slot inside.
-  static member inline slots (?EndScrollButtonIcon: ReactElementType, ?StartScrollButtonIcon: ReactElementType) = Interop.mkAttr "slots" (let x = createEmpty<obj> in (if EndScrollButtonIcon.IsSome then x?``EndScrollButtonIcon`` <- EndScrollButtonIcon.Value); (if StartScrollButtonIcon.IsSome then x?``StartScrollButtonIcon`` <- StartScrollButtonIcon.Value); x)
-  /// *Inherited from `tabs`*
-  ///
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (styleOverrides: #seq<IStyleAttribute>) = Interop.mkAttr "sx" (createObj !!styleOverrides)
   /// *Inherited from `tabs`*
@@ -10881,10 +10865,6 @@ type tabs =
   static member inline ScrollButtonComponent (value: ReactElementType) = Interop.mkAttr "ScrollButtonComponent" value
   /// If `true` the selected tab changes on focus. Otherwise it only changes on activation.
   static member inline selectionFollowsFocus (value: bool) = Interop.mkAttr "selectionFollowsFocus" value
-  /// The extra props for the slot components. You can override the existing props or add new ones.
-  static member inline slotProps (?endScrollButtonIcon: seq<IReactProperty>, ?startScrollButtonIcon: seq<IReactProperty>) = Interop.mkAttr "slotProps" (let x = createEmpty<obj> in (if endScrollButtonIcon.IsSome then x?``endScrollButtonIcon`` <- (createObj !! endScrollButtonIcon.Value)); (if startScrollButtonIcon.IsSome then x?``startScrollButtonIcon`` <- (createObj !! startScrollButtonIcon.Value)); x)
-  /// The components used for each slot inside.
-  static member inline slots (?EndScrollButtonIcon: ReactElementType, ?StartScrollButtonIcon: ReactElementType) = Interop.mkAttr "slots" (let x = createEmpty<obj> in (if EndScrollButtonIcon.IsSome then x?``EndScrollButtonIcon`` <- EndScrollButtonIcon.Value); (if StartScrollButtonIcon.IsSome then x?``StartScrollButtonIcon`` <- StartScrollButtonIcon.Value); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (styleOverrides: #seq<IStyleAttribute>) = Interop.mkAttr "sx" (createObj !!styleOverrides)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
@@ -10968,10 +10948,6 @@ type tabScrollButton =
   static member inline children (value: float) = Interop.mkAttr "children" value
   /// If `true`, the component is disabled.
   static member inline disabled (value: bool) = Interop.mkAttr "disabled" value
-  /// The extra props for the slot components. You can override the existing props or add new ones.
-  static member inline slotProps (?endScrollButtonIcon: seq<IReactProperty>, ?startScrollButtonIcon: seq<IReactProperty>) = Interop.mkAttr "slotProps" (let x = createEmpty<obj> in (if endScrollButtonIcon.IsSome then x?``endScrollButtonIcon`` <- (createObj !! endScrollButtonIcon.Value)); (if startScrollButtonIcon.IsSome then x?``startScrollButtonIcon`` <- (createObj !! startScrollButtonIcon.Value)); x)
-  /// The components used for each slot inside.
-  static member inline slots (?EndScrollButtonIcon: ReactElementType, ?StartScrollButtonIcon: ReactElementType) = Interop.mkAttr "slots" (let x = createEmpty<obj> in (if EndScrollButtonIcon.IsSome then x?``EndScrollButtonIcon`` <- EndScrollButtonIcon.Value); (if StartScrollButtonIcon.IsSome then x?``StartScrollButtonIcon`` <- StartScrollButtonIcon.Value); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (styleOverrides: #seq<IStyleAttribute>) = Interop.mkAttr "sx" (createObj !!styleOverrides)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.

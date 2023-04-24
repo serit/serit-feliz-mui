@@ -1840,8 +1840,8 @@ let parseDatePickersApi (isPro: bool) =
             ""
             Render.indent 1 "static member inline renderElementCallback2 (renderer: #seq<IReactProperty> -> #seq<IReactProperty> -> ReactElement): Func<'Props, 'Props, ReactElement> ="
             Render.indent 2   "let outputCallback (propsObj1: 'Props) (propsObj2: 'Props)  ="
-            Render.indent 3     "let propsArray1 = JS.Constructors.Object.keys propsObj1"
-            Render.indent 3     "let propsArray2 = JS.Constructors.Object.keys propsObj2"
+            Render.indent 3     "let propsArray1 = JS.Constructors.Object.entries propsObj1"
+            Render.indent 3     "let propsArray2 = JS.Constructors.Object.entries propsObj2"
             Render.indent 3     "renderer (!!propsArray1) (!!propsArray2)"
             Render.indent 2   "Func<_, _, _> outputCallback"
         ]

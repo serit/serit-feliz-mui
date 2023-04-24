@@ -203,6 +203,10 @@ Target.create "UpdateFemtoVersionMetadata" (fun _ ->
         (sprintf "gte %i.%i lt %i" datepickersProV.Major datepickersProV.Minor (datepickersProV.Major + 1u))
 )
 
+Target.create "Pack" (fun _ ->
+    DotnetExecFromRoot "pack" ""
+    |> getExitCode
+    |> failIfNonZero)
 
 Target.create "RegularMaintenance" ignore
 
@@ -212,13 +216,13 @@ Target.create "CiBuild" ignore
 open Fake.Core.TargetOperators
 
 let dependencies = [
-    "CleanLibsOnly" ==> "DotNetRestore" ==> "Build" //  ==> "Pack"
+    "CleanLibsOnly" ==> "DotNetRestore" ==> "Build" ==> "Pack"
 
     "Build" ==> "RegenerateFromLive"
 
     "Build" ==> "RegenerateFromCache"
 
-    // "Build" ==> "Pack"
+    "Build" ==> "Pack"
 
     "UpdateFemtoVersionMetadata"
         ==> "UpdatePackages"
@@ -237,7 +241,7 @@ let dependencies = [
 
     "Docs:Build" ==> "Docs:Publish"
 
-    // "Pack" ==> "CiBuild"
+    "Pack" ==> "CiBuild"
 
     "Docs:Build" ==> "CiBuild"
 ]

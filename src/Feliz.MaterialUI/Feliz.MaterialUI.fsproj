@@ -34,8 +34,8 @@
   </ItemGroup>
   <PropertyGroup>
     <NpmDependencies>
-      <NpmPackage Name="@mui/material" Version="gte 5.11 lt 6" ResolutionStrategy="max" />
-      <NpmPackage Name="@mui/lab" Version="5.0.0-alpha.124" />
+      <NpmPackage Name="@mui/material" Version="gte 5.12 lt 6" ResolutionStrategy="max" />
+      <NpmPackage Name="@mui/lab" Version="5.0.0-alpha.127" />
     </NpmDependencies>
   </PropertyGroup>
 </Project>

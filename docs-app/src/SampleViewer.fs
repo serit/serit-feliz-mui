@@ -2,6 +2,7 @@
 
 #nowarn "44" // Supress "deprecated" warnings, caused by `Feliz.Markdown` package
 
+open Browser
 open System
 open Elmish
 open Fable.Core
@@ -46,7 +47,9 @@ let update (msg: Msg) (state: State) =
 
         let loadSource () =
             async {
+                console.time "Getting sample"
                 let! statusCode, responseText = Http.get url
+                console.timeEnd "Getting sample"
 
                 if statusCode = 200 then
                     let codeBlock = sprintf "```fsharp\n%s\n```" responseText
@@ -120,7 +123,7 @@ let Demo (getSample: string -> Sample) (markdownCodeBlock: string) (path: string
                 theme.palette.grey.A700
         ), [| theme.palette.mode; theme.palette.grey |]
     )
-        
+
 
     let sample =
         React.useMemo ((fun () -> getSample (string sampleKey)), [| string sampleKey |])
@@ -239,6 +242,7 @@ let Demo (getSample: string -> Sample) (markdownCodeBlock: string) (path: string
 let SampleViewer path =
     let state, dispatch = React.useElmish((init path), update, [| !!path |])
 
+    console.log "Hello sample"
     match state with
     | Initial -> Html.none
     | Loading ->

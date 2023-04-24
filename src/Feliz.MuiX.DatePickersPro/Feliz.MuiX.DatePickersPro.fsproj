@@ -9,7 +9,7 @@
   </PropertyGroup>
   <PropertyGroup>
     <NpmDependencies>
-      <NpmPackage Name="@mui/x-date-pickers-pro" Version="gte 6.0 lt 7" ResolutionStrategy="max" />
+      <NpmPackage Name="@mui/x-date-pickers-pro" Version="gte 6.2 lt 7" ResolutionStrategy="max" />
     </NpmDependencies>
   </PropertyGroup>
   <ItemGroup>
@@ -23,5 +23,9 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Feliz.MaterialUI\Feliz.MaterialUI.fsproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Fable.Core" Version="3.7.1" />
+    <PackageReference Include="Feliz" Version="1.68.0" />
   </ItemGroup>
 </Project>

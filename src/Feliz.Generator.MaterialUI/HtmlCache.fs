@@ -10,7 +10,7 @@ let sep = string Path.DirectorySeparatorChar
 
 let private downloadUrl (uri: Uri) =
     async {
-        Console.WriteLine(sprintf "Downloading %O" uri)
+        Console.WriteLine($"Downloading {uri}")
         use client = new HttpClient()
         let! html = client.GetStringAsync(uri) |> Async.AwaitTask
 
@@ -38,7 +38,9 @@ let refresh =
     async {
         let baseUrl = "https://v5.mui.com"
 
-        Directory.Delete(cacheFolder, true)
+        if Directory.Exists cacheFolder then
+            Console.WriteLine($"Deleting cache {cacheFolder}")
+            Directory.Delete(cacheFolder, true)
 
         let! testApiPage = ComponentApiPage.AsyncLoad(baseUrl + "/material-ui/api/app-bar")
 
