@@ -2,7 +2,6 @@
 
 pkgs.mkShell {
   nativeBuildInputs = with pkgs; [
-    nodejs
-    nodePackages.pnpm
+    nodejs-18_x
   ];
 }
