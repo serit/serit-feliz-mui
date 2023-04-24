@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "femto": {
+      "version": "0.17.1",
+      "commands": [
+        "femto"
+      ]
+    },
+    "fake-cli": {
+      "version": "5.23.0",
+      "commands": [
+        "fake"
+      ]
+    },
+    "fable": {
+      "version": "3.7.20",
+      "commands": [
+        "fable"
+      ]
+    }
+  }
+}
