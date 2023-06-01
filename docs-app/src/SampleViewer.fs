@@ -124,12 +124,10 @@ let Demo (getSample: string -> Sample) (markdownCodeBlock: string) (path: string
         ), [| theme.palette.mode; theme.palette.grey |]
     )
 
-
     let sample =
         React.useMemo ((fun () -> getSample (string sampleKey)), [| string sampleKey |])
 
     Html.div [
-
         // Sample
         Mui.paper [
             //paper.classes.root c.demoPaper
@@ -210,8 +208,8 @@ let Demo (getSample: string -> Sample) (markdownCodeBlock: string) (path: string
                     //prop.className c.codePanel
                     markdown.source markdownCodeBlock
                     markdown.escapeHtml false
-                    markdown.renderers [
-                        markdown.renderers.code (fun props -> CommonViews.Code props.language props.value)
+                    markdown.components [
+                        markdown.components.code (fun props -> CommonViews.Code props.language props.value)
                     ]
                 ]
             ]
@@ -242,7 +240,6 @@ let Demo (getSample: string -> Sample) (markdownCodeBlock: string) (path: string
 let SampleViewer path =
     let state, dispatch = React.useElmish((init path), update, [| !!path |])
 
-    console.log "Hello sample"
     match state with
     | Initial -> Html.none
     | Loading ->

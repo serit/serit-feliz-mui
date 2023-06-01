@@ -9,7 +9,7 @@
   </PropertyGroup>
   <PropertyGroup>
     <NpmDependencies>
-      <NpmPackage Name="@mui/x-date-pickers" Version="gte 6.2 lt 7" ResolutionStrategy="max" />
+      <NpmPackage Name="@mui/x-date-pickers" Version="gte 6.5 lt 7" ResolutionStrategy="max" />
     </NpmDependencies>
   </PropertyGroup>
   <ItemGroup>

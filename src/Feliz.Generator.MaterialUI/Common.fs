@@ -5,7 +5,9 @@ open FSharp.Data
 open ReverseMarkdown
 open Domain
 
-type ComponentApiPage = HtmlProvider<"https://mui.com/material-ui/api/app-bar/">
+[<Literal>]
+let MUI_V5_COMPONENT_EXAMPLE_URL = "https://mui.com/material-ui/api/app-bar/"
+type ComponentApiPage = HtmlProvider<MUI_V5_COMPONENT_EXAMPLE_URL>
 
 type LocalizationPage = HtmlProvider<"https://mui.com/material-ui/guides/localization/">
 
@@ -287,7 +289,6 @@ module RegularPropOverload =
 
 
 module Component =
-
     open Feliz.Generator
 
     /// Adds `children` prop parameterized by `seq<ReactElement>`.

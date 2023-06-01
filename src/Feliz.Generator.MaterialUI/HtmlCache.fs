@@ -36,7 +36,7 @@ let private downloadUrl (uri: Uri) =
 
 let refresh =
     async {
-        let baseUrl = "https://v5.mui.com"
+        let baseUrl = "https://mui.com"
 
         if Directory.Exists cacheFolder then
             Console.WriteLine($"Deleting cache {cacheFolder}")

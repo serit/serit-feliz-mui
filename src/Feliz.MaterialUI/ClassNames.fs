@@ -15,9 +15,9 @@ type [<Erase>] accordion =
   /// Styles applied to the root element unless `square={true}`.
   static member inline rounded : string = ".MuiAccordion-rounded"
   /// State class applied to the root element if `expanded={true}`.
-  static member inline expanded : string = ".Mui-expanded"
+  static member inline expandedSTATE : string = ".Mui-expanded"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element unless `disableGutters={true}`.
   static member inline gutters : string = ".MuiAccordion-gutters"
   /// Styles applied to the region element, the container of the children.
@@ -43,11 +43,11 @@ type [<Erase>] accordionSummary =
   /// Styles applied to the root element.
   static member inline root : string = ".MuiAccordionSummary-root"
   /// State class applied to the root element, children wrapper element and `IconButton` component if `expanded={true}`.
-  static member inline expanded : string = ".Mui-expanded"
+  static member inline expandedSTATE : string = ".Mui-expanded"
   /// State class applied to the ButtonBase root element if the button is keyboard focused.
-  static member inline focusVisible : string = ".Mui-focusVisible"
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element unless `disableGutters={true}`.
   static member inline gutters : string = ".MuiAccordionSummary-gutters"
   /// Styles applied to the children wrapper element unless `disableGutters={true}`.
@@ -138,8 +138,10 @@ type [<Erase>] autocomplete =
   static member inline root : string = ".MuiAutocomplete-root"
   /// Styles applied to the root element if `fullWidth={true}`.
   static member inline fullWidth : string = ".MuiAutocomplete-fullWidth"
+  /// State class applied to the root element if the listbox is displayed.
+  static member inline expandedSTATE : string = ".Mui-expanded"
   /// State class applied to the root element if focused.
-  static member inline focused : string = ".Mui-focused"
+  static member inline focusedSTATE : string = ".Mui-focused"
   /// Styles applied to the tag elements, e.g. the chips.
   static member inline tag : string = ".MuiAutocomplete-tag"
   /// Styles applied to the tag elements, e.g. the chips if `size="small"`.
@@ -220,21 +222,21 @@ type [<Erase>] backdrop =
 
 type [<Erase>] badge =
 
-  /// Class name applied to the root element.
+  /// Styles applied to the root element.
   static member inline root : string = ".MuiBadge-root"
-  /// Class name applied to the badge `span` element.
+  /// Styles applied to the badge `span` element.
   static member inline badge : string = ".MuiBadge-badge"
-  /// Class name applied to the badge `span` element if `variant="dot"`.
+  /// Styles applied to the badge `span` element if `variant="dot"`.
   static member inline dot : string = ".MuiBadge-dot"
-  /// Class name applied to the badge `span` element if `variant="standard"`.
+  /// Styles applied to the badge `span` element if `variant="standard"`.
   static member inline standard : string = ".MuiBadge-standard"
-  /// Class name applied to the badge `span` element if `anchorOrigin={{ 'top', 'right' }}`.
+  /// Styles applied to the badge `span` element if `anchorOrigin={{ 'top', 'right' }}`.
   static member inline anchorOriginTopRight : string = ".MuiBadge-anchorOriginTopRight"
-  /// Class name applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'right' }}`.
+  /// Styles applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'right' }}`.
   static member inline anchorOriginBottomRight : string = ".MuiBadge-anchorOriginBottomRight"
-  /// Class name applied to the badge `span` element if `anchorOrigin={{ 'top', 'left' }}`.
+  /// Styles applied to the badge `span` element if `anchorOrigin={{ 'top', 'left' }}`.
   static member inline anchorOriginTopLeft : string = ".MuiBadge-anchorOriginTopLeft"
-  /// Class name applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'left' }}`.
+  /// Styles applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'left' }}`.
   static member inline anchorOriginBottomLeft : string = ".MuiBadge-anchorOriginBottomLeft"
   /// State class applied to the badge `span` element if `invisible={true}`.
   static member inline invisible : string = ".MuiBadge-invisible"
@@ -250,25 +252,25 @@ type [<Erase>] badge =
   static member inline colorSuccess : string = ".MuiBadge-colorSuccess"
   /// Styles applied to the badge `span` element if `color="warning"`.
   static member inline colorWarning : string = ".MuiBadge-colorWarning"
-  /// Class name applied to the badge `span` element if `anchorOrigin={{ 'top', 'right' }} overlap="rectangular"`.
+  /// Styles applied to the badge `span` element if `anchorOrigin={{ 'top', 'right' }} overlap="rectangular"`.
   static member inline anchorOriginTopRightRectangular : string = ".MuiBadge-anchorOriginTopRightRectangular"
-  /// Class name applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'right' }} overlap="rectangular"`.
+  /// Styles applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'right' }} overlap="rectangular"`.
   static member inline anchorOriginBottomRightRectangular : string = ".MuiBadge-anchorOriginBottomRightRectangular"
-  /// Class name applied to the badge `span` element if `anchorOrigin={{ 'top', 'left' }} overlap="rectangular"`.
+  /// Styles applied to the badge `span` element if `anchorOrigin={{ 'top', 'left' }} overlap="rectangular"`.
   static member inline anchorOriginTopLeftRectangular : string = ".MuiBadge-anchorOriginTopLeftRectangular"
-  /// Class name applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'left' }} overlap="rectangular"`.
+  /// Styles applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'left' }} overlap="rectangular"`.
   static member inline anchorOriginBottomLeftRectangular : string = ".MuiBadge-anchorOriginBottomLeftRectangular"
-  /// Class name applied to the badge `span` element if `anchorOrigin={{ 'top', 'right' }} overlap="circular"`.
+  /// Styles applied to the badge `span` element if `anchorOrigin={{ 'top', 'right' }} overlap="circular"`.
   static member inline anchorOriginTopRightCircular : string = ".MuiBadge-anchorOriginTopRightCircular"
-  /// Class name applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'right' }} overlap="circular"`.
+  /// Styles applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'right' }} overlap="circular"`.
   static member inline anchorOriginBottomRightCircular : string = ".MuiBadge-anchorOriginBottomRightCircular"
-  /// Class name applied to the badge `span` element if `anchorOrigin={{ 'top', 'left' }} overlap="circular"`.
+  /// Styles applied to the badge `span` element if `anchorOrigin={{ 'top', 'left' }} overlap="circular"`.
   static member inline anchorOriginTopLeftCircular : string = ".MuiBadge-anchorOriginTopLeftCircular"
-  /// Class name applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'left' }} overlap="circular"`.
+  /// Styles applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'left' }} overlap="circular"`.
   static member inline anchorOriginBottomLeftCircular : string = ".MuiBadge-anchorOriginBottomLeftCircular"
-  /// Class name applied to the badge `span` element if `overlap="rectangular"`.
+  /// Styles applied to the badge `span` element if `overlap="rectangular"`.
   static member inline overlapRectangular : string = ".MuiBadge-overlapRectangular"
-  /// Class name applied to the badge `span` element if `overlap="circular"`.
+  /// Styles applied to the badge `span` element if `overlap="circular"`.
   static member inline overlapCircular : string = ".MuiBadge-overlapCircular"
 
 
@@ -283,7 +285,7 @@ type [<Erase>] bottomNavigationAction =
   /// Styles applied to the root element.
   static member inline root : string = ".MuiBottomNavigationAction-root"
   /// State class applied to the root element if selected.
-  static member inline selected : string = ".Mui-selected"
+  static member inline selectedSTATE : string = ".Mui-selected"
   /// State class applied to the root element if `showLabel={false}` and not selected.
   static member inline iconOnly : string = ".MuiBottomNavigationAction-iconOnly"
   /// Styles applied to the label's span element.
@@ -357,9 +359,9 @@ type [<Erase>] button =
   /// Styles applied to the root element if `disableElevation={true}`.
   static member inline disableElevation : string = ".MuiButton-disableElevation"
   /// State class applied to the ButtonBase root element if the button is keyboard focused.
-  static member inline focusVisible : string = ".Mui-focusVisible"
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element if `color="inherit"`.
   static member inline colorInherit : string = ".MuiButton-colorInherit"
   /// Styles applied to the root element if `size="small"` and `variant="text"`.
@@ -405,9 +407,9 @@ type [<Erase>] buttonBase =
   /// Styles applied to the root element.
   static member inline root : string = ".MuiButtonBase-root"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// State class applied to the root element if keyboard focused.
-  static member inline focusVisible : string = ".Mui-focusVisible"
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
 
 
 type [<Erase>] buttonGroup =
@@ -423,7 +425,7 @@ type [<Erase>] buttonGroup =
   /// Styles applied to the root element if `disableElevation={true}`.
   static member inline disableElevation : string = ".MuiButtonGroup-disableElevation"
   /// State class applied to the child elements if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element if `fullWidth={true}`.
   static member inline fullWidth : string = ".MuiButtonGroup-fullWidth"
   /// Styles applied to the root element if `orientation="vertical"`.
@@ -477,7 +479,7 @@ type [<Erase>] cardActionArea =
   /// Styles applied to the root element.
   static member inline root : string = ".MuiCardActionArea-root"
   /// State class applied to the ButtonBase root element if the action area is keyboard focused.
-  static member inline focusVisible : string = ".Mui-focusVisible"
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
   /// Styles applied to the overlay that covers the action area when it is keyboard focused.
   static member inline focusHighlight : string = ".MuiCardActionArea-focusHighlight"
 
@@ -527,9 +529,9 @@ type [<Erase>] checkbox =
   /// Styles applied to the root element.
   static member inline root : string = ".MuiCheckbox-root"
   /// State class applied to the root element if `checked={true}`.
-  static member inline checked' : string = ".Mui-checked"
+  static member inline checkedSTATE : string = ".Mui-checked"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// State class applied to the root element if `indeterminate={true}`.
   static member inline indeterminate : string = ".MuiCheckbox-indeterminate"
   /// Styles applied to the root element if `color="primary"`.
@@ -559,7 +561,7 @@ type [<Erase>] chip =
   /// Styles applied to the root element if `color="warning"`.
   static member inline colorWarning : string = ".MuiChip-colorWarning"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element if `onClick` is defined or `clickable={true}`.
   static member inline clickable : string = ".MuiChip-clickable"
   /// Styles applied to the root element if `onClick` and `color="primary"` is defined or `clickable={true}`.
@@ -629,7 +631,7 @@ type [<Erase>] chip =
   /// Styles applied to the deleteIcon element if `color="secondary"` and `variant="filled"`.
   static member inline deleteIconFilledColorSecondary : string = ".MuiChip-deleteIconFilledColorSecondary"
   /// State class applied to the root element if keyboard focused.
-  static member inline focusVisible : string = ".Mui-focusVisible"
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
 
 
 type [<Erase>] circularProgress =
@@ -827,9 +829,9 @@ type [<Erase>] fab =
   /// Styles applied to the root element if `variant="circular"`.
   static member inline circular : string = ".MuiFab-circular"
   /// State class applied to the ButtonBase root element if the button is keyboard focused.
-  static member inline focusVisible : string = ".Mui-focusVisible"
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element if `color="inherit"`.
   static member inline colorInherit : string = ".MuiFab-colorInherit"
   /// Styles applied to the root element if `size="small"``.
@@ -847,15 +849,15 @@ type [<Erase>] filledInput =
   /// Styles applied to the root element unless `disableUnderline={true}`.
   static member inline underline : string = ".MuiFilledInput-underline"
   /// State class applied to the root element if the component is focused.
-  static member inline focused : string = ".Mui-focused"
+  static member inline focusedSTATE : string = ".Mui-focused"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element if `startAdornment` is provided.
   static member inline adornedStart : string = ".MuiFilledInput-adornedStart"
   /// Styles applied to the root element if `endAdornment` is provided.
   static member inline adornedEnd : string = ".MuiFilledInput-adornedEnd"
   /// State class applied to the root element if `error={true}`.
-  static member inline error : string = ".Mui-error"
+  static member inline errorSTATE : string = ".Mui-error"
   /// Styles applied to the input element if `size="small"`.
   static member inline sizeSmall : string = ".MuiFilledInput-sizeSmall"
   /// Styles applied to the root element if `multiline={true}`.
@@ -874,6 +876,8 @@ type [<Erase>] filledInput =
   static member inline inputAdornedStart : string = ".MuiFilledInput-inputAdornedStart"
   /// Styles applied to the input element if `endAdornment` is provided.
   static member inline inputAdornedEnd : string = ".MuiFilledInput-inputAdornedEnd"
+  /// Styles applied to the input element if `type="search"`.
+  static member inline inputTypeSearch : string = ".MuiFilledInput-inputTypeSearch"
 
 
 type [<Erase>] formControl =
@@ -899,11 +903,15 @@ type [<Erase>] formControlLabel =
   /// Styles applied to the root element if `labelPlacement="bottom"`.
   static member inline labelPlacementBottom : string = ".MuiFormControlLabel-labelPlacementBottom"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the label's Typography component.
   static member inline label : string = ".MuiFormControlLabel-label"
   /// State class applied to the root element if `error={true}`.
-  static member inline error : string = ".Mui-error"
+  static member inline errorSTATE : string = ".Mui-error"
+  /// State class applied to the root element if `required={true}`.
+  static member inline requiredSTATE : string = ".Mui-required"
+  /// Styles applied to the asterisk element.
+  static member inline asterisk : string = ".MuiFormControlLabel-asterisk"
 
 
 type [<Erase>] formGroup =
@@ -913,7 +921,7 @@ type [<Erase>] formGroup =
   /// Styles applied to the root element if `row={true}`.
   static member inline row : string = ".MuiFormGroup-row"
   /// State class applied to the root element if `error={true}`.
-  static member inline error : string = ".Mui-error"
+  static member inline errorSTATE : string = ".Mui-error"
 
 
 type [<Erase>] formHelperText =
@@ -921,19 +929,19 @@ type [<Erase>] formHelperText =
   /// Styles applied to the root element.
   static member inline root : string = ".MuiFormHelperText-root"
   /// State class applied to the root element if `error={true}`.
-  static member inline error : string = ".Mui-error"
+  static member inline errorSTATE : string = ".Mui-error"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element if `size="small"`.
   static member inline sizeSmall : string = ".MuiFormHelperText-sizeSmall"
   /// Styles applied to the root element if `variant="filled"` or `variant="outlined"`.
   static member inline contained : string = ".MuiFormHelperText-contained"
   /// State class applied to the root element if `focused={true}`.
-  static member inline focused : string = ".Mui-focused"
+  static member inline focusedSTATE : string = ".Mui-focused"
   /// State class applied to the root element if `filled={true}`.
   static member inline filled : string = ".MuiFormHelperText-filled"
   /// State class applied to the root element if `required={true}`.
-  static member inline required : string = ".Mui-required"
+  static member inline requiredSTATE : string = ".Mui-required"
 
 
 type [<Erase>] formLabel =
@@ -943,15 +951,15 @@ type [<Erase>] formLabel =
   /// Styles applied to the root element if the color is secondary.
   static member inline colorSecondary : string = ".MuiFormLabel-colorSecondary"
   /// State class applied to the root element if `focused={true}`.
-  static member inline focused : string = ".Mui-focused"
+  static member inline focusedSTATE : string = ".Mui-focused"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// State class applied to the root element if `error={true}`.
-  static member inline error : string = ".Mui-error"
+  static member inline errorSTATE : string = ".Mui-error"
   /// State class applied to the root element if `filled={true}`.
   static member inline filled : string = ".MuiFormLabel-filled"
   /// State class applied to the root element if `required={true}`.
-  static member inline required : string = ".Mui-required"
+  static member inline requiredSTATE : string = ".Mui-required"
   /// Styles applied to the asterisk element.
   static member inline asterisk : string = ".MuiFormLabel-asterisk"
 
@@ -1038,7 +1046,7 @@ type [<Erase>] iconButton =
   /// Styles applied to the root element if `color="warning"`.
   static member inline colorWarning : string = ".MuiIconButton-colorWarning"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element if `size="small"`.
   static member inline sizeSmall : string = ".MuiIconButton-sizeSmall"
   /// Styles applied to the root element if `size="medium"`.
@@ -1112,15 +1120,15 @@ type [<Erase>] input =
   /// Styles applied to the root element if the component is a descendant of `FormControl`.
   static member inline formControl : string = ".MuiInput-formControl"
   /// Styles applied to the root element if the component is focused.
-  static member inline focused : string = ".Mui-focused"
+  static member inline focusedSTATE : string = ".Mui-focused"
   /// Styles applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element if color secondary.
   static member inline colorSecondary : string = ".MuiInput-colorSecondary"
   /// Styles applied to the root element unless `disableUnderline={true}`.
   static member inline underline : string = ".MuiInput-underline"
   /// State class applied to the root element if `error={true}`.
-  static member inline error : string = ".Mui-error"
+  static member inline errorSTATE : string = ".Mui-error"
   /// Styles applied to the input element if `size="small"`.
   static member inline sizeSmall : string = ".MuiInput-sizeSmall"
   /// Styles applied to the root element if `multiline={true}`.
@@ -1133,6 +1141,10 @@ type [<Erase>] input =
   static member inline inputSizeSmall : string = ".MuiInput-inputSizeSmall"
   /// Styles applied to the input element if `multiline={true}`.
   static member inline inputMultiline : string = ".MuiInput-inputMultiline"
+  /// Styles applied to the input element if `startAdornment` is provided.
+  static member inline inputAdornedStart : string = ".MuiInput-inputAdornedStart"
+  /// Styles applied to the input element if `endAdornment` is provided.
+  static member inline inputAdornedEnd : string = ".MuiInput-inputAdornedEnd"
   /// Styles applied to the input element if `type="search"`.
   static member inline inputTypeSearch : string = ".MuiInput-inputTypeSearch"
 
@@ -1166,15 +1178,15 @@ type [<Erase>] inputBase =
   /// Styles applied to the root element if the component is a descendant of `FormControl`.
   static member inline formControl : string = ".MuiInputBase-formControl"
   /// Styles applied to the root element if the component is focused.
-  static member inline focused : string = ".Mui-focused"
+  static member inline focusedSTATE : string = ".Mui-focused"
   /// Styles applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element if `startAdornment` is provided.
   static member inline adornedStart : string = ".MuiInputBase-adornedStart"
   /// Styles applied to the root element if `endAdornment` is provided.
   static member inline adornedEnd : string = ".MuiInputBase-adornedEnd"
   /// State class applied to the root element if `error={true}`.
-  static member inline error : string = ".Mui-error"
+  static member inline errorSTATE : string = ".Mui-error"
   /// Styles applied to the input element if `size="small"`.
   static member inline sizeSmall : string = ".MuiInputBase-sizeSmall"
   /// Styles applied to the root element if `multiline={true}`.
@@ -1186,7 +1198,7 @@ type [<Erase>] inputBase =
   /// Styles applied to the root element if `hiddenLabel={true}`.
   static member inline hiddenLabel : string = ".MuiInputBase-hiddenLabel"
   /// State class applied to the root element if `readOnly={true}`.
-  static member inline readOnly : string = ".MuiInputBase-readOnly"
+  static member inline readOnlySTATE : string = ".Mui-readOnly"
   /// Styles applied to the input element.
   static member inline input : string = ".MuiInputBase-input"
   /// Styles applied to the input element if `size="small"`.
@@ -1208,13 +1220,13 @@ type [<Erase>] inputLabel =
   /// Styles applied to the root element.
   static member inline root : string = ".MuiInputLabel-root"
   /// State class applied to the root element if `focused={true}`.
-  static member inline focused : string = ".Mui-focused"
+  static member inline focusedSTATE : string = ".Mui-focused"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// State class applied to the root element if `error={true}`.
-  static member inline error : string = ".Mui-error"
+  static member inline errorSTATE : string = ".Mui-error"
   /// State class applied to the root element if `required={true}`.
-  static member inline required : string = ".Mui-required"
+  static member inline requiredSTATE : string = ".Mui-required"
   /// State class applied to the asterisk element.
   static member inline asterisk : string = ".MuiInputLabel-asterisk"
   /// Styles applied to the root element if the component is a descendant of `FormControl`.
@@ -1286,7 +1298,7 @@ type [<Erase>] link =
   /// Styles applied to the root element if `component="button"`.
   static member inline button : string = ".MuiLink-button"
   /// State class applied to the root element if the link is keyboard focused.
-  static member inline focusVisible : string = ".Mui-focusVisible"
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
 
 
 type [<Erase>] list =
@@ -1308,13 +1320,13 @@ type [<Erase>] listItem =
   /// Styles applied to the container element if `children` includes `ListItemSecondaryAction`.
   static member inline container : string = ".MuiListItem-container"
   /// State class applied to the `component`'s `focusVisibleClassName` prop if `button={true}`.
-  static member inline focusVisible : string = ".Mui-focusVisible"
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
   /// Styles applied to the component element if dense.
   static member inline dense : string = ".MuiListItem-dense"
   /// Styles applied to the component element if `alignItems="flex-start"`.
   static member inline alignItemsFlexStart : string = ".MuiListItem-alignItemsFlexStart"
   /// State class applied to the inner `component` element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the inner `component` element if `divider={true}`.
   static member inline divider : string = ".MuiListItem-divider"
   /// Styles applied to the inner `component` element unless `disableGutters={true}`.
@@ -1326,7 +1338,7 @@ type [<Erase>] listItem =
   /// Styles applied to the component element if `children` includes `ListItemSecondaryAction`.
   static member inline secondaryAction : string = ".MuiListItem-secondaryAction"
   /// State class applied to the root element if `selected={true}`.
-  static member inline selected : string = ".Mui-selected"
+  static member inline selectedSTATE : string = ".Mui-selected"
 
 
 type [<Erase>] listItemAvatar =
@@ -1342,19 +1354,19 @@ type [<Erase>] listItemButton =
   /// Styles applied to the root element.
   static member inline root : string = ".MuiListItemButton-root"
   /// State class applied to the `component`'s `focusVisibleClassName` prop.
-  static member inline focusVisible : string = ".Mui-focusVisible"
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
   /// Styles applied to the component element if dense.
   static member inline dense : string = ".MuiListItemButton-dense"
   /// Styles applied to the component element if `alignItems="flex-start"`.
   static member inline alignItemsFlexStart : string = ".MuiListItemButton-alignItemsFlexStart"
   /// State class applied to the inner `component` element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the inner `component` element if `divider={true}`.
   static member inline divider : string = ".MuiListItemButton-divider"
   /// Styles applied to the inner `component` element unless `disableGutters={true}`.
   static member inline gutters : string = ".MuiListItemButton-gutters"
   /// State class applied to the root element if `selected={true}`.
-  static member inline selected : string = ".Mui-selected"
+  static member inline selectedSTATE : string = ".Mui-selected"
 
 
 type [<Erase>] listItemIcon =
@@ -1460,9 +1472,9 @@ type [<Erase>] loadingButton =
   /// Styles applied to the root element if `disableElevation={true}`.
   static member inline disableElevation : string = ".MuiLoadingButton-disableElevation"
   /// State class applied to the ButtonBase root element if the button is keyboard focused.
-  static member inline focusVisible : string = ".Mui-focusVisible"
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element if `color="inherit"`.
   static member inline colorInherit : string = ".MuiLoadingButton-colorInherit"
   /// Styles applied to the root element if `size="small"` and `variant="text"`.
@@ -1538,17 +1550,17 @@ type [<Erase>] menuItem =
   /// Styles applied to the root element.
   static member inline root : string = ".MuiMenuItem-root"
   /// State class applied to the root element if keyboard focused.
-  static member inline focusVisible : string = ".Mui-focusVisible"
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
   /// Styles applied to the root element if dense.
   static member inline dense : string = ".MuiMenuItem-dense"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element if `divider={true}`.
   static member inline divider : string = ".MuiMenuItem-divider"
   /// Styles applied to the inner `component` element unless `disableGutters={true}`.
   static member inline gutters : string = ".MuiMenuItem-gutters"
   /// State class applied to the root element if `selected={true}`.
-  static member inline selected : string = ".Mui-selected"
+  static member inline selectedSTATE : string = ".Mui-selected"
 
 
 type [<Erase>] menuList =
@@ -1585,10 +1597,12 @@ type [<Erase>] mobileStepper =
 
 type [<Erase>] modal =
 
-  /// Styles applied to the root element.
+  /// Class name applied to the root element.
   static member inline root : string = ".MuiModal-root"
-  /// Styles applied to the root element if the `Modal` has exited.
+  /// Class name applied to the root element if the `Modal` has exited.
   static member inline hidden : string = ".MuiModal-hidden"
+  /// Class name applied to the backdrop element.
+  static member inline backdrop : string = ".MuiModal-backdrop"
 
 
 type [<Erase>] nativeSelect =
@@ -1606,7 +1620,7 @@ type [<Erase>] nativeSelect =
   /// Styles applied to the select component if `variant="standard"`.
   static member inline standard : string = ".MuiNativeSelect-standard"
   /// State class applied to the select component `disabled` class.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the icon component.
   static member inline icon : string = ".MuiNativeSelect-icon"
   /// Styles applied to the icon component if the popup is open.
@@ -1619,6 +1633,8 @@ type [<Erase>] nativeSelect =
   static member inline iconStandard : string = ".MuiNativeSelect-iconStandard"
   /// Styles applied to the underlying native input component.
   static member inline nativeInput : string = ".MuiNativeSelect-nativeInput"
+  /// State class applied to the select component `error` class.
+  static member inline errorSTATE : string = ".Mui-error"
 
 
 type [<Erase>] outlinedInput =
@@ -1628,15 +1644,15 @@ type [<Erase>] outlinedInput =
   /// Styles applied to the root element if the color is secondary.
   static member inline colorSecondary : string = ".MuiOutlinedInput-colorSecondary"
   /// Styles applied to the root element if the component is focused.
-  static member inline focused : string = ".Mui-focused"
+  static member inline focusedSTATE : string = ".Mui-focused"
   /// Styles applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element if `startAdornment` is provided.
   static member inline adornedStart : string = ".MuiOutlinedInput-adornedStart"
   /// Styles applied to the root element if `endAdornment` is provided.
   static member inline adornedEnd : string = ".MuiOutlinedInput-adornedEnd"
   /// State class applied to the root element if `error={true}`.
-  static member inline error : string = ".Mui-error"
+  static member inline errorSTATE : string = ".Mui-error"
   /// Styles applied to the input element if `size="small"`.
   static member inline sizeSmall : string = ".MuiOutlinedInput-sizeSmall"
   /// Styles applied to the root element if `multiline={true}`.
@@ -1653,6 +1669,8 @@ type [<Erase>] outlinedInput =
   static member inline inputAdornedStart : string = ".MuiOutlinedInput-inputAdornedStart"
   /// Styles applied to the input element if `endAdornment` is provided.
   static member inline inputAdornedEnd : string = ".MuiOutlinedInput-inputAdornedEnd"
+  /// Styles applied to the input element if `type="search"`.
+  static member inline inputTypeSearch : string = ".MuiOutlinedInput-inputTypeSearch"
 
 
 type [<Erase>] pagination =
@@ -1693,16 +1711,16 @@ type [<Erase>] paginationItem =
   static member inline rounded : string = ".MuiPaginationItem-rounded"
   /// Styles applied to the root element if `type="start-ellipsis"` or `type="end-ellipsis"`.
   static member inline ellipsis : string = ".MuiPaginationItem-ellipsis"
-  /// Styles applyed to the root element if `type="first"` or type="last".
+  /// Styles applied to the root element if `type="first"` or type="last".
   static member inline firstLast : string = ".MuiPaginationItem-firstLast"
-  /// Styles applyed to the root element if `type="previous"` or type="next".
+  /// Styles applied to the root element if `type="previous"` or type="next".
   static member inline previousNext : string = ".MuiPaginationItem-previousNext"
   /// State class applied to the root element if keyboard focused.
-  static member inline focusVisible : string = ".Mui-focusVisible"
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// State class applied to the root element if `selected={true}`.
-  static member inline selected : string = ".Mui-selected"
+  static member inline selectedSTATE : string = ".Mui-selected"
   /// Styles applied to the icon to display.
   static member inline icon : string = ".MuiPaginationItem-icon"
 
@@ -1757,9 +1775,9 @@ type [<Erase>] radio =
   /// Styles applied to the root element.
   static member inline root : string = ".MuiRadio-root"
   /// State class applied to the root element if `checked={true}`.
-  static member inline checked' : string = ".Mui-checked"
+  static member inline checkedSTATE : string = ".Mui-checked"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element if `color="primary"`.
   static member inline colorPrimary : string = ".MuiRadio-colorPrimary"
   /// Styles applied to the root element if `color="secondary"`.
@@ -1773,7 +1791,7 @@ type [<Erase>] radioGroup =
   /// Styles applied to the root element if `row={true}`.
   static member inline row : string = ".MuiRadioGroup-row"
   /// State class applied to the root element if `error={true}`.
-  static member inline error : string = ".Mui-error"
+  static member inline errorSTATE : string = ".Mui-error"
 
 
 type [<Erase>] rating =
@@ -1787,11 +1805,11 @@ type [<Erase>] rating =
   /// Styles applied to the root element if `size="large"`.
   static member inline sizeLarge : string = ".MuiRating-sizeLarge"
   /// Styles applied to the root element if `readOnly={true}`.
-  static member inline readOnly : string = ".MuiRating-readOnly"
+  static member inline readOnlySTATE : string = ".Mui-readOnly"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// State class applied to the root element if keyboard focused.
-  static member inline focusVisible : string = ".Mui-focusVisible"
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
   /// Visually hide an element.
   static member inline visuallyHidden : string = ".MuiRating-visuallyHidden"
   /// Styles applied to the label elements.
@@ -1833,7 +1851,7 @@ type [<Erase>] select =
   /// Styles applied to the select component if `variant="standard"`.
   static member inline standard : string = ".MuiSelect-standard"
   /// State class applied to the select component `disabled` class.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the icon component.
   static member inline icon : string = ".MuiSelect-icon"
   /// Styles applied to the icon component if the popup is open.
@@ -1846,6 +1864,8 @@ type [<Erase>] select =
   static member inline iconStandard : string = ".MuiSelect-iconStandard"
   /// Styles applied to the underlying native input component.
   static member inline nativeInput : string = ".MuiSelect-nativeInput"
+  /// State class applied to the root element if `error={true}`.
+  static member inline errorSTATE : string = ".Mui-error"
 
 
 type [<Erase>] skeleton =
@@ -1874,57 +1894,57 @@ type [<Erase>] skeleton =
 
 type [<Erase>] slider =
 
-  /// Class name applied to the root element.
+  /// Styles applied to the root element.
   static member inline root : string = ".MuiSlider-root"
-  /// Class name applied to the root element if `color="primary"`.
+  /// Styles applied to the root element if `color="primary"`.
   static member inline colorPrimary : string = ".MuiSlider-colorPrimary"
-  /// Class name applied to the root element if `color="secondary"`.
+  /// Styles applied to the root element if `color="secondary"`.
   static member inline colorSecondary : string = ".MuiSlider-colorSecondary"
-  /// Class name applied to the root element if `marks` is provided with at least one label.
+  /// Styles applied to the root element if `marks` is provided with at least one label.
   static member inline marked : string = ".MuiSlider-marked"
-  /// Class name applied to the root element if `orientation="vertical"`.
+  /// Styles applied to the root element if `orientation="vertical"`.
   static member inline vertical : string = ".MuiSlider-vertical"
   /// State class applied to the root and thumb element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// State class applied to the root if a thumb is being dragged.
   static member inline dragging : string = ".MuiSlider-dragging"
-  /// Class name applied to the rail element.
+  /// Styles applied to the rail element.
   static member inline rail : string = ".MuiSlider-rail"
-  /// Class name applied to the track element.
+  /// Styles applied to the track element.
   static member inline track : string = ".MuiSlider-track"
-  /// Class name applied to the root element if `track={false}`.
+  /// Styles applied to the root element if `track={false}`.
   static member inline trackFalse : string = ".MuiSlider-trackFalse"
-  /// Class name applied to the root element if `track="inverted"`.
+  /// Styles applied to the root element if `track="inverted"`.
   static member inline trackInverted : string = ".MuiSlider-trackInverted"
-  /// Class name applied to the thumb element.
+  /// Styles applied to the thumb element.
   static member inline thumb : string = ".MuiSlider-thumb"
   /// State class applied to the thumb element if it's active.
-  static member inline active : string = ".Mui-active"
+  static member inline activeSTATE : string = ".Mui-active"
   /// State class applied to the thumb element if keyboard focused.
-  static member inline focusVisible : string = ".Mui-focusVisible"
-  /// Class name applied to the mark element.
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
+  /// Styles applied to the mark element.
   static member inline mark : string = ".MuiSlider-mark"
-  /// Class name applied to the mark element if active (depending on the value).
+  /// Styles applied to the mark element if active (depending on the value).
   static member inline markActive : string = ".MuiSlider-markActive"
-  /// Class name applied to the mark label element.
+  /// Styles applied to the mark label element.
   static member inline markLabel : string = ".MuiSlider-markLabel"
-  /// Class name applied to the mark label element if active (depending on the value).
+  /// Styles applied to the mark label element if active (depending on the value).
   static member inline markLabelActive : string = ".MuiSlider-markLabelActive"
-  /// Class name applied to the root element if `size="small"`.
+  /// Styles applied to the root element if `size="small"`.
   static member inline sizeSmall : string = ".MuiSlider-sizeSmall"
-  /// Class name applied to the thumb element if `color="primary"`.
+  /// Styles applied to the thumb element if `color="primary"`.
   static member inline thumbColorPrimary : string = ".MuiSlider-thumbColorPrimary"
-  /// Class name applied to the thumb element if `color="secondary"`.
+  /// Styles applied to the thumb element if `color="secondary"`.
   static member inline thumbColorSecondary : string = ".MuiSlider-thumbColorSecondary"
-  /// Class name applied to the thumb element if `size="small"`.
+  /// Styles applied to the thumb element if `size="small"`.
   static member inline thumbSizeSmall : string = ".MuiSlider-thumbSizeSmall"
-  /// Class name applied to the thumb label element.
+  /// Styles applied to the thumb label element.
   static member inline valueLabel : string = ".MuiSlider-valueLabel"
-  /// Class name applied to the thumb label element if it's open.
+  /// Styles applied to the thumb label element if it's open.
   static member inline valueLabelOpen : string = ".MuiSlider-valueLabelOpen"
-  /// Class name applied to the thumb label's circle element.
+  /// Styles applied to the thumb label's circle element.
   static member inline valueLabelCircle : string = ".MuiSlider-valueLabelCircle"
-  /// Class name applied to the thumb label's label element.
+  /// Styles applied to the thumb label's label element.
   static member inline valueLabelLabel : string = ".MuiSlider-valueLabelLabel"
 
 
@@ -2021,7 +2041,7 @@ type [<Erase>] step =
   /// Styles applied to the root element if `alternativeLabel={true}`.
   static member inline alternativeLabel : string = ".MuiStep-alternativeLabel"
   /// State class applied to the root element if `completed={true}`.
-  static member inline completed : string = ".Mui-completed"
+  static member inline completedSTATE : string = ".Mui-completed"
 
 
 type [<Erase>] stepButton =
@@ -2047,11 +2067,11 @@ type [<Erase>] stepConnector =
   /// Styles applied to the root element if `alternativeLabel={true}`.
   static member inline alternativeLabel : string = ".MuiStepConnector-alternativeLabel"
   /// State class applied to the root element if `active={true}`.
-  static member inline active : string = ".Mui-active"
+  static member inline activeSTATE : string = ".Mui-active"
   /// State class applied to the root element if `completed={true}`.
-  static member inline completed : string = ".Mui-completed"
+  static member inline completedSTATE : string = ".Mui-completed"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the line element.
   static member inline line : string = ".MuiStepConnector-line"
   /// Styles applied to the root element if `orientation="horizontal"`.
@@ -2077,11 +2097,11 @@ type [<Erase>] stepIcon =
   /// Styles applied to the SVG text element.
   static member inline text : string = ".MuiStepIcon-text"
   /// State class applied to the root element if `active={true}`.
-  static member inline active : string = ".Mui-active"
+  static member inline activeSTATE : string = ".Mui-active"
   /// State class applied to the root element if `completed={true}`.
-  static member inline completed : string = ".Mui-completed"
+  static member inline completedSTATE : string = ".Mui-completed"
   /// State class applied to the root element if `error={true}`.
-  static member inline error : string = ".Mui-error"
+  static member inline errorSTATE : string = ".Mui-error"
 
 
 type [<Erase>] stepLabel =
@@ -2095,13 +2115,13 @@ type [<Erase>] stepLabel =
   /// Styles applied to the label element that wraps `children`.
   static member inline label : string = ".MuiStepLabel-label"
   /// State class applied to the label element if `active={true}`.
-  static member inline active : string = ".Mui-active"
+  static member inline activeSTATE : string = ".Mui-active"
   /// State class applied to the label element if `completed={true}`.
-  static member inline completed : string = ".Mui-completed"
+  static member inline completedSTATE : string = ".Mui-completed"
   /// State class applied to the root and label elements if `error={true}`.
-  static member inline error : string = ".Mui-error"
+  static member inline errorSTATE : string = ".Mui-error"
   /// State class applied to the root and label elements if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the `icon` container element.
   static member inline iconContainer : string = ".MuiStepLabel-iconContainer"
   /// State class applied to the root and icon container and label if `alternativeLabel={true}`.
@@ -2165,9 +2185,9 @@ type [<Erase>] switch =
   /// Styles applied to the root element if `size="medium"`.
   static member inline sizeMedium : string = ".MuiSwitch-sizeMedium"
   /// State class applied to the internal `SwitchBase` component's `checked` class.
-  static member inline checked' : string = ".Mui-checked"
+  static member inline checkedSTATE : string = ".Mui-checked"
   /// State class applied to the internal SwitchBase component's disabled class.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the internal SwitchBase component's input element.
   static member inline input : string = ".MuiSwitch-input"
   /// Styles used to create the thumb passed to the internal `SwitchBase` component `icon` prop.
@@ -2189,9 +2209,9 @@ type [<Erase>] tab =
   /// Styles applied to the root element if the parent [`Tabs`](/material-ui/api/tabs/) has `textColor="secondary"`.
   static member inline textColorSecondary : string = ".MuiTab-textColorSecondary"
   /// State class applied to the root element if `selected={true}` (controlled by the Tabs component).
-  static member inline selected : string = ".Mui-selected"
+  static member inline selectedSTATE : string = ".Mui-selected"
   /// State class applied to the root element if `disabled={true}` (controlled by the Tabs component).
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the root element if `fullWidth={true}` (controlled by the Tabs component).
   static member inline fullWidth : string = ".MuiTab-fullWidth"
   /// Styles applied to the root element if `wrapped={true}`.
@@ -2293,7 +2313,7 @@ type [<Erase>] tableRow =
   /// Styles applied to the root element.
   static member inline root : string = ".MuiTableRow-root"
   /// State class applied to the root element if `selected={true}`.
-  static member inline selected : string = ".Mui-selected"
+  static member inline selectedSTATE : string = ".Mui-selected"
   /// State class applied to the root element if `hover={true}`.
   static member inline hover : string = ".MuiTableRow-hover"
   /// Styles applied to the root element if table variant="head".
@@ -2307,7 +2327,7 @@ type [<Erase>] tableSortLabel =
   /// Styles applied to the root element.
   static member inline root : string = ".MuiTableSortLabel-root"
   /// State class applied to the root element if `active={true}`.
-  static member inline active : string = ".Mui-active"
+  static member inline activeSTATE : string = ".Mui-active"
   /// Styles applied to the icon component.
   static member inline icon : string = ".MuiTableSortLabel-icon"
   /// Styles applied to the icon component if `direction="desc"`.
@@ -2389,7 +2409,7 @@ type [<Erase>] tabScrollButton =
   /// Styles applied to the root element if `orientation="vertical"`.
   static member inline vertical : string = ".MuiTabScrollButton-vertical"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
 
 
 type [<Erase>] textField =
@@ -2487,9 +2507,9 @@ type [<Erase>] toggleButton =
   /// Styles applied to the root element.
   static member inline root : string = ".MuiToggleButton-root"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// State class applied to the root element if `selected={true}`.
-  static member inline selected : string = ".Mui-selected"
+  static member inline selectedSTATE : string = ".Mui-selected"
   /// State class applied to the root element if `color="standard"`.
   static member inline standard : string = ".MuiToggleButton-standard"
   /// State class applied to the root element if `color="primary"`.
@@ -2511,7 +2531,7 @@ type [<Erase>] toggleButtonGroup =
   /// Styles applied to the root element if `orientation="vertical"`.
   static member inline vertical : string = ".MuiToggleButtonGroup-vertical"
   /// State class applied to the root element if `disabled={true}`.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the children.
   static member inline grouped : string = ".MuiToggleButtonGroup-grouped"
   /// Styles applied to the children if `orientation="horizontal"`.
@@ -2569,13 +2589,13 @@ type [<Erase>] treeItem =
   /// Styles applied to the content element.
   static member inline content : string = ".MuiTreeItem-content"
   /// State class applied to the content element when expanded.
-  static member inline expanded : string = ".Mui-expanded"
+  static member inline expandedSTATE : string = ".Mui-expanded"
   /// State class applied to the content element when selected.
-  static member inline selected : string = ".Mui-selected"
+  static member inline selectedSTATE : string = ".Mui-selected"
   /// State class applied to the content element when focused.
-  static member inline focused : string = ".Mui-focused"
+  static member inline focusedSTATE : string = ".Mui-focused"
   /// State class applied to the element when disabled.
-  static member inline disabled : string = ".Mui-disabled"
+  static member inline disabledSTATE : string = ".Mui-disabled"
   /// Styles applied to the tree node icon.
   static member inline iconContainer : string = ".MuiTreeItem-iconContainer"
   /// Styles applied to the label element.

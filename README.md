@@ -10,7 +10,7 @@ https://artemyb.github.io/Feliz.MaterialUI/
 Contributing
 ------------
 
-This project uses `fable`, `paket` and `femto` as .NET local tools. Therefore,
+This project uses `fable` and `femto` as .NET local tools. Therefore,
 `dotnet tool restore` is needed to work with the project. However `build.cmd`
 and `build.sh` scripts already include this step.
 

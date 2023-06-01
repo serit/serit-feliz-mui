@@ -82,7 +82,7 @@ type Msg =
     | SetPath of string list
     | ToggleCustomThemeMode
 
-let init (path) =
+let init path =
     {
         CurrentPath = path
         CustomThemeMode = None
@@ -375,12 +375,12 @@ let AppView model dispatch =
                         | Light -> Theme.light
                 )
                 themeProvider.children [
-                    Mui.box [
+                    Html.div [
                         //prop.className c.root
-                        box.sx (fun t -> [
-                            style.display.flex
-                        ])
-                        box.children [
+                        // box.sx (fun t -> [
+                        //     style.display.flex
+                        // ])
+                        prop.children [
                             Mui.cssBaseline []
 
                             Mui.appBar [
@@ -395,25 +395,23 @@ let AppView model dispatch =
                                 ]
                             ]
 
-                            Mui.box [
-                                box.component' "nav"
-                                box.sx [
+                            Html.div [
+                                prop.style [
                                     style.width (length.px Constants.drawerWidth)
                                     style.flexShrink 0
                                 ]
-                                box.children (Drawer model dispatch)
+                                prop.children (Drawer model dispatch)
                             ]
 
-                            Mui.box [
-                                box.component' "main"
-                                box.sx [
+                            Html.div [
+                                prop.style [
                                     style.flexGrow 1
                                     style.padding 3
                                     style.width (length.calc (sprintf "100%% - %ipx" Constants.drawerWidth))
                                 ]
                                 //prop.className c.content
 
-                                box.children [
+                                prop.children [
                                     Mui.toolbar []
                                     //Html.div [ prop.className c.toolbar ]
                                     //Mui.box [ box.sx(fun t -> t.mixins.toolbar) ]

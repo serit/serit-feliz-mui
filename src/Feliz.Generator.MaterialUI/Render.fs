@@ -8,7 +8,6 @@ open Domain
 let indent numLevels = String.indent 2 numLevels
 
 module GetLines =
-
     /// Gets the code lines for the implementation of a single class rule. Does not
     /// include docs.
     let singleClassRule (propName: string) (rule: ClassRule) =
@@ -226,7 +225,6 @@ let classesGlobalNamesDocument (additionalOpens: string list) (api: MuiComponent
     ] |> String.concat Environment.NewLine
 
 let themePropsDocument (additionalOpens: string list) (api: MuiComponentApi) =
-
     let getStylesheetName =
         function
         | { ComponentName = Some n } as c -> Some n
@@ -260,7 +258,6 @@ let themePropsDocument (additionalOpens: string list) (api: MuiComponentApi) =
     |> String.concat Environment.NewLine
 
 let themeOverridesDocument (additionalOpens: string list) (api: MuiComponentApi) =
-
     let getCompAndStylesheetName =
         function
         | { ComponentName = Some n } as c -> Some(c, n)

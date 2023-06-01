@@ -72,21 +72,6 @@ let MuiTypographyFromMarkdownHeader level (props: IHeadingProperties) =
 
 [<ReactMemoComponent>]
 let MarkdownLoaderView (state: State) dispatch =
-
-    let markdownCodeRender = React.useCallback(
-        (fun (props: ICodeProperties) ->
-            match state with
-            | Loaded (Ok (path, _)) ->
-                if props.language = "sample" then
-                    let path = path.[0 .. path.Length - 2] @ [ props.value ]
-                    console.log $"Viewing path: {path}"
-                    SampleViewer path
-                else
-                    CommonViews.Code props.language props.value
-            | _ -> Html.none
-        ), [| state |]
-    )
-
     match state with
     | Initial -> Html.none
     | Loading ->
@@ -115,7 +100,7 @@ let MarkdownLoaderView (state: State) dispatch =
     | Loaded (Ok (path, content)) ->
         React.fragment [
             Mui.tooltip [
-                tooltip.title ("Edit this page")
+                tooltip.title "Edit this page"
                 tooltip.children (
                     Mui.iconButton [
                         prop.style [ style.floatStyle.right ]
@@ -123,10 +108,11 @@ let MarkdownLoaderView (state: State) dispatch =
                             Constants.SourceRepoDocsAppArticleDirEditUrl + (String.concat "/" path)
                         )
                         iconButton.component' "a"
-                        iconButton.children (Feliz.MaterialUI.Icons.editIcon [])
+                        iconButton.children (Icons.editIcon [])
                     ]
                 )
             ]
+
             Markdown.markdown [
                 markdown.source content
                 markdown.components [
@@ -135,13 +121,20 @@ let MarkdownLoaderView (state: State) dispatch =
                             typography.paragraph true
                             typography.children props.children
                         ])
+
                     markdown.components.linkReference (fun props ->
                         Mui.link [
                             prop.href props.href
                             link.children props.children
                         ])
 
-                    markdown.components.code markdownCodeRender
+                    markdown.components.code (fun props ->
+                        if props.className = "sample" then
+                            let path = path[0 .. path.Length - 2] @ props.children
+                            SampleViewer path
+                        else
+                            CommonViews.Code props.className props.children
+                    )
 
                     markdown.components.h1 (fun props ->
                         Mui.typography [

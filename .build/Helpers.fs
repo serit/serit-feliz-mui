@@ -28,7 +28,7 @@ module Npm =
         | RunSilent of string
         | RunTest of string
         | Test
-        | Custom of string
+        | Custom of string list
 
     let npmFileName =
         ProcessUtils.tryFindFileOnPath "npm"
@@ -47,12 +47,12 @@ module Npm =
         | Forced -> " --force"
 
     let private parse = function
-        | Install installArgs -> sprintf "install%s" (installArgs |> parseInstallArgs)
-        | Run str -> sprintf "run %s" str
-        | RunSilent str -> sprintf "run --silent %s" str
-        | RunTest str -> sprintf "run --silent %s" str
+        | Install installArgs -> [ "install"; $"%s{(installArgs |> parseInstallArgs)}" ]
+        | Run str -> [ "run"; $"%s{str}" ]
+        | RunSilent str -> [ "run"; $"--silent %s{str}" ]
+        | RunTest str -> [ "run"; $"--silent %s{str}" ]
         | Custom str -> str
-        | Test -> "test --silent"
+        | Test -> [ "test"; "--silent" ]
 
      /// Runs the given process and returns the process result.
     let private execute (npmParams: NpmParams) command =
@@ -61,7 +61,7 @@ module Npm =
         let args = command |> parse
         try
             let procResult =
-                CreateProcess.fromRawCommand npmPath [args]
+                CreateProcess.fromRawCommand npmPath args
                 |> CreateProcess.withWorkingDirectory npmParams.WorkingDirectory
                 |> CreateProcess.withTimeout npmParams.Timeout
                 |> Proc.run

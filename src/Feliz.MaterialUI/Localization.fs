@@ -73,8 +73,16 @@ type Locale =
   static member inline kkKZ: Theme = import "kkKZ" "@mui/material/locale"
   /// Korean
   static member inline koKR: Theme = import "koKR" "@mui/material/locale"
+  /// Kurdish (Central)
+  static member inline kuCKB: Theme = import "kuCKB" "@mui/material/locale"
   /// Macedonian
   static member inline mkMK: Theme = import "mkMK" "@mui/material/locale"
+  /// Myanmar
+  static member inline myMY: Theme = import "myMY" "@mui/material/locale"
+  /// Malay
+  static member inline msMS: Theme = import "msMS" "@mui/material/locale"
+  /// Nepali
+  static member inline neNP: Theme = import "neNP" "@mui/material/locale"
   /// Norwegian (bokmål)
   static member inline nbNO: Theme = import "nbNO" "@mui/material/locale"
   /// Persian
@@ -103,6 +111,8 @@ type Locale =
   static member inline thTH: Theme = import "thTH" "@mui/material/locale"
   /// Turkish
   static member inline trTR: Theme = import "trTR" "@mui/material/locale"
+  /// Tagalog
+  static member inline tlTL: Theme = import "tlTL" "@mui/material/locale"
   /// Ukrainian
   static member inline ukUA: Theme = import "ukUA" "@mui/material/locale"
   /// Urdu (Pakistan)

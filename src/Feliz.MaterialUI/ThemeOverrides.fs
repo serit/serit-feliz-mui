@@ -26,9 +26,9 @@ module themeOverrides =
         /// Styles applied to the root element unless `square={true}`.
         static member inline rounded(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAccordion.styleOverrides.rounded", createObj !!styles)
         /// State class applied to the root element if `expanded={true}`.
-        static member inline expanded(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAccordion.styleOverrides.expanded", createObj !!styles)
+        static member inline expandedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAccordion.styleOverrides.expandedSTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAccordion.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAccordion.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element unless `disableGutters={true}`.
         static member inline gutters(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAccordion.styleOverrides.gutters", createObj !!styles)
         /// Styles applied to the region element, the container of the children.
@@ -57,11 +57,11 @@ module themeOverrides =
         /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAccordionSummary.styleOverrides.root", createObj !!styles)
         /// State class applied to the root element, children wrapper element and `IconButton` component if `expanded={true}`.
-        static member inline expanded(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAccordionSummary.styleOverrides.expanded", createObj !!styles)
+        static member inline expandedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAccordionSummary.styleOverrides.expandedSTATE", createObj !!styles)
         /// State class applied to the ButtonBase root element if the button is keyboard focused.
-        static member inline focusVisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAccordionSummary.styleOverrides.focusVisible", createObj !!styles)
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAccordionSummary.styleOverrides.focusVisibleSTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAccordionSummary.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAccordionSummary.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element unless `disableGutters={true}`.
         static member inline gutters(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAccordionSummary.styleOverrides.gutters", createObj !!styles)
         /// Styles applied to the children wrapper element unless `disableGutters={true}`.
@@ -156,8 +156,10 @@ module themeOverrides =
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAutocomplete.styleOverrides.root", createObj !!styles)
         /// Styles applied to the root element if `fullWidth={true}`.
         static member inline fullWidth(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAutocomplete.styleOverrides.fullWidth", createObj !!styles)
+        /// State class applied to the root element if the listbox is displayed.
+        static member inline expandedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAutocomplete.styleOverrides.expandedSTATE", createObj !!styles)
         /// State class applied to the root element if focused.
-        static member inline focused(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAutocomplete.styleOverrides.focused", createObj !!styles)
+        static member inline focusedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAutocomplete.styleOverrides.focusedSTATE", createObj !!styles)
         /// Styles applied to the tag elements, e.g. the chips.
         static member inline tag(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAutocomplete.styleOverrides.tag", createObj !!styles)
         /// Styles applied to the tag elements, e.g. the chips if `size="small"`.
@@ -242,21 +244,21 @@ module themeOverrides =
       type muiBadge =
         /// Allows to create new variants for Material UI components. These new variants can specify what styles the component should have when that specific variant prop value is applied.
         static member inline variants([<ParamArray>] values: {| props: #seq<IReactProperty>; style: #seq<IStyleAttribute> |} []) : IThemeProp = theme.componentVariants("MuiBadge", !!values)
-        /// Class name applied to the root element.
+        /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.root", createObj !!styles)
-        /// Class name applied to the badge `span` element.
+        /// Styles applied to the badge `span` element.
         static member inline badge(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.badge", createObj !!styles)
-        /// Class name applied to the badge `span` element if `variant="dot"`.
+        /// Styles applied to the badge `span` element if `variant="dot"`.
         static member inline dot(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.dot", createObj !!styles)
-        /// Class name applied to the badge `span` element if `variant="standard"`.
+        /// Styles applied to the badge `span` element if `variant="standard"`.
         static member inline standard(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.standard", createObj !!styles)
-        /// Class name applied to the badge `span` element if `anchorOrigin={{ 'top', 'right' }}`.
+        /// Styles applied to the badge `span` element if `anchorOrigin={{ 'top', 'right' }}`.
         static member inline anchorOriginTopRight(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.anchorOriginTopRight", createObj !!styles)
-        /// Class name applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'right' }}`.
+        /// Styles applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'right' }}`.
         static member inline anchorOriginBottomRight(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.anchorOriginBottomRight", createObj !!styles)
-        /// Class name applied to the badge `span` element if `anchorOrigin={{ 'top', 'left' }}`.
+        /// Styles applied to the badge `span` element if `anchorOrigin={{ 'top', 'left' }}`.
         static member inline anchorOriginTopLeft(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.anchorOriginTopLeft", createObj !!styles)
-        /// Class name applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'left' }}`.
+        /// Styles applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'left' }}`.
         static member inline anchorOriginBottomLeft(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.anchorOriginBottomLeft", createObj !!styles)
         /// State class applied to the badge `span` element if `invisible={true}`.
         static member inline invisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.invisible", createObj !!styles)
@@ -272,25 +274,25 @@ module themeOverrides =
         static member inline colorSuccess(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.colorSuccess", createObj !!styles)
         /// Styles applied to the badge `span` element if `color="warning"`.
         static member inline colorWarning(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.colorWarning", createObj !!styles)
-        /// Class name applied to the badge `span` element if `anchorOrigin={{ 'top', 'right' }} overlap="rectangular"`.
+        /// Styles applied to the badge `span` element if `anchorOrigin={{ 'top', 'right' }} overlap="rectangular"`.
         static member inline anchorOriginTopRightRectangular(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.anchorOriginTopRightRectangular", createObj !!styles)
-        /// Class name applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'right' }} overlap="rectangular"`.
+        /// Styles applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'right' }} overlap="rectangular"`.
         static member inline anchorOriginBottomRightRectangular(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.anchorOriginBottomRightRectangular", createObj !!styles)
-        /// Class name applied to the badge `span` element if `anchorOrigin={{ 'top', 'left' }} overlap="rectangular"`.
+        /// Styles applied to the badge `span` element if `anchorOrigin={{ 'top', 'left' }} overlap="rectangular"`.
         static member inline anchorOriginTopLeftRectangular(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.anchorOriginTopLeftRectangular", createObj !!styles)
-        /// Class name applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'left' }} overlap="rectangular"`.
+        /// Styles applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'left' }} overlap="rectangular"`.
         static member inline anchorOriginBottomLeftRectangular(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.anchorOriginBottomLeftRectangular", createObj !!styles)
-        /// Class name applied to the badge `span` element if `anchorOrigin={{ 'top', 'right' }} overlap="circular"`.
+        /// Styles applied to the badge `span` element if `anchorOrigin={{ 'top', 'right' }} overlap="circular"`.
         static member inline anchorOriginTopRightCircular(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.anchorOriginTopRightCircular", createObj !!styles)
-        /// Class name applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'right' }} overlap="circular"`.
+        /// Styles applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'right' }} overlap="circular"`.
         static member inline anchorOriginBottomRightCircular(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.anchorOriginBottomRightCircular", createObj !!styles)
-        /// Class name applied to the badge `span` element if `anchorOrigin={{ 'top', 'left' }} overlap="circular"`.
+        /// Styles applied to the badge `span` element if `anchorOrigin={{ 'top', 'left' }} overlap="circular"`.
         static member inline anchorOriginTopLeftCircular(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.anchorOriginTopLeftCircular", createObj !!styles)
-        /// Class name applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'left' }} overlap="circular"`.
+        /// Styles applied to the badge `span` element if `anchorOrigin={{ 'bottom', 'left' }} overlap="circular"`.
         static member inline anchorOriginBottomLeftCircular(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.anchorOriginBottomLeftCircular", createObj !!styles)
-        /// Class name applied to the badge `span` element if `overlap="rectangular"`.
+        /// Styles applied to the badge `span` element if `overlap="rectangular"`.
         static member inline overlapRectangular(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.overlapRectangular", createObj !!styles)
-        /// Class name applied to the badge `span` element if `overlap="circular"`.
+        /// Styles applied to the badge `span` element if `overlap="circular"`.
         static member inline overlapCircular(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBadge.styleOverrides.overlapCircular", createObj !!styles)
 
       [<Erase>]
@@ -307,7 +309,7 @@ module themeOverrides =
         /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBottomNavigationAction.styleOverrides.root", createObj !!styles)
         /// State class applied to the root element if selected.
-        static member inline selected(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBottomNavigationAction.styleOverrides.selected", createObj !!styles)
+        static member inline selectedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBottomNavigationAction.styleOverrides.selectedSTATE", createObj !!styles)
         /// State class applied to the root element if `showLabel={false}` and not selected.
         static member inline iconOnly(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiBottomNavigationAction.styleOverrides.iconOnly", createObj !!styles)
         /// Styles applied to the label's span element.
@@ -383,9 +385,9 @@ module themeOverrides =
         /// Styles applied to the root element if `disableElevation={true}`.
         static member inline disableElevation(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButton.styleOverrides.disableElevation", createObj !!styles)
         /// State class applied to the ButtonBase root element if the button is keyboard focused.
-        static member inline focusVisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButton.styleOverrides.focusVisible", createObj !!styles)
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButton.styleOverrides.focusVisibleSTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButton.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButton.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element if `color="inherit"`.
         static member inline colorInherit(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButton.styleOverrides.colorInherit", createObj !!styles)
         /// Styles applied to the root element if `size="small"` and `variant="text"`.
@@ -432,9 +434,9 @@ module themeOverrides =
         /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButtonBase.styleOverrides.root", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButtonBase.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButtonBase.styleOverrides.disabledSTATE", createObj !!styles)
         /// State class applied to the root element if keyboard focused.
-        static member inline focusVisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButtonBase.styleOverrides.focusVisible", createObj !!styles)
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButtonBase.styleOverrides.focusVisibleSTATE", createObj !!styles)
 
       [<Erase>]
       type muiButtonGroup =
@@ -451,7 +453,7 @@ module themeOverrides =
         /// Styles applied to the root element if `disableElevation={true}`.
         static member inline disableElevation(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButtonGroup.styleOverrides.disableElevation", createObj !!styles)
         /// State class applied to the child elements if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButtonGroup.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButtonGroup.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element if `fullWidth={true}`.
         static member inline fullWidth(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiButtonGroup.styleOverrides.fullWidth", createObj !!styles)
         /// Styles applied to the root element if `orientation="vertical"`.
@@ -507,7 +509,7 @@ module themeOverrides =
         /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiCardActionArea.styleOverrides.root", createObj !!styles)
         /// State class applied to the ButtonBase root element if the action area is keyboard focused.
-        static member inline focusVisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiCardActionArea.styleOverrides.focusVisible", createObj !!styles)
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiCardActionArea.styleOverrides.focusVisibleSTATE", createObj !!styles)
         /// Styles applied to the overlay that covers the action area when it is keyboard focused.
         static member inline focusHighlight(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiCardActionArea.styleOverrides.focusHighlight", createObj !!styles)
 
@@ -562,9 +564,9 @@ module themeOverrides =
         /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiCheckbox.styleOverrides.root", createObj !!styles)
         /// State class applied to the root element if `checked={true}`.
-        static member inline checked'(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiCheckbox.styleOverrides.checked", createObj !!styles)
+        static member inline checkedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiCheckbox.styleOverrides.checkedSTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiCheckbox.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiCheckbox.styleOverrides.disabledSTATE", createObj !!styles)
         /// State class applied to the root element if `indeterminate={true}`.
         static member inline indeterminate(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiCheckbox.styleOverrides.indeterminate", createObj !!styles)
         /// Styles applied to the root element if `color="primary"`.
@@ -595,7 +597,7 @@ module themeOverrides =
         /// Styles applied to the root element if `color="warning"`.
         static member inline colorWarning(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiChip.styleOverrides.colorWarning", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiChip.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiChip.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element if `onClick` is defined or `clickable={true}`.
         static member inline clickable(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiChip.styleOverrides.clickable", createObj !!styles)
         /// Styles applied to the root element if `onClick` and `color="primary"` is defined or `clickable={true}`.
@@ -665,7 +667,7 @@ module themeOverrides =
         /// Styles applied to the deleteIcon element if `color="secondary"` and `variant="filled"`.
         static member inline deleteIconFilledColorSecondary(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiChip.styleOverrides.deleteIconFilledColorSecondary", createObj !!styles)
         /// State class applied to the root element if keyboard focused.
-        static member inline focusVisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiChip.styleOverrides.focusVisible", createObj !!styles)
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiChip.styleOverrides.focusVisibleSTATE", createObj !!styles)
 
       [<Erase>]
       type muiCircularProgress =
@@ -874,9 +876,9 @@ module themeOverrides =
         /// Styles applied to the root element if `variant="circular"`.
         static member inline circular(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFab.styleOverrides.circular", createObj !!styles)
         /// State class applied to the ButtonBase root element if the button is keyboard focused.
-        static member inline focusVisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFab.styleOverrides.focusVisible", createObj !!styles)
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFab.styleOverrides.focusVisibleSTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFab.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFab.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element if `color="inherit"`.
         static member inline colorInherit(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFab.styleOverrides.colorInherit", createObj !!styles)
         /// Styles applied to the root element if `size="small"``.
@@ -895,15 +897,15 @@ module themeOverrides =
         /// Styles applied to the root element unless `disableUnderline={true}`.
         static member inline underline(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFilledInput.styleOverrides.underline", createObj !!styles)
         /// State class applied to the root element if the component is focused.
-        static member inline focused(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFilledInput.styleOverrides.focused", createObj !!styles)
+        static member inline focusedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFilledInput.styleOverrides.focusedSTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFilledInput.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFilledInput.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element if `startAdornment` is provided.
         static member inline adornedStart(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFilledInput.styleOverrides.adornedStart", createObj !!styles)
         /// Styles applied to the root element if `endAdornment` is provided.
         static member inline adornedEnd(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFilledInput.styleOverrides.adornedEnd", createObj !!styles)
         /// State class applied to the root element if `error={true}`.
-        static member inline error(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFilledInput.styleOverrides.error", createObj !!styles)
+        static member inline errorSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFilledInput.styleOverrides.errorSTATE", createObj !!styles)
         /// Styles applied to the input element if `size="small"`.
         static member inline sizeSmall(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFilledInput.styleOverrides.sizeSmall", createObj !!styles)
         /// Styles applied to the root element if `multiline={true}`.
@@ -922,6 +924,8 @@ module themeOverrides =
         static member inline inputAdornedStart(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFilledInput.styleOverrides.inputAdornedStart", createObj !!styles)
         /// Styles applied to the input element if `endAdornment` is provided.
         static member inline inputAdornedEnd(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFilledInput.styleOverrides.inputAdornedEnd", createObj !!styles)
+        /// Styles applied to the input element if `type="search"`.
+        static member inline inputTypeSearch(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFilledInput.styleOverrides.inputTypeSearch", createObj !!styles)
 
       [<Erase>]
       type muiFormControl =
@@ -949,11 +953,15 @@ module themeOverrides =
         /// Styles applied to the root element if `labelPlacement="bottom"`.
         static member inline labelPlacementBottom(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormControlLabel.styleOverrides.labelPlacementBottom", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormControlLabel.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormControlLabel.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the label's Typography component.
         static member inline label(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormControlLabel.styleOverrides.label", createObj !!styles)
         /// State class applied to the root element if `error={true}`.
-        static member inline error(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormControlLabel.styleOverrides.error", createObj !!styles)
+        static member inline errorSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormControlLabel.styleOverrides.errorSTATE", createObj !!styles)
+        /// State class applied to the root element if `required={true}`.
+        static member inline requiredSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormControlLabel.styleOverrides.requiredSTATE", createObj !!styles)
+        /// Styles applied to the asterisk element.
+        static member inline asterisk(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormControlLabel.styleOverrides.asterisk", createObj !!styles)
 
       [<Erase>]
       type muiFormGroup =
@@ -964,7 +972,7 @@ module themeOverrides =
         /// Styles applied to the root element if `row={true}`.
         static member inline row(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormGroup.styleOverrides.row", createObj !!styles)
         /// State class applied to the root element if `error={true}`.
-        static member inline error(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormGroup.styleOverrides.error", createObj !!styles)
+        static member inline errorSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormGroup.styleOverrides.errorSTATE", createObj !!styles)
 
       [<Erase>]
       type muiFormHelperText =
@@ -973,19 +981,19 @@ module themeOverrides =
         /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormHelperText.styleOverrides.root", createObj !!styles)
         /// State class applied to the root element if `error={true}`.
-        static member inline error(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormHelperText.styleOverrides.error", createObj !!styles)
+        static member inline errorSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormHelperText.styleOverrides.errorSTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormHelperText.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormHelperText.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element if `size="small"`.
         static member inline sizeSmall(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormHelperText.styleOverrides.sizeSmall", createObj !!styles)
         /// Styles applied to the root element if `variant="filled"` or `variant="outlined"`.
         static member inline contained(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormHelperText.styleOverrides.contained", createObj !!styles)
         /// State class applied to the root element if `focused={true}`.
-        static member inline focused(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormHelperText.styleOverrides.focused", createObj !!styles)
+        static member inline focusedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormHelperText.styleOverrides.focusedSTATE", createObj !!styles)
         /// State class applied to the root element if `filled={true}`.
         static member inline filled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormHelperText.styleOverrides.filled", createObj !!styles)
         /// State class applied to the root element if `required={true}`.
-        static member inline required(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormHelperText.styleOverrides.required", createObj !!styles)
+        static member inline requiredSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormHelperText.styleOverrides.requiredSTATE", createObj !!styles)
 
       [<Erase>]
       type muiFormLabel =
@@ -996,15 +1004,15 @@ module themeOverrides =
         /// Styles applied to the root element if the color is secondary.
         static member inline colorSecondary(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormLabel.styleOverrides.colorSecondary", createObj !!styles)
         /// State class applied to the root element if `focused={true}`.
-        static member inline focused(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormLabel.styleOverrides.focused", createObj !!styles)
+        static member inline focusedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormLabel.styleOverrides.focusedSTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormLabel.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormLabel.styleOverrides.disabledSTATE", createObj !!styles)
         /// State class applied to the root element if `error={true}`.
-        static member inline error(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormLabel.styleOverrides.error", createObj !!styles)
+        static member inline errorSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormLabel.styleOverrides.errorSTATE", createObj !!styles)
         /// State class applied to the root element if `filled={true}`.
         static member inline filled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormLabel.styleOverrides.filled", createObj !!styles)
         /// State class applied to the root element if `required={true}`.
-        static member inline required(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormLabel.styleOverrides.required", createObj !!styles)
+        static member inline requiredSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormLabel.styleOverrides.requiredSTATE", createObj !!styles)
         /// Styles applied to the asterisk element.
         static member inline asterisk(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiFormLabel.styleOverrides.asterisk", createObj !!styles)
 
@@ -1094,7 +1102,7 @@ module themeOverrides =
         /// Styles applied to the root element if `color="warning"`.
         static member inline colorWarning(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiIconButton.styleOverrides.colorWarning", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiIconButton.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiIconButton.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element if `size="small"`.
         static member inline sizeSmall(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiIconButton.styleOverrides.sizeSmall", createObj !!styles)
         /// Styles applied to the root element if `size="medium"`.
@@ -1172,15 +1180,15 @@ module themeOverrides =
         /// Styles applied to the root element if the component is a descendant of `FormControl`.
         static member inline formControl(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.formControl", createObj !!styles)
         /// Styles applied to the root element if the component is focused.
-        static member inline focused(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.focused", createObj !!styles)
+        static member inline focusedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.focusedSTATE", createObj !!styles)
         /// Styles applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element if color secondary.
         static member inline colorSecondary(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.colorSecondary", createObj !!styles)
         /// Styles applied to the root element unless `disableUnderline={true}`.
         static member inline underline(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.underline", createObj !!styles)
         /// State class applied to the root element if `error={true}`.
-        static member inline error(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.error", createObj !!styles)
+        static member inline errorSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.errorSTATE", createObj !!styles)
         /// Styles applied to the input element if `size="small"`.
         static member inline sizeSmall(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.sizeSmall", createObj !!styles)
         /// Styles applied to the root element if `multiline={true}`.
@@ -1193,6 +1201,10 @@ module themeOverrides =
         static member inline inputSizeSmall(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.inputSizeSmall", createObj !!styles)
         /// Styles applied to the input element if `multiline={true}`.
         static member inline inputMultiline(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.inputMultiline", createObj !!styles)
+        /// Styles applied to the input element if `startAdornment` is provided.
+        static member inline inputAdornedStart(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.inputAdornedStart", createObj !!styles)
+        /// Styles applied to the input element if `endAdornment` is provided.
+        static member inline inputAdornedEnd(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.inputAdornedEnd", createObj !!styles)
         /// Styles applied to the input element if `type="search"`.
         static member inline inputTypeSearch(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInput.styleOverrides.inputTypeSearch", createObj !!styles)
 
@@ -1228,15 +1240,15 @@ module themeOverrides =
         /// Styles applied to the root element if the component is a descendant of `FormControl`.
         static member inline formControl(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputBase.styleOverrides.formControl", createObj !!styles)
         /// Styles applied to the root element if the component is focused.
-        static member inline focused(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputBase.styleOverrides.focused", createObj !!styles)
+        static member inline focusedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputBase.styleOverrides.focusedSTATE", createObj !!styles)
         /// Styles applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputBase.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputBase.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element if `startAdornment` is provided.
         static member inline adornedStart(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputBase.styleOverrides.adornedStart", createObj !!styles)
         /// Styles applied to the root element if `endAdornment` is provided.
         static member inline adornedEnd(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputBase.styleOverrides.adornedEnd", createObj !!styles)
         /// State class applied to the root element if `error={true}`.
-        static member inline error(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputBase.styleOverrides.error", createObj !!styles)
+        static member inline errorSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputBase.styleOverrides.errorSTATE", createObj !!styles)
         /// Styles applied to the input element if `size="small"`.
         static member inline sizeSmall(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputBase.styleOverrides.sizeSmall", createObj !!styles)
         /// Styles applied to the root element if `multiline={true}`.
@@ -1248,7 +1260,7 @@ module themeOverrides =
         /// Styles applied to the root element if `hiddenLabel={true}`.
         static member inline hiddenLabel(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputBase.styleOverrides.hiddenLabel", createObj !!styles)
         /// State class applied to the root element if `readOnly={true}`.
-        static member inline readOnly(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputBase.styleOverrides.readOnly", createObj !!styles)
+        static member inline readOnlySTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputBase.styleOverrides.readOnlySTATE", createObj !!styles)
         /// Styles applied to the input element.
         static member inline input(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputBase.styleOverrides.input", createObj !!styles)
         /// Styles applied to the input element if `size="small"`.
@@ -1271,13 +1283,13 @@ module themeOverrides =
         /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputLabel.styleOverrides.root", createObj !!styles)
         /// State class applied to the root element if `focused={true}`.
-        static member inline focused(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputLabel.styleOverrides.focused", createObj !!styles)
+        static member inline focusedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputLabel.styleOverrides.focusedSTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputLabel.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputLabel.styleOverrides.disabledSTATE", createObj !!styles)
         /// State class applied to the root element if `error={true}`.
-        static member inline error(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputLabel.styleOverrides.error", createObj !!styles)
+        static member inline errorSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputLabel.styleOverrides.errorSTATE", createObj !!styles)
         /// State class applied to the root element if `required={true}`.
-        static member inline required(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputLabel.styleOverrides.required", createObj !!styles)
+        static member inline requiredSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputLabel.styleOverrides.requiredSTATE", createObj !!styles)
         /// State class applied to the asterisk element.
         static member inline asterisk(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiInputLabel.styleOverrides.asterisk", createObj !!styles)
         /// Styles applied to the root element if the component is a descendant of `FormControl`.
@@ -1351,7 +1363,7 @@ module themeOverrides =
         /// Styles applied to the root element if `component="button"`.
         static member inline button(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiLink.styleOverrides.button", createObj !!styles)
         /// State class applied to the root element if the link is keyboard focused.
-        static member inline focusVisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiLink.styleOverrides.focusVisible", createObj !!styles)
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiLink.styleOverrides.focusVisibleSTATE", createObj !!styles)
 
       [<Erase>]
       type muiList =
@@ -1375,13 +1387,13 @@ module themeOverrides =
         /// Styles applied to the container element if `children` includes `ListItemSecondaryAction`.
         static member inline container(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItem.styleOverrides.container", createObj !!styles)
         /// State class applied to the `component`'s `focusVisibleClassName` prop if `button={true}`.
-        static member inline focusVisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItem.styleOverrides.focusVisible", createObj !!styles)
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItem.styleOverrides.focusVisibleSTATE", createObj !!styles)
         /// Styles applied to the component element if dense.
         static member inline dense(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItem.styleOverrides.dense", createObj !!styles)
         /// Styles applied to the component element if `alignItems="flex-start"`.
         static member inline alignItemsFlexStart(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItem.styleOverrides.alignItemsFlexStart", createObj !!styles)
         /// State class applied to the inner `component` element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItem.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItem.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the inner `component` element if `divider={true}`.
         static member inline divider(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItem.styleOverrides.divider", createObj !!styles)
         /// Styles applied to the inner `component` element unless `disableGutters={true}`.
@@ -1393,7 +1405,7 @@ module themeOverrides =
         /// Styles applied to the component element if `children` includes `ListItemSecondaryAction`.
         static member inline secondaryAction(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItem.styleOverrides.secondaryAction", createObj !!styles)
         /// State class applied to the root element if `selected={true}`.
-        static member inline selected(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItem.styleOverrides.selected", createObj !!styles)
+        static member inline selectedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItem.styleOverrides.selectedSTATE", createObj !!styles)
 
       [<Erase>]
       type muiListItemAvatar =
@@ -1411,19 +1423,19 @@ module themeOverrides =
         /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItemButton.styleOverrides.root", createObj !!styles)
         /// State class applied to the `component`'s `focusVisibleClassName` prop.
-        static member inline focusVisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItemButton.styleOverrides.focusVisible", createObj !!styles)
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItemButton.styleOverrides.focusVisibleSTATE", createObj !!styles)
         /// Styles applied to the component element if dense.
         static member inline dense(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItemButton.styleOverrides.dense", createObj !!styles)
         /// Styles applied to the component element if `alignItems="flex-start"`.
         static member inline alignItemsFlexStart(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItemButton.styleOverrides.alignItemsFlexStart", createObj !!styles)
         /// State class applied to the inner `component` element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItemButton.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItemButton.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the inner `component` element if `divider={true}`.
         static member inline divider(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItemButton.styleOverrides.divider", createObj !!styles)
         /// Styles applied to the inner `component` element unless `disableGutters={true}`.
         static member inline gutters(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItemButton.styleOverrides.gutters", createObj !!styles)
         /// State class applied to the root element if `selected={true}`.
-        static member inline selected(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItemButton.styleOverrides.selected", createObj !!styles)
+        static member inline selectedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiListItemButton.styleOverrides.selectedSTATE", createObj !!styles)
 
       [<Erase>]
       type muiListItemIcon =
@@ -1534,9 +1546,9 @@ module themeOverrides =
         /// Styles applied to the root element if `disableElevation={true}`.
         static member inline disableElevation(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiLoadingButton.styleOverrides.disableElevation", createObj !!styles)
         /// State class applied to the ButtonBase root element if the button is keyboard focused.
-        static member inline focusVisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiLoadingButton.styleOverrides.focusVisible", createObj !!styles)
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiLoadingButton.styleOverrides.focusVisibleSTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiLoadingButton.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiLoadingButton.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element if `color="inherit"`.
         static member inline colorInherit(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiLoadingButton.styleOverrides.colorInherit", createObj !!styles)
         /// Styles applied to the root element if `size="small"` and `variant="text"`.
@@ -1615,17 +1627,17 @@ module themeOverrides =
         /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiMenuItem.styleOverrides.root", createObj !!styles)
         /// State class applied to the root element if keyboard focused.
-        static member inline focusVisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiMenuItem.styleOverrides.focusVisible", createObj !!styles)
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiMenuItem.styleOverrides.focusVisibleSTATE", createObj !!styles)
         /// Styles applied to the root element if dense.
         static member inline dense(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiMenuItem.styleOverrides.dense", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiMenuItem.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiMenuItem.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element if `divider={true}`.
         static member inline divider(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiMenuItem.styleOverrides.divider", createObj !!styles)
         /// Styles applied to the inner `component` element unless `disableGutters={true}`.
         static member inline gutters(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiMenuItem.styleOverrides.gutters", createObj !!styles)
         /// State class applied to the root element if `selected={true}`.
-        static member inline selected(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiMenuItem.styleOverrides.selected", createObj !!styles)
+        static member inline selectedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiMenuItem.styleOverrides.selectedSTATE", createObj !!styles)
 
       [<Erase>]
       type muiMenuList =
@@ -1665,10 +1677,12 @@ module themeOverrides =
       type muiModal =
         /// Allows to create new variants for Material UI components. These new variants can specify what styles the component should have when that specific variant prop value is applied.
         static member inline variants([<ParamArray>] values: {| props: #seq<IReactProperty>; style: #seq<IStyleAttribute> |} []) : IThemeProp = theme.componentVariants("MuiModal", !!values)
-        /// Styles applied to the root element.
+        /// Class name applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiModal.styleOverrides.root", createObj !!styles)
-        /// Styles applied to the root element if the `Modal` has exited.
+        /// Class name applied to the root element if the `Modal` has exited.
         static member inline hidden(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiModal.styleOverrides.hidden", createObj !!styles)
+        /// Class name applied to the backdrop element.
+        static member inline backdrop(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiModal.styleOverrides.backdrop", createObj !!styles)
 
       [<Erase>]
       type muiNativeSelect =
@@ -1687,7 +1701,7 @@ module themeOverrides =
         /// Styles applied to the select component if `variant="standard"`.
         static member inline standard(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiNativeSelect.styleOverrides.standard", createObj !!styles)
         /// State class applied to the select component `disabled` class.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiNativeSelect.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiNativeSelect.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the icon component.
         static member inline icon(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiNativeSelect.styleOverrides.icon", createObj !!styles)
         /// Styles applied to the icon component if the popup is open.
@@ -1700,6 +1714,8 @@ module themeOverrides =
         static member inline iconStandard(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiNativeSelect.styleOverrides.iconStandard", createObj !!styles)
         /// Styles applied to the underlying native input component.
         static member inline nativeInput(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiNativeSelect.styleOverrides.nativeInput", createObj !!styles)
+        /// State class applied to the select component `error` class.
+        static member inline errorSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiNativeSelect.styleOverrides.errorSTATE", createObj !!styles)
 
       [<Erase>]
       type muiOutlinedInput =
@@ -1710,15 +1726,15 @@ module themeOverrides =
         /// Styles applied to the root element if the color is secondary.
         static member inline colorSecondary(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiOutlinedInput.styleOverrides.colorSecondary", createObj !!styles)
         /// Styles applied to the root element if the component is focused.
-        static member inline focused(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiOutlinedInput.styleOverrides.focused", createObj !!styles)
+        static member inline focusedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiOutlinedInput.styleOverrides.focusedSTATE", createObj !!styles)
         /// Styles applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiOutlinedInput.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiOutlinedInput.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element if `startAdornment` is provided.
         static member inline adornedStart(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiOutlinedInput.styleOverrides.adornedStart", createObj !!styles)
         /// Styles applied to the root element if `endAdornment` is provided.
         static member inline adornedEnd(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiOutlinedInput.styleOverrides.adornedEnd", createObj !!styles)
         /// State class applied to the root element if `error={true}`.
-        static member inline error(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiOutlinedInput.styleOverrides.error", createObj !!styles)
+        static member inline errorSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiOutlinedInput.styleOverrides.errorSTATE", createObj !!styles)
         /// Styles applied to the input element if `size="small"`.
         static member inline sizeSmall(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiOutlinedInput.styleOverrides.sizeSmall", createObj !!styles)
         /// Styles applied to the root element if `multiline={true}`.
@@ -1735,6 +1751,8 @@ module themeOverrides =
         static member inline inputAdornedStart(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiOutlinedInput.styleOverrides.inputAdornedStart", createObj !!styles)
         /// Styles applied to the input element if `endAdornment` is provided.
         static member inline inputAdornedEnd(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiOutlinedInput.styleOverrides.inputAdornedEnd", createObj !!styles)
+        /// Styles applied to the input element if `type="search"`.
+        static member inline inputTypeSearch(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiOutlinedInput.styleOverrides.inputTypeSearch", createObj !!styles)
 
       [<Erase>]
       type muiPagination =
@@ -1777,16 +1795,16 @@ module themeOverrides =
         static member inline rounded(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiPaginationItem.styleOverrides.rounded", createObj !!styles)
         /// Styles applied to the root element if `type="start-ellipsis"` or `type="end-ellipsis"`.
         static member inline ellipsis(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiPaginationItem.styleOverrides.ellipsis", createObj !!styles)
-        /// Styles applyed to the root element if `type="first"` or type="last".
+        /// Styles applied to the root element if `type="first"` or type="last".
         static member inline firstLast(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiPaginationItem.styleOverrides.firstLast", createObj !!styles)
-        /// Styles applyed to the root element if `type="previous"` or type="next".
+        /// Styles applied to the root element if `type="previous"` or type="next".
         static member inline previousNext(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiPaginationItem.styleOverrides.previousNext", createObj !!styles)
         /// State class applied to the root element if keyboard focused.
-        static member inline focusVisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiPaginationItem.styleOverrides.focusVisible", createObj !!styles)
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiPaginationItem.styleOverrides.focusVisibleSTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiPaginationItem.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiPaginationItem.styleOverrides.disabledSTATE", createObj !!styles)
         /// State class applied to the root element if `selected={true}`.
-        static member inline selected(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiPaginationItem.styleOverrides.selected", createObj !!styles)
+        static member inline selectedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiPaginationItem.styleOverrides.selectedSTATE", createObj !!styles)
         /// Styles applied to the icon to display.
         static member inline icon(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiPaginationItem.styleOverrides.icon", createObj !!styles)
 
@@ -1844,9 +1862,9 @@ module themeOverrides =
         /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRadio.styleOverrides.root", createObj !!styles)
         /// State class applied to the root element if `checked={true}`.
-        static member inline checked'(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRadio.styleOverrides.checked", createObj !!styles)
+        static member inline checkedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRadio.styleOverrides.checkedSTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRadio.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRadio.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element if `color="primary"`.
         static member inline colorPrimary(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRadio.styleOverrides.colorPrimary", createObj !!styles)
         /// Styles applied to the root element if `color="secondary"`.
@@ -1861,7 +1879,7 @@ module themeOverrides =
         /// Styles applied to the root element if `row={true}`.
         static member inline row(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRadioGroup.styleOverrides.row", createObj !!styles)
         /// State class applied to the root element if `error={true}`.
-        static member inline error(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRadioGroup.styleOverrides.error", createObj !!styles)
+        static member inline errorSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRadioGroup.styleOverrides.errorSTATE", createObj !!styles)
 
       [<Erase>]
       type muiRating =
@@ -1876,11 +1894,11 @@ module themeOverrides =
         /// Styles applied to the root element if `size="large"`.
         static member inline sizeLarge(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRating.styleOverrides.sizeLarge", createObj !!styles)
         /// Styles applied to the root element if `readOnly={true}`.
-        static member inline readOnly(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRating.styleOverrides.readOnly", createObj !!styles)
+        static member inline readOnlySTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRating.styleOverrides.readOnlySTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRating.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRating.styleOverrides.disabledSTATE", createObj !!styles)
         /// State class applied to the root element if keyboard focused.
-        static member inline focusVisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRating.styleOverrides.focusVisible", createObj !!styles)
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRating.styleOverrides.focusVisibleSTATE", createObj !!styles)
         /// Visually hide an element.
         static member inline visuallyHidden(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiRating.styleOverrides.visuallyHidden", createObj !!styles)
         /// Styles applied to the label elements.
@@ -1924,7 +1942,7 @@ module themeOverrides =
         /// Styles applied to the select component if `variant="standard"`.
         static member inline standard(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSelect.styleOverrides.standard", createObj !!styles)
         /// State class applied to the select component `disabled` class.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSelect.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSelect.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the icon component.
         static member inline icon(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSelect.styleOverrides.icon", createObj !!styles)
         /// Styles applied to the icon component if the popup is open.
@@ -1937,6 +1955,8 @@ module themeOverrides =
         static member inline iconStandard(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSelect.styleOverrides.iconStandard", createObj !!styles)
         /// Styles applied to the underlying native input component.
         static member inline nativeInput(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSelect.styleOverrides.nativeInput", createObj !!styles)
+        /// State class applied to the root element if `error={true}`.
+        static member inline errorSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSelect.styleOverrides.errorSTATE", createObj !!styles)
 
       [<Erase>]
       type muiSkeleton =
@@ -1967,57 +1987,57 @@ module themeOverrides =
       type muiSlider =
         /// Allows to create new variants for Material UI components. These new variants can specify what styles the component should have when that specific variant prop value is applied.
         static member inline variants([<ParamArray>] values: {| props: #seq<IReactProperty>; style: #seq<IStyleAttribute> |} []) : IThemeProp = theme.componentVariants("MuiSlider", !!values)
-        /// Class name applied to the root element.
+        /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.root", createObj !!styles)
-        /// Class name applied to the root element if `color="primary"`.
+        /// Styles applied to the root element if `color="primary"`.
         static member inline colorPrimary(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.colorPrimary", createObj !!styles)
-        /// Class name applied to the root element if `color="secondary"`.
+        /// Styles applied to the root element if `color="secondary"`.
         static member inline colorSecondary(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.colorSecondary", createObj !!styles)
-        /// Class name applied to the root element if `marks` is provided with at least one label.
+        /// Styles applied to the root element if `marks` is provided with at least one label.
         static member inline marked(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.marked", createObj !!styles)
-        /// Class name applied to the root element if `orientation="vertical"`.
+        /// Styles applied to the root element if `orientation="vertical"`.
         static member inline vertical(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.vertical", createObj !!styles)
         /// State class applied to the root and thumb element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.disabledSTATE", createObj !!styles)
         /// State class applied to the root if a thumb is being dragged.
         static member inline dragging(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.dragging", createObj !!styles)
-        /// Class name applied to the rail element.
+        /// Styles applied to the rail element.
         static member inline rail(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.rail", createObj !!styles)
-        /// Class name applied to the track element.
+        /// Styles applied to the track element.
         static member inline track(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.track", createObj !!styles)
-        /// Class name applied to the root element if `track={false}`.
+        /// Styles applied to the root element if `track={false}`.
         static member inline trackFalse(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.trackFalse", createObj !!styles)
-        /// Class name applied to the root element if `track="inverted"`.
+        /// Styles applied to the root element if `track="inverted"`.
         static member inline trackInverted(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.trackInverted", createObj !!styles)
-        /// Class name applied to the thumb element.
+        /// Styles applied to the thumb element.
         static member inline thumb(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.thumb", createObj !!styles)
         /// State class applied to the thumb element if it's active.
-        static member inline active(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.active", createObj !!styles)
+        static member inline activeSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.activeSTATE", createObj !!styles)
         /// State class applied to the thumb element if keyboard focused.
-        static member inline focusVisible(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.focusVisible", createObj !!styles)
-        /// Class name applied to the mark element.
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.focusVisibleSTATE", createObj !!styles)
+        /// Styles applied to the mark element.
         static member inline mark(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.mark", createObj !!styles)
-        /// Class name applied to the mark element if active (depending on the value).
+        /// Styles applied to the mark element if active (depending on the value).
         static member inline markActive(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.markActive", createObj !!styles)
-        /// Class name applied to the mark label element.
+        /// Styles applied to the mark label element.
         static member inline markLabel(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.markLabel", createObj !!styles)
-        /// Class name applied to the mark label element if active (depending on the value).
+        /// Styles applied to the mark label element if active (depending on the value).
         static member inline markLabelActive(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.markLabelActive", createObj !!styles)
-        /// Class name applied to the root element if `size="small"`.
+        /// Styles applied to the root element if `size="small"`.
         static member inline sizeSmall(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.sizeSmall", createObj !!styles)
-        /// Class name applied to the thumb element if `color="primary"`.
+        /// Styles applied to the thumb element if `color="primary"`.
         static member inline thumbColorPrimary(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.thumbColorPrimary", createObj !!styles)
-        /// Class name applied to the thumb element if `color="secondary"`.
+        /// Styles applied to the thumb element if `color="secondary"`.
         static member inline thumbColorSecondary(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.thumbColorSecondary", createObj !!styles)
-        /// Class name applied to the thumb element if `size="small"`.
+        /// Styles applied to the thumb element if `size="small"`.
         static member inline thumbSizeSmall(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.thumbSizeSmall", createObj !!styles)
-        /// Class name applied to the thumb label element.
+        /// Styles applied to the thumb label element.
         static member inline valueLabel(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.valueLabel", createObj !!styles)
-        /// Class name applied to the thumb label element if it's open.
+        /// Styles applied to the thumb label element if it's open.
         static member inline valueLabelOpen(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.valueLabelOpen", createObj !!styles)
-        /// Class name applied to the thumb label's circle element.
+        /// Styles applied to the thumb label's circle element.
         static member inline valueLabelCircle(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.valueLabelCircle", createObj !!styles)
-        /// Class name applied to the thumb label's label element.
+        /// Styles applied to the thumb label's label element.
         static member inline valueLabelLabel(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSlider.styleOverrides.valueLabelLabel", createObj !!styles)
 
       [<Erase>]
@@ -2120,7 +2140,7 @@ module themeOverrides =
         /// Styles applied to the root element if `alternativeLabel={true}`.
         static member inline alternativeLabel(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStep.styleOverrides.alternativeLabel", createObj !!styles)
         /// State class applied to the root element if `completed={true}`.
-        static member inline completed(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStep.styleOverrides.completed", createObj !!styles)
+        static member inline completedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStep.styleOverrides.completedSTATE", createObj !!styles)
 
       [<Erase>]
       type muiStepButton =
@@ -2148,11 +2168,11 @@ module themeOverrides =
         /// Styles applied to the root element if `alternativeLabel={true}`.
         static member inline alternativeLabel(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepConnector.styleOverrides.alternativeLabel", createObj !!styles)
         /// State class applied to the root element if `active={true}`.
-        static member inline active(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepConnector.styleOverrides.active", createObj !!styles)
+        static member inline activeSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepConnector.styleOverrides.activeSTATE", createObj !!styles)
         /// State class applied to the root element if `completed={true}`.
-        static member inline completed(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepConnector.styleOverrides.completed", createObj !!styles)
+        static member inline completedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepConnector.styleOverrides.completedSTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepConnector.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepConnector.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the line element.
         static member inline line(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepConnector.styleOverrides.line", createObj !!styles)
         /// Styles applied to the root element if `orientation="horizontal"`.
@@ -2180,11 +2200,11 @@ module themeOverrides =
         /// Styles applied to the SVG text element.
         static member inline text(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepIcon.styleOverrides.text", createObj !!styles)
         /// State class applied to the root element if `active={true}`.
-        static member inline active(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepIcon.styleOverrides.active", createObj !!styles)
+        static member inline activeSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepIcon.styleOverrides.activeSTATE", createObj !!styles)
         /// State class applied to the root element if `completed={true}`.
-        static member inline completed(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepIcon.styleOverrides.completed", createObj !!styles)
+        static member inline completedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepIcon.styleOverrides.completedSTATE", createObj !!styles)
         /// State class applied to the root element if `error={true}`.
-        static member inline error(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepIcon.styleOverrides.error", createObj !!styles)
+        static member inline errorSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepIcon.styleOverrides.errorSTATE", createObj !!styles)
 
       [<Erase>]
       type muiStepLabel =
@@ -2199,13 +2219,13 @@ module themeOverrides =
         /// Styles applied to the label element that wraps `children`.
         static member inline label(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepLabel.styleOverrides.label", createObj !!styles)
         /// State class applied to the label element if `active={true}`.
-        static member inline active(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepLabel.styleOverrides.active", createObj !!styles)
+        static member inline activeSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepLabel.styleOverrides.activeSTATE", createObj !!styles)
         /// State class applied to the label element if `completed={true}`.
-        static member inline completed(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepLabel.styleOverrides.completed", createObj !!styles)
+        static member inline completedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepLabel.styleOverrides.completedSTATE", createObj !!styles)
         /// State class applied to the root and label elements if `error={true}`.
-        static member inline error(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepLabel.styleOverrides.error", createObj !!styles)
+        static member inline errorSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepLabel.styleOverrides.errorSTATE", createObj !!styles)
         /// State class applied to the root and label elements if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepLabel.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepLabel.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the `icon` container element.
         static member inline iconContainer(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiStepLabel.styleOverrides.iconContainer", createObj !!styles)
         /// State class applied to the root and icon container and label if `alternativeLabel={true}`.
@@ -2272,9 +2292,9 @@ module themeOverrides =
         /// Styles applied to the root element if `size="medium"`.
         static member inline sizeMedium(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSwitch.styleOverrides.sizeMedium", createObj !!styles)
         /// State class applied to the internal `SwitchBase` component's `checked` class.
-        static member inline checked'(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSwitch.styleOverrides.checked", createObj !!styles)
+        static member inline checkedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSwitch.styleOverrides.checkedSTATE", createObj !!styles)
         /// State class applied to the internal SwitchBase component's disabled class.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSwitch.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSwitch.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the internal SwitchBase component's input element.
         static member inline input(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiSwitch.styleOverrides.input", createObj !!styles)
         /// Styles used to create the thumb passed to the internal `SwitchBase` component `icon` prop.
@@ -2297,9 +2317,9 @@ module themeOverrides =
         /// Styles applied to the root element if the parent [`Tabs`](/material-ui/api/tabs/) has `textColor="secondary"`.
         static member inline textColorSecondary(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTab.styleOverrides.textColorSecondary", createObj !!styles)
         /// State class applied to the root element if `selected={true}` (controlled by the Tabs component).
-        static member inline selected(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTab.styleOverrides.selected", createObj !!styles)
+        static member inline selectedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTab.styleOverrides.selectedSTATE", createObj !!styles)
         /// State class applied to the root element if `disabled={true}` (controlled by the Tabs component).
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTab.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTab.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the root element if `fullWidth={true}` (controlled by the Tabs component).
         static member inline fullWidth(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTab.styleOverrides.fullWidth", createObj !!styles)
         /// Styles applied to the root element if `wrapped={true}`.
@@ -2409,7 +2429,7 @@ module themeOverrides =
         /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTableRow.styleOverrides.root", createObj !!styles)
         /// State class applied to the root element if `selected={true}`.
-        static member inline selected(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTableRow.styleOverrides.selected", createObj !!styles)
+        static member inline selectedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTableRow.styleOverrides.selectedSTATE", createObj !!styles)
         /// State class applied to the root element if `hover={true}`.
         static member inline hover(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTableRow.styleOverrides.hover", createObj !!styles)
         /// Styles applied to the root element if table variant="head".
@@ -2424,7 +2444,7 @@ module themeOverrides =
         /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTableSortLabel.styleOverrides.root", createObj !!styles)
         /// State class applied to the root element if `active={true}`.
-        static member inline active(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTableSortLabel.styleOverrides.active", createObj !!styles)
+        static member inline activeSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTableSortLabel.styleOverrides.activeSTATE", createObj !!styles)
         /// Styles applied to the icon component.
         static member inline icon(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTableSortLabel.styleOverrides.icon", createObj !!styles)
         /// Styles applied to the icon component if `direction="desc"`.
@@ -2510,7 +2530,7 @@ module themeOverrides =
         /// Styles applied to the root element if `orientation="vertical"`.
         static member inline vertical(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTabScrollButton.styleOverrides.vertical", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTabScrollButton.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTabScrollButton.styleOverrides.disabledSTATE", createObj !!styles)
 
       [<Erase>]
       type muiTextField =
@@ -2617,9 +2637,9 @@ module themeOverrides =
         /// Styles applied to the root element.
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiToggleButton.styleOverrides.root", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiToggleButton.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiToggleButton.styleOverrides.disabledSTATE", createObj !!styles)
         /// State class applied to the root element if `selected={true}`.
-        static member inline selected(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiToggleButton.styleOverrides.selected", createObj !!styles)
+        static member inline selectedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiToggleButton.styleOverrides.selectedSTATE", createObj !!styles)
         /// State class applied to the root element if `color="standard"`.
         static member inline standard(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiToggleButton.styleOverrides.standard", createObj !!styles)
         /// State class applied to the root element if `color="primary"`.
@@ -2642,7 +2662,7 @@ module themeOverrides =
         /// Styles applied to the root element if `orientation="vertical"`.
         static member inline vertical(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiToggleButtonGroup.styleOverrides.vertical", createObj !!styles)
         /// State class applied to the root element if `disabled={true}`.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiToggleButtonGroup.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiToggleButtonGroup.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the children.
         static member inline grouped(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiToggleButtonGroup.styleOverrides.grouped", createObj !!styles)
         /// Styles applied to the children if `orientation="horizontal"`.
@@ -2703,13 +2723,13 @@ module themeOverrides =
         /// Styles applied to the content element.
         static member inline content(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTreeItem.styleOverrides.content", createObj !!styles)
         /// State class applied to the content element when expanded.
-        static member inline expanded(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTreeItem.styleOverrides.expanded", createObj !!styles)
+        static member inline expandedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTreeItem.styleOverrides.expandedSTATE", createObj !!styles)
         /// State class applied to the content element when selected.
-        static member inline selected(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTreeItem.styleOverrides.selected", createObj !!styles)
+        static member inline selectedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTreeItem.styleOverrides.selectedSTATE", createObj !!styles)
         /// State class applied to the content element when focused.
-        static member inline focused(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTreeItem.styleOverrides.focused", createObj !!styles)
+        static member inline focusedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTreeItem.styleOverrides.focusedSTATE", createObj !!styles)
         /// State class applied to the element when disabled.
-        static member inline disabled(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTreeItem.styleOverrides.disabled", createObj !!styles)
+        static member inline disabledSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTreeItem.styleOverrides.disabledSTATE", createObj !!styles)
         /// Styles applied to the tree node icon.
         static member inline iconContainer(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTreeItem.styleOverrides.iconContainer", createObj !!styles)
         /// Styles applied to the label element.

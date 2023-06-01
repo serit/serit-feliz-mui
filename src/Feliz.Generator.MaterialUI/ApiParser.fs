@@ -1489,7 +1489,7 @@ let parseComponent
     (handleImportMatchNotFound: unit -> MuiComponent option)
     (htmlPathOrUrl: string) =
 
-    Console.WriteLine(sprintf "Processing component %s" htmlPathOrUrl)
+    Console.WriteLine($"Processing component {htmlPathOrUrl}")
 
     let page = ComponentApiPage.Load(htmlPathOrUrl)
     let html = page.Html
@@ -1562,34 +1562,14 @@ let parseComponent
             | _ -> []
 
         let props =
-            page.Tables.Props.Rows
-            |> Array.mapi (fun i r ->
-                let rowHtml = page.Tables.Props.Html.CssSelect("tbody > tr")[i]
-                parseProp compMethodName r rowHtml)
-
-        let props =
-            // TODO: Remove when docs are fixed:
-            // https://github.com/mui-org/material-ui/issues/21711#issuecomment-657233933
-            match compMethodName with
-            | "box"
-            | "container"
-            | "localizationProvider" ->
-                let children =
-                    Prop.create "children" "children"
-                    |> Prop.addRegularOverloads [
-                        RegularPropOverload.createCustom
-                            "(element: ReactElement)"
-                            "prop.children element"
-                        RegularPropOverload.childrenElementsSeq()
-                        RegularPropOverload.create "(value: string)" "value"
-                        RegularPropOverload.create "(values: string seq)" "values"
-                        RegularPropOverload.create "(value: int)" "value"
-                        RegularPropOverload.create "(value: float)" "value"
-                    ]
-
-                Array.append [| children |] props
-
-            | _ -> props
+            try
+                page.Tables.Props.Rows
+                |> Array.mapi (fun i r ->
+                    let rowHtml = page.Tables.Props.Html.CssSelect("tbody > tr")[i]
+                    parseProp compMethodName r rowHtml)
+            with e ->
+                eprintfn $"ApiParser.parseComponent exn: {e.Message}"
+                [||]
 
         let addChildrenOverloadIfSupported (comp: Component) =
             let hasReactElementSeqChildren =
@@ -1701,7 +1681,7 @@ let parseApi () =
         //|> Array.filter (fun path ->
         //    not <| path.EndsWith "data-grid.html"
         //    && not <| path.EndsWith "x-grid.html")
-        |> Array.Parallel.choose (
+        |> Array.choose (
             parseComponent
                 (fun _ -> true)
                 (fun () -> failwith "No import matches"))

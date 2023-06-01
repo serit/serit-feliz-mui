@@ -57,7 +57,6 @@ let packagedProjectDirs = [
 let DotnetExecFromRoot command args =
     DotNet.exec (fun c -> { c with WorkingDirectory = root }) command args
 
-
 Target.create "Clean" (fun _ ->
     !! $"{root}/**/bin"
     ++ $"{root}/**/obj"
@@ -84,8 +83,11 @@ Target.create "CleanLibsOnly" (fun _ ->
 
 Target.create "DotNetRestore" (fun _ -> DotNet.restore id slnPath)
 
-Target.create "Build" (fun _ ->
+Target.create "Bundle" (fun _ ->
     DotNet.build (fun c -> { c with Configuration = DotNet.BuildConfiguration.Release }) slnPath)
+
+Target.create "BundleDebug" (fun _ ->
+    DotNet.build (fun c -> { c with Configuration = DotNet.BuildConfiguration.Debug }) slnPath)
 
 Target.create "RegenerateFromLive" (fun _ ->
     DotNet.exec
@@ -110,7 +112,7 @@ Target.create "Docs:NpmInstall" (fun _ ->
     Npm.install (fun c -> { c with WorkingDirectory = docsAppDirPath }))
 
 Target.create "Docs:Run" (fun _ ->
-    Npm.exec "start" (fun c -> { c with WorkingDirectory = docsAppDirPath }))
+    Npm.exec [ "start" ] (fun c -> { c with WorkingDirectory = docsAppDirPath }))
 
 Target.create "Docs:Build" (fun _ ->
     Npm.run "build" (fun c -> { c with WorkingDirectory = docsAppDirPath }))
@@ -120,7 +122,7 @@ Target.create "Docs:Publish" (fun _ ->
     |> failIfNonZero)
 
 Target.create "UpdatePackages" (fun _ ->
-    Npm.exec "up" (fun c -> { c with WorkingDirectory = docsAppDirPath })
+    Npm.exec [ "up" ] (fun c -> { c with WorkingDirectory = docsAppDirPath })
 
     DotnetExecFromRoot "femto" $"--resolve {docsAppSrcDirPath}"
     |> getExitCode
@@ -204,25 +206,23 @@ Target.create "UpdateFemtoVersionMetadata" (fun _ ->
 )
 
 Target.create "Pack" (fun _ ->
-    DotnetExecFromRoot "pack" ""
+    DotnetExecFromRoot "pack" $"{slnPath} -o packages"
     |> getExitCode
     |> failIfNonZero)
 
 Target.create "RegularMaintenance" ignore
 
-Target.create "CiBuild" ignore
-
 
 open Fake.Core.TargetOperators
 
 let dependencies = [
-    "CleanLibsOnly" ==> "DotNetRestore" ==> "Build" ==> "Pack"
+    "CleanLibsOnly" ==> "DotNetRestore" ==> "Bundle" ==> "Pack"
 
-    "Build" ==> "RegenerateFromLive"
+    "Bundle" ==> "RegenerateFromLive"
 
-    "Build" ==> "RegenerateFromCache"
+    "Bundle" ==> "RegenerateFromCache"
 
-    "Build" ==> "Pack"
+    "Bundle" ==> "Pack"
 
     "UpdateFemtoVersionMetadata"
         ==> "UpdatePackages"
@@ -237,13 +237,9 @@ let dependencies = [
 
     "Docs:NpmInstall" ==> "Docs:Build"
 
-    "Build" ==> "Docs:Build"
+    "Bundle" ==> "Docs:Build"
 
     "Docs:Build" ==> "Docs:Publish"
-
-    "Pack" ==> "CiBuild"
-
-    "Docs:Build" ==> "CiBuild"
 ]
 
 
@@ -251,8 +247,8 @@ let dependencies = [
 let main args =
     try
         match args with
-        | [| "-t"; target |] -> Target.runOrDefault target
-        | _ -> Target.runOrDefault "CiBuild"
+        | [| target |] -> Target.runOrDefault target
+        | _ -> Target.runOrDefault "Bundle"
         0
     with e ->
         printfn "%A" e

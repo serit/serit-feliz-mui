@@ -53,19 +53,13 @@ type Mui =
 
   static member inline accordionDetails props = createElement (import "AccordionDetails" "@mui/material") props
 
-  static member inline accordionDetails (children: #seq<ReactElement>) = createElement (import "AccordionDetails" "@mui/material") [ accordionDetails.children (children :> seq<ReactElement>) ]
-
   static member inline accordionSummary props = createElement (import "AccordionSummary" "@mui/material") props
-
-  static member inline accordionSummary (children: #seq<ReactElement>) = createElement (import "AccordionSummary" "@mui/material") [ accordionSummary.children (children :> seq<ReactElement>) ]
 
   static member inline alert props = createElement (import "Alert" "@mui/material") props
 
   static member inline alert (children: #seq<ReactElement>) = createElement (import "Alert" "@mui/material") [ alert.children (children :> seq<ReactElement>) ]
 
   static member inline alertTitle props = createElement (import "AlertTitle" "@mui/material") props
-
-  static member inline alertTitle (children: #seq<ReactElement>) = createElement (import "AlertTitle" "@mui/material") [ alertTitle.children (children :> seq<ReactElement>) ]
 
   static member inline appBar props = createElement (import "AppBar" "@mui/material") props
 
@@ -97,8 +91,6 @@ type Mui =
 
   static member inline box props = createElement (import "Box" "@mui/material") props
 
-  static member inline box (children: #seq<ReactElement>) = createElement (import "Box" "@mui/material") [ box.children (children :> seq<ReactElement>) ]
-
   static member inline breadcrumbs props = createElement (import "Breadcrumbs" "@mui/material") props
 
   static member inline breadcrumbs (children: #seq<ReactElement>) = createElement (import "Breadcrumbs" "@mui/material") [ breadcrumbs.children (children :> seq<ReactElement>) ]
@@ -121,21 +113,15 @@ type Mui =
 
   static member inline cardActionArea props = createElement (import "CardActionArea" "@mui/material") props
 
-  static member inline cardActionArea (children: #seq<ReactElement>) = createElement (import "CardActionArea" "@mui/material") [ cardActionArea.children (children :> seq<ReactElement>) ]
-
   static member inline cardActions props = createElement (import "CardActions" "@mui/material") props
 
   static member inline cardActions (children: #seq<ReactElement>) = createElement (import "CardActions" "@mui/material") [ cardActions.children (children :> seq<ReactElement>) ]
 
   static member inline cardContent props = createElement (import "CardContent" "@mui/material") props
 
-  static member inline cardContent (children: #seq<ReactElement>) = createElement (import "CardContent" "@mui/material") [ cardContent.children (children :> seq<ReactElement>) ]
-
   static member inline cardHeader props = createElement (import "CardHeader" "@mui/material") props
 
   static member inline cardMedia props = createElement (import "CardMedia" "@mui/material") props
-
-  static member inline cardMedia (children: #seq<ReactElement>) = createElement (import "CardMedia" "@mui/material") [ cardMedia.children (children :> seq<ReactElement>) ]
 
   static member inline checkbox props = createElement (import "Checkbox" "@mui/material") props
 
@@ -148,8 +134,6 @@ type Mui =
   static member inline collapse (children: #seq<ReactElement>) = createElement (import "Collapse" "@mui/material") [ collapse.children (children :> seq<ReactElement>) ]
 
   static member inline container props = createElement (import "Container" "@mui/material") props
-
-  static member inline container (children: #seq<ReactElement>) = createElement (import "Container" "@mui/material") [ container.children (children :> seq<ReactElement>) ]
 
   static member inline cssBaseline props = createElement (import "CssBaseline" "@mui/material") props
 
@@ -171,13 +155,9 @@ type Mui =
 
   static member inline dialogContentText (text: string) = createElement (import "DialogContentText" "@mui/material") [ prop.children (Html.text text) ]
 
-  static member inline dialogContentText (children: #seq<ReactElement>) = createElement (import "DialogContentText" "@mui/material") [ dialogContentText.children (children :> seq<ReactElement>) ]
-
   static member inline dialogTitle props = createElement (import "DialogTitle" "@mui/material") props
 
   static member inline dialogTitle (text: string) = createElement (import "DialogTitle" "@mui/material") [ prop.children (Html.text text) ]
-
-  static member inline dialogTitle (children: #seq<ReactElement>) = createElement (import "DialogTitle" "@mui/material") [ dialogTitle.children (children :> seq<ReactElement>) ]
 
   static member inline divider props = createElement (import "Divider" "@mui/material") props
 
@@ -209,13 +189,9 @@ type Mui =
 
   static member inline formHelperText (text: string) = createElement (import "FormHelperText" "@mui/material") [ prop.children (Html.text text) ]
 
-  static member inline formHelperText (children: #seq<ReactElement>) = createElement (import "FormHelperText" "@mui/material") [ formHelperText.children (children :> seq<ReactElement>) ]
-
   static member inline formLabel props = createElement (import "FormLabel" "@mui/material") props
 
   static member inline formLabel (text: string) = createElement (import "FormLabel" "@mui/material") [ prop.children (Html.text text) ]
-
-  static member inline formLabel (children: #seq<ReactElement>) = createElement (import "FormLabel" "@mui/material") [ formLabel.children (children :> seq<ReactElement>) ]
 
   static member inline globalStyles props = createElement (import "GlobalStyles" "@mui/material") props
 
@@ -279,19 +255,13 @@ type Mui =
 
   static member inline listItemAvatar props = createElement (import "ListItemAvatar" "@mui/material") props
 
-  static member inline listItemAvatar (children: #seq<ReactElement>) = createElement (import "ListItemAvatar" "@mui/material") [ listItemAvatar.children (children :> seq<ReactElement>) ]
-
   static member inline listItemButton props = createElement (import "ListItemButton" "@mui/material") props
 
   static member inline listItemButton (children: #seq<ReactElement>) = createElement (import "ListItemButton" "@mui/material") [ listItemButton.children (children :> seq<ReactElement>) ]
 
   static member inline listItemIcon props = createElement (import "ListItemIcon" "@mui/material") props
 
-  static member inline listItemIcon (children: #seq<ReactElement>) = createElement (import "ListItemIcon" "@mui/material") [ listItemIcon.children (children :> seq<ReactElement>) ]
-
   static member inline listItemSecondaryAction props = createElement (import "ListItemSecondaryAction" "@mui/material") props
-
-  static member inline listItemSecondaryAction (children: #seq<ReactElement>) = createElement (import "ListItemSecondaryAction" "@mui/material") [ listItemSecondaryAction.children (children :> seq<ReactElement>) ]
 
   static member inline listItemText props = createElement (import "ListItemText" "@mui/material") props
 
@@ -363,13 +333,9 @@ type Mui =
 
   static member inline radioGroup props = createElement (import "RadioGroup" "@mui/material") props
 
-  static member inline radioGroup (children: #seq<ReactElement>) = createElement (import "RadioGroup" "@mui/material") [ radioGroup.children (children :> seq<ReactElement>) ]
-
   static member inline rating props = createElement (import "Rating" "@mui/material") props
 
   static member inline scopedCssBaseline props = createElement (import "ScopedCssBaseline" "@mui/material") props
-
-  static member inline scopedCssBaseline (children: #seq<ReactElement>) = createElement (import "ScopedCssBaseline" "@mui/material") [ scopedCssBaseline.children (children :> seq<ReactElement>) ]
 
   static member inline select props = createElement (import "Select" "@mui/material") props
 
@@ -397,15 +363,11 @@ type Mui =
 
   static member inline stack props = createElement (import "Stack" "@mui/material") props
 
-  static member inline stack (children: #seq<ReactElement>) = createElement (import "Stack" "@mui/material") [ stack.children (children :> seq<ReactElement>) ]
-
   static member inline step props = createElement (import "Step" "@mui/material") props
 
   static member inline step (children: #seq<ReactElement>) = createElement (import "Step" "@mui/material") [ step.children (children :> seq<ReactElement>) ]
 
   static member inline stepButton props = createElement (import "StepButton" "@mui/material") props
-
-  static member inline stepButton (children: #seq<ReactElement>) = createElement (import "StepButton" "@mui/material") [ stepButton.children (children :> seq<ReactElement>) ]
 
   static member inline stepConnector props = createElement (import "StepConnector" "@mui/material") props
 
@@ -441,17 +403,11 @@ type Mui =
   ///
   static member inline tabContext props = createElement (import "TabContext" "@mui/lab") props
 
-  /// **This is an experimental component from @mui/lab. Breaking changes may occur at any time.**
-  ///
-  static member inline tabContext (children: #seq<ReactElement>) = createElement (import "TabContext" "@mui/lab") [ tabContext.children (children :> seq<ReactElement>) ]
-
   static member inline table props = createElement (import "Table" "@mui/material") props
 
   static member inline table (children: #seq<ReactElement>) = createElement (import "Table" "@mui/material") [ table.children (children :> seq<ReactElement>) ]
 
   static member inline tableBody props = createElement (import "TableBody" "@mui/material") props
-
-  static member inline tableBody (children: #seq<ReactElement>) = createElement (import "TableBody" "@mui/material") [ tableBody.children (children :> seq<ReactElement>) ]
 
   static member inline tableCell props = createElement (import "TableCell" "@mui/material") props
 
@@ -461,15 +417,9 @@ type Mui =
 
   static member inline tableContainer props = createElement (import "TableContainer" "@mui/material") props
 
-  static member inline tableContainer (children: #seq<ReactElement>) = createElement (import "TableContainer" "@mui/material") [ tableContainer.children (children :> seq<ReactElement>) ]
-
   static member inline tableFooter props = createElement (import "TableFooter" "@mui/material") props
 
-  static member inline tableFooter (children: #seq<ReactElement>) = createElement (import "TableFooter" "@mui/material") [ tableFooter.children (children :> seq<ReactElement>) ]
-
   static member inline tableHead props = createElement (import "TableHead" "@mui/material") props
-
-  static member inline tableHead (children: #seq<ReactElement>) = createElement (import "TableHead" "@mui/material") [ tableHead.children (children :> seq<ReactElement>) ]
 
   static member inline tablePagination props = createElement (import "TablePagination" "@mui/material") props
 
@@ -487,15 +437,7 @@ type Mui =
 
   /// **This is an experimental component from @mui/lab. Breaking changes may occur at any time.**
   ///
-  static member inline tabList (children: #seq<ReactElement>) = createElement (import "TabList" "@mui/lab") [ tabList.children (children :> seq<ReactElement>) ]
-
-  /// **This is an experimental component from @mui/lab. Breaking changes may occur at any time.**
-  ///
   static member inline tabPanel props = createElement (import "TabPanel" "@mui/lab") props
-
-  /// **This is an experimental component from @mui/lab. Breaking changes may occur at any time.**
-  ///
-  static member inline tabPanel (children: #seq<ReactElement>) = createElement (import "TabPanel" "@mui/lab") [ tabPanel.children (children :> seq<ReactElement>) ]
 
   static member inline tabs props = createElement (import "Tabs" "@mui/material") props
 
@@ -521,15 +463,7 @@ type Mui =
 
   /// **This is an experimental component from @mui/lab. Breaking changes may occur at any time.**
   ///
-  static member inline timelineConnector (children: #seq<ReactElement>) = createElement (import "TimelineConnector" "@mui/lab") [ timelineConnector.children (children :> seq<ReactElement>) ]
-
-  /// **This is an experimental component from @mui/lab. Breaking changes may occur at any time.**
-  ///
   static member inline timelineContent props = createElement (import "TimelineContent" "@mui/lab") props
-
-  /// **This is an experimental component from @mui/lab. Breaking changes may occur at any time.**
-  ///
-  static member inline timelineContent (children: #seq<ReactElement>) = createElement (import "TimelineContent" "@mui/lab") [ timelineContent.children (children :> seq<ReactElement>) ]
 
   /// **This is an experimental component from @mui/lab. Breaking changes may occur at any time.**
   ///
@@ -545,23 +479,11 @@ type Mui =
 
   /// **This is an experimental component from @mui/lab. Breaking changes may occur at any time.**
   ///
-  static member inline timelineItem (children: #seq<ReactElement>) = createElement (import "TimelineItem" "@mui/lab") [ timelineItem.children (children :> seq<ReactElement>) ]
-
-  /// **This is an experimental component from @mui/lab. Breaking changes may occur at any time.**
-  ///
   static member inline timelineOppositeContent props = createElement (import "TimelineOppositeContent" "@mui/lab") props
 
   /// **This is an experimental component from @mui/lab. Breaking changes may occur at any time.**
   ///
-  static member inline timelineOppositeContent (children: #seq<ReactElement>) = createElement (import "TimelineOppositeContent" "@mui/lab") [ timelineOppositeContent.children (children :> seq<ReactElement>) ]
-
-  /// **This is an experimental component from @mui/lab. Breaking changes may occur at any time.**
-  ///
   static member inline timelineSeparator props = createElement (import "TimelineSeparator" "@mui/lab") props
-
-  /// **This is an experimental component from @mui/lab. Breaking changes may occur at any time.**
-  ///
-  static member inline timelineSeparator (children: #seq<ReactElement>) = createElement (import "TimelineSeparator" "@mui/lab") [ timelineSeparator.children (children :> seq<ReactElement>) ]
 
   static member inline toggleButton props = createElement (import "ToggleButton" "@mui/material") props
 
