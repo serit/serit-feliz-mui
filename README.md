@@ -5,7 +5,7 @@
 Documentation
 --------------
 
-https://artemyb.github.io/Feliz.MaterialUI/
+https://serit.gitlab.io/fable/serit.feliz.materialui/
 
 Contributing
 ------------
