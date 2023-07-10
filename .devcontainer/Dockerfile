@@ -1,19 +1,13 @@
-FROM mcr.microsoft.com/dotnet/sdk:6.0
+FROM mcr.microsoft.com/dotnet/sdk:7.0-alpine
 
-# Add keys and sources lists
-RUN curl -sL https://deb.nodesource.com/setup_18.x | bash
-RUN curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -
-RUN echo "deb https://dl.yarnpkg.com/debian/ stable main" \
-    | tee /etc/apt/sources.list.d/yarn.list
+ENV PNPM_VERSION "8.6.6"
 
-# Install node, 7zip, yarn, git, process tools
-RUN apt-get update \
-    && apt-get install -y nodejs p7zip-full git procps ssh-client
+# Install node, 7zip, git, curl, bash and process tools
+RUN apk add --no-cache git nodejs p7zip procps libgdiplus curl bash coreutils
 
-# Clean up
-RUN apt-get autoremove -y \
-    && apt-get clean -y \
-    && rm -rf /var/lib/apt/lists/*
+RUN set -eux; \
+  curl -fsSL "https://github.com/pnpm/pnpm/releases/download/v${PNPM_VERSION}/pnpm-linuxstatic-x64" -o /bin/pnpm; \
+  chmod +x /bin/pnpm;
 
 # Trouble brewing
 RUN rm /etc/ssl/openssl.cnf

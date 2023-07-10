@@ -244,9 +244,14 @@ let (|AutoComplelete|_|) (componentMethodName, propMethodName, propDocType) =
         Some [ RegularPropOverload.create "(render: AutocompleteRenderInputParams -> ReactElement)" "render" ]
 
     | "autocomplete", "renderOption", "func" ->
-        Some [ RegularPropOverload.create
-                    "(render: 'option -> AutocompleteRenderOptionState -> ReactElement)"
-                    "(Func<_,_,_> render)" ]
+        Some [
+            RegularPropOverload.createCustom
+                "(render: IReactProperty [] -> 'option -> AutocompleteRenderOptionState -> ReactElement)"
+                """let inline render propsObj opt state = render (!!JS.Constructors.Object.entries propsObj) opt state in Interop.mkAttr "renderOption" (Func<_,_,_,_> render)"""
+            RegularPropOverload.create
+                "(render: obj -> 'option -> AutocompleteRenderOptionState -> ReactElement)"
+                "(Func<_,_,_,_> render)"
+        ]
 
     | "autocomplete", "renderTags", "func" ->
         Some [ RegularPropOverload.create
@@ -694,7 +699,7 @@ let (|GridAndStack|_|) (componentMethodName, propMethodName, propDocType) =
     | _ -> None
 
 
-let parseProp componentMethodName (row: ComponentApiPage.Props.Row) (rowHtml: HtmlNode) : Prop =
+let parseProp componentMethodName (row: ComponentApiPage.Props.Row) (rowHtml: HtmlNode) (empty : bool) : Prop =
     let isRequired = row.Name.EndsWith "*"
     let realPropName = row.Name.Trim(' ', '*')
 
@@ -706,6 +711,10 @@ let parseProp componentMethodName (row: ComponentApiPage.Props.Row) (rowHtml: Ht
     let markdownDocLines =
         if propMethodName = "classes" then
             [ "Override or extend the styles applied to the component." ]
+        elif empty then
+            // HACK: This is a hack to make it work with out the "empty" table row
+            rowHtml.CssSelect("td").[2].Elements()
+            |> docElementsToMarkdownLines
         else
             rowHtml.CssSelect("td").[3].Elements()
             |> docElementsToMarkdownLines
@@ -719,10 +728,7 @@ let parseProp componentMethodName (row: ComponentApiPage.Props.Row) (rowHtml: Ht
         propDocType
         |> DocTypeSignatureParser.tryParseTypeSignatureString
         |> Result.mapError (fun errorMsg ->
-            sprintf "Doc type signature parsing error for component %A, prop %A: %s"
-                componentMethodName
-                propMethodName
-                errorMsg)
+              $"Doc type signature parsing error for component %A{componentMethodName}, prop %A{propMethodName}: %s{errorMsg}")
 
     let translatedPropOverloads =
         parsedPropDocType
@@ -756,6 +762,7 @@ let parseProp componentMethodName (row: ComponentApiPage.Props.Row) (rowHtml: Ht
                 | PropOverload.Enum enumOv -> regularOvs, enumOv :: enumOvs
             )
         )
+
 
     let regularOverloads =
         match componentMethodName, propMethodName, propDocType with
@@ -904,7 +911,7 @@ let parseProp componentMethodName (row: ComponentApiPage.Props.Row) (rowHtml: Ht
             [ RegularPropOverload.createCustom "(element: ReactElement)" "prop.children element"
               RegularPropOverload.createCustom "(elements: seq<ReactElement>)" "prop.children elements" ]
 
-        | "globalStyles", "styles", "func | number | object | { __emotion_styles: any } | string | bool" ->
+        | "globalStyles", "styles", "array | func | number | object | string | bool" ->
             [
                 RegularPropOverload.create
                     "(styleSheet: seq<string * seq<IStyleAttribute>>)"
@@ -1336,7 +1343,7 @@ let parseProp componentMethodName (row: ComponentApiPage.Props.Row) (rowHtml: Ht
 
         //| _ when not isProbablyEnumProp -> []
 
-        | "globalStyles", "styles", "func | number | object | { __emotion_styles: any } | string | bool" ->
+        | "globalStyles", "styles", "array | func | number | object | string | bool" ->
             []
 
         | ("grid" | "stack"), "direction", _ ->
@@ -1561,12 +1568,64 @@ let parseComponent
             | "listItemText" -> [ ComponentOverload.create "(primary: string)" "[ listItemText.primary primary ]" ]
             | _ -> []
 
+        /// <summary>
+        /// Components that have don't have a separator between the component prop-type and the prop description
+        /// TODO: This is a hack, we should fix this in the source html
+        /// </summary>
+        let weirdComponents = [
+            "accordionDetails"
+            "accordionSummary"
+            "alertTitle"
+            "bottomNavigationAction"
+            "box"
+            "cardActionArea"
+            "cardContent"
+            "cardMedia"
+            "container"
+            "dialogContentText"
+            "dialogTitle"
+            "formHelperText"
+            "formHelperLabel"
+            "formLabel"
+            "globalStyles"
+            "listItemAvatar"
+            "listItemButton"
+            "listItemIcon"
+            "listItemSecondaryAction"
+            "radioGroup"
+            "scopedCssBaseline"
+            "tabContext"
+            "tableBody"
+            "tableContainer"
+            "tableFooter"
+            "tableHead"
+            "tabList"
+            "tabPanel"
+            "timelineConnector"
+            "timelineContent"
+            "timelineItem"
+            "timelineOppositeContent"
+            "timelineSeparator"
+            "speedDialIcon"
+            "stack"
+            "stepButton"
+            "stepConnector"
+        ]
+
         let props =
             try
-                page.Tables.Props.Rows
+                let rows = page.Tables.Props.Rows
+                let names = weirdComponents |> Set.ofList
+
+                rows
                 |> Array.mapi (fun i r ->
-                    let rowHtml = page.Tables.Props.Html.CssSelect("tbody > tr")[i]
-                    parseProp compMethodName r rowHtml)
+                    // HACK: Some components have a weird format for their props table
+                    if Set.contains compMethodName names then
+                        let t = page.Tables.Props.Html.CssSelect("tbody > tr")[i]
+                        parseProp compMethodName r t true
+                    else
+                        parseProp compMethodName r (page.Tables.Props.Html.CssSelect("tbody > tr")[i]) false
+                )
             with e ->
                 eprintfn $"ApiParser.parseComponent exn: {e.Message}"
                 [||]
@@ -1781,7 +1840,7 @@ let parseApi () =
 let parseDatePickersApi (isPro: bool) =
     let components =
         HtmlCache.getDatePickersApiFiles ()
-        |> Array.Parallel.choose
+        |> Array.choose
             (parseComponent
                 (fun s ->
                     if isPro then s.Contains "-pro"

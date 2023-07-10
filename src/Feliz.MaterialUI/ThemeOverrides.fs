@@ -160,6 +160,8 @@ module themeOverrides =
         static member inline expandedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAutocomplete.styleOverrides.expandedSTATE", createObj !!styles)
         /// State class applied to the root element if focused.
         static member inline focusedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAutocomplete.styleOverrides.focusedSTATE", createObj !!styles)
+        /// Styles applied to the option elements if they are keyboard focused.
+        static member inline focusVisibleSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAutocomplete.styleOverrides.focusVisibleSTATE", createObj !!styles)
         /// Styles applied to the tag elements, e.g. the chips.
         static member inline tag(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiAutocomplete.styleOverrides.tag", createObj !!styles)
         /// Styles applied to the tag elements, e.g. the chips if `size="small"`.
@@ -2310,11 +2312,11 @@ module themeOverrides =
         static member inline root(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTab.styleOverrides.root", createObj !!styles)
         /// Styles applied to the root element if both `icon` and `label` are provided.
         static member inline labelIcon(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTab.styleOverrides.labelIcon", createObj !!styles)
-        /// Styles applied to the root element if the parent [`Tabs`](/material-ui/api/tabs/) has `textColor="inherit"`.
+        /// Styles applied to the root element if the parent [`Tabs`](https://mui.com/material-ui/api/tabs/) has `textColor="inherit"`.
         static member inline textColorInherit(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTab.styleOverrides.textColorInherit", createObj !!styles)
-        /// Styles applied to the root element if the parent [`Tabs`](/material-ui/api/tabs/) has `textColor="primary"`.
+        /// Styles applied to the root element if the parent [`Tabs`](https://mui.com/material-ui/api/tabs/) has `textColor="primary"`.
         static member inline textColorPrimary(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTab.styleOverrides.textColorPrimary", createObj !!styles)
-        /// Styles applied to the root element if the parent [`Tabs`](/material-ui/api/tabs/) has `textColor="secondary"`.
+        /// Styles applied to the root element if the parent [`Tabs`](https://mui.com/material-ui/api/tabs/) has `textColor="secondary"`.
         static member inline textColorSecondary(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTab.styleOverrides.textColorSecondary", createObj !!styles)
         /// State class applied to the root element if `selected={true}` (controlled by the Tabs component).
         static member inline selectedSTATE(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTab.styleOverrides.selectedSTATE", createObj !!styles)
@@ -2551,6 +2553,8 @@ module themeOverrides =
         static member inline positionRight(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTimeline.styleOverrides.positionRight", createObj !!styles)
         /// Styles applied to the root element if `position="alternate"`.
         static member inline positionAlternate(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTimeline.styleOverrides.positionAlternate", createObj !!styles)
+        /// Styles applied to the root element if `position="alternate-reverse"`.
+        static member inline positionAlternateReverse(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTimeline.styleOverrides.positionAlternateReverse", createObj !!styles)
 
       [<Erase>]
       type muiTimelineConnector =
@@ -2571,6 +2575,8 @@ module themeOverrides =
         static member inline positionLeft(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTimelineContent.styleOverrides.positionLeft", createObj !!styles)
         /// Styles applied to the root element if `position="alternate"`.
         static member inline positionAlternate(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTimelineContent.styleOverrides.positionAlternate", createObj !!styles)
+        /// Styles applied to the root element if `position="alternate-reverse"`.
+        static member inline positionAlternateReverse(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTimelineContent.styleOverrides.positionAlternateReverse", createObj !!styles)
 
       [<Erase>]
       type muiTimelineDot =
@@ -2607,6 +2613,8 @@ module themeOverrides =
         static member inline positionRight(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTimelineItem.styleOverrides.positionRight", createObj !!styles)
         /// Styles applied to the root element if `position="alternate"`.
         static member inline positionAlternate(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTimelineItem.styleOverrides.positionAlternate", createObj !!styles)
+        /// Styles applied to the root element if `position="alternate-reverse"`.
+        static member inline positionAlternateReverse(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTimelineItem.styleOverrides.positionAlternateReverse", createObj !!styles)
         /// Styles applied to the root element if TimelineOppositeContent isn't provided.
         static member inline missingOppositeContent(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTimelineItem.styleOverrides.missingOppositeContent", createObj !!styles)
 
@@ -2622,6 +2630,8 @@ module themeOverrides =
         static member inline positionLeft(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTimelineOppositeContent.styleOverrides.positionLeft", createObj !!styles)
         /// Styles applied to the root element if `position="alternate"`.
         static member inline positionAlternate(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTimelineOppositeContent.styleOverrides.positionAlternate", createObj !!styles)
+        /// Styles applied to the root element if `position="alternate-reverse"`.
+        static member inline positionAlternateReverse(styles: IStyleAttribute list) : IThemeProp = unbox ("components.MuiTimelineOppositeContent.styleOverrides.positionAlternateReverse", createObj !!styles)
 
       [<Erase>]
       type muiTimelineSeparator =

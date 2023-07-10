@@ -11,16 +11,11 @@ Contributing
 ------------
 
 This project uses `fable` and `femto` as .NET local tools. Therefore,
-`dotnet tool restore` is needed to work with the project. However `build.cmd`
-and `build.sh` scripts already include this step.
+`dotnet tool restore` is needed to work with the project. However `build.fs` scripts already include this step.
 
-To run build targets using cmd or Powershell:
+To run build targets using the `dotnet` command, run:
 ```cmd
-build.cmd TargetName
-```
-or using bash:
-```bash
-build.sh TargetName
+dotnet run <target>
 ```
 
 ### Regular maintenance
@@ -43,9 +38,11 @@ build.sh TargetName
    potentially also by adding menu items in `App.fs`)
 6. Run the `CiBuild` target to check that everything compiles
 7. Run the `Docs:Run` target to verify that the docs are still working
+
+TODO: Update with new docs build target
+
 8. Commit and tag the commit (this is what triggers deployment from  AppVeyor).
    For consistency, the tag should be identical to the version (e.g. `1.2.3`).
 9. Push the changes and the tag to the repo. If AppVeyor build succeeds, the
    package is automatically published to NuGet.
 10. Publish the docs by running the `Docs:Publish` target.
-

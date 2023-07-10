@@ -1,10 +1,8 @@
 ﻿namespace Feliz.Generator
 
-
 type RegularPropOverloadBody =
   | ValueExprOnly of string
   | CustomBody of string
-
 
 type ComponentSource =
   /// The component is created from a string tag
@@ -12,7 +10,6 @@ type ComponentSource =
   /// The component is imported using the specified path and selector. If
   /// `selector` is `None`, will use `importDefault`.
   | ImportPath of path: string * selector: string option
-
 
 type RegularPropOverload = {
   /// The code for the method parameters, e.g. `(value: string)`.
@@ -25,7 +22,6 @@ type RegularPropOverload = {
   /// Whether the member should be implemented as an extension member.
   IsExtension: bool
 }
-
 
 type EnumPropOverload = {
   /// The doc lines for the enum prop's value/overload, without leading ///.
@@ -41,7 +37,6 @@ type EnumPropOverload = {
   /// Whether the member is inline.
   IsInline: bool
 }
-
 
 type Prop = {
   /// The doc lines for the prop, without leading ///.
@@ -208,7 +203,7 @@ module ComponentOverload =
     PropsCode = "props"
     IsInline = true
   }
-  
+
   /// Creates an inline component overload with the specified code for params
   /// and props expression.
   let create paramsCode propsCode =

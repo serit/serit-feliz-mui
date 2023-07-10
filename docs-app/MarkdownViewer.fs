@@ -2,16 +2,15 @@
 
 #nowarn "44" // Supress "deprecated" warnings, caused by `Feliz.Markdown` package
 
-open Browser
 open Elmish
 open Fable.Core.JsInterop
-open Fable.React
 open Fable.SimpleHttp
 open Feliz
 open Feliz.UseElmish
 open Feliz.Markdown
 open Feliz.MaterialUI
 open SampleViewer
+open Browser
 
 type MarkdownContent = string
 type Path = string list
@@ -42,7 +41,7 @@ let update (msg: Msg) (state: State) =
                 if statusCode = 200 then
                     return Ok (path, responseText)
                 else
-                    return Error (sprintf "Failed with status %i when loading %s" statusCode url)
+                    return Error $"Failed with status %i{statusCode} when loading %s{url}"
             }
 
         Loading, Cmd.OfAsync.perform loadMarkdown () LoadCompleted
@@ -72,6 +71,20 @@ let MuiTypographyFromMarkdownHeader level (props: IHeadingProperties) =
 
 [<ReactMemoComponent>]
 let MarkdownLoaderView (state: State) dispatch =
+
+    let markdownCodeRender = React.useCallback(
+        (fun (props: ICodeProperties) ->
+            match state with
+            | Loaded (Ok (path, _)) ->
+                if props.language = "sample" then
+                    let path = path.[0 .. path.Length - 2] @ [ props.value ]
+                    SampleViewer path
+                else
+                    CommonViews.Code props.language props.value
+            | _ -> Html.none
+        ), [| state |]
+    )
+
     match state with
     | Initial -> Html.none
     | Loading ->
@@ -112,31 +125,24 @@ let MarkdownLoaderView (state: State) dispatch =
                     ]
                 )
             ]
-
             Markdown.markdown [
                 markdown.source content
-                markdown.components [
-                    markdown.components.p (fun props ->
+                markdown.escapeHtml false
+                markdown.renderers [
+                    markdown.renderers.paragraph (fun props ->
                         Mui.typography [
                             typography.paragraph true
                             typography.children props.children
                         ])
-
-                    markdown.components.linkReference (fun props ->
+                    markdown.renderers.link (fun props ->
                         Mui.link [
                             prop.href props.href
                             link.children props.children
                         ])
 
-                    markdown.components.code (fun props ->
-                        if props.className = "sample" then
-                            let path = path[0 .. path.Length - 2] @ props.children
-                            SampleViewer path
-                        else
-                            CommonViews.Code props.className props.children
-                    )
+                    markdown.renderers.code markdownCodeRender
 
-                    markdown.components.h1 (fun props ->
+                    markdown.renderers.heading (fun props ->
                         Mui.typography [
                             match props.level with
                             | 1 -> typography.variant.h1
@@ -150,14 +156,6 @@ let MarkdownLoaderView (state: State) dispatch =
                             typography.children props.children
                         ])
                 ]
-                //markdown.components [
-                //    markdown.components.h1 (MuiTypographyFromMarkdownHeader 1)
-                //    markdown.components.h2 (MuiTypographyFromMarkdownHeader 2)
-                //    markdown.components.h3 (MuiTypographyFromMarkdownHeader 3)
-                //    markdown.components.h4 (MuiTypographyFromMarkdownHeader 4)
-                //    markdown.components.h5 (MuiTypographyFromMarkdownHeader 5)
-                //    markdown.components.h6 (MuiTypographyFromMarkdownHeader 6)
-                //]
             ]
         ]
     | Loaded (Error errorMsg) ->

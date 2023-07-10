@@ -75,7 +75,7 @@ type dateCalendar =
   ///
   /// *returns* (string): The name to display.
   static member inline dayOfWeekFormatter (value: Func<obj, obj>) = Interop.mkAttr "dayOfWeekFormatter" value
-  /// Default calendar month displayed when `value={null}`.
+  /// Default calendar month displayed when `value` and `defaultValue` are empty.
   static member inline defaultCalendarMonth (value: 'T) = Interop.mkAttr "defaultCalendarMonth" value
   /// The default selected value. Used when the component is not controlled.
   static member inline defaultValue (value: 'T) = Interop.mkAttr "defaultValue" value
@@ -147,6 +147,8 @@ type dateCalendar =
   static member inline readOnly (value: bool) = Interop.mkAttr "readOnly" value
   /// Disable heavy animations.
   static member inline reduceAnimations (value: bool) = Interop.mkAttr "reduceAnimations" value
+  /// The date used to generate the new value when both `value` and `defaultValue` are empty.
+  static member inline referenceDate (value: 'T) = Interop.mkAttr "referenceDate" value
   /// Component displaying when passed `loading` true.
   ///
   /// **Signature:**
@@ -211,6 +213,8 @@ type dateCalendar =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Available views.
@@ -374,6 +378,8 @@ type dateField =
   static member inline onSelectedSectionsChange (handler: Event -> unit) = Interop.mkAttr "onSelectedSectionsChange" handler
   /// It prevents the user from changing the value of the field (not from interacting with the field).
   static member inline readOnly (value: bool) = Interop.mkAttr "readOnly" value
+  /// The date used to generate a part of the new value that is not present in the format when both `value` and `defaultValue` are empty. For example, on time fields it will be used to determine the date to set.
+  static member inline referenceDate (value: 'T) = Interop.mkAttr "referenceDate" value
   /// If `true`, the label is displayed as required and the `input` element is required.
   static member inline required (value: bool) = Interop.mkAttr "required" value
   /// The currently selected sections. This prop accept four formats: 1. If a number is provided, the section at this index will be selected. 2. If an object with a `startIndex` and `endIndex` properties are provided, the sections between those two indexes will be selected. 3. If a string of type `FieldSectionType` is provided, the first section with that name will be selected. 4. If `null` is provided, no section will be selected If not provided, the selected sections will be handled internally.
@@ -438,6 +444,8 @@ type dateField =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The ref object used to imperatively interact with the field.
   static member inline unstableFieldRef (value: Func<obj, obj>) = Interop.mkAttr "unstableFieldRef" value
   /// The ref object used to imperatively interact with the field.
@@ -533,7 +541,7 @@ type datePicker =
   ///
   /// *returns* (string): The name to display.
   static member inline dayOfWeekFormatter (formatter: string -> string) = Interop.mkAttr "dayOfWeekFormatter" (Func<_, _> formatter)
-  /// Default calendar month displayed when `value={null}`.
+  /// Default calendar month displayed when `value` and `defaultValue` are empty.
   static member inline defaultCalendarMonth (value: 'T) = Interop.mkAttr "defaultCalendarMonth" value
   /// The default value. Used when the component is not controlled.
   static member inline defaultValue (value: 'T) = Interop.mkAttr "defaultValue" value
@@ -727,6 +735,8 @@ type datePicker =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Define custom view renderers for each section. If `null`, the section will only have field editing. If `undefined`, internally defined view will be the used.
@@ -967,6 +977,8 @@ type dateTimeField =
   static member inline onSelectedSectionsChange (handler: Event -> unit) = Interop.mkAttr "onSelectedSectionsChange" handler
   /// It prevents the user from changing the value of the field (not from interacting with the field).
   static member inline readOnly (value: bool) = Interop.mkAttr "readOnly" value
+  /// The date used to generate a part of the new value that is not present in the format when both `value` and `defaultValue` are empty. For example, on time fields it will be used to determine the date to set.
+  static member inline referenceDate (value: 'T) = Interop.mkAttr "referenceDate" value
   /// If `true`, the label is displayed as required and the `input` element is required.
   static member inline required (value: bool) = Interop.mkAttr "required" value
   /// The currently selected sections. This prop accept four formats: 1. If a number is provided, the section at this index will be selected. 2. If an object with a `startIndex` and `endIndex` properties are provided, the sections between those two indexes will be selected. 3. If a string of type `FieldSectionType` is provided, the first section with that name will be selected. 4. If `null` is provided, no section will be selected If not provided, the selected sections will be handled internally.
@@ -1061,6 +1073,8 @@ type dateTimeField =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The ref object used to imperatively interact with the field.
   static member inline unstableFieldRef (value: Func<obj, obj>) = Interop.mkAttr "unstableFieldRef" value
   /// The ref object used to imperatively interact with the field.
@@ -1160,7 +1174,7 @@ type dateTimePicker =
   ///
   /// *returns* (string): The name to display.
   static member inline dayOfWeekFormatter (formatter: string -> string) = Interop.mkAttr "dayOfWeekFormatter" (Func<_, _> formatter)
-  /// Default calendar month displayed when `value={null}`.
+  /// Default calendar month displayed when `value` and `defaultValue` are empty.
   static member inline defaultCalendarMonth (value: 'T) = Interop.mkAttr "defaultCalendarMonth" value
   /// The default value. Used when the component is not controlled.
   static member inline defaultValue (value: 'T) = Interop.mkAttr "defaultValue" value
@@ -1380,6 +1394,8 @@ type dateTimePicker =
   ///
   /// - ignored if `calendars` equals more than `1` on range pickers.
   static member inline showDaysOutsideCurrentMonth (value: bool) = Interop.mkAttr "showDaysOutsideCurrentMonth" value
+  /// If `true`, disabled digital clock items will not be rendered.
+  static member inline skipDisabled (value: bool) = Interop.mkAttr "skipDisabled" value
   /// The props used for each component slot.
   static member inline slotProps (props: IReactProperty list) = Interop.mkAttr "slotProps" (createObj !!props)
   /// Overridable component slots.
@@ -1398,10 +1414,14 @@ type dateTimePicker =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// The time steps between two time unit options. For example, if `timeStep.minutes = 8`, then the available minute options will be `[0, 8, 16, 24, 32, 40, 48, 56]`. When single column time renderer is used, only `timeStep.minutes` will be used.
+  static member inline timeSteps (?hours: float, ?minutes: float, ?seconds: float) = Interop.mkAttr "timeSteps" (let x = createEmpty<obj> in (if hours.IsSome then x?``hours`` <- hours.Value); (if minutes.IsSome then x?``minutes`` <- minutes.Value); (if seconds.IsSome then x?``seconds`` <- seconds.Value); x)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Define custom view renderers for each section. If `null`, the section will only have field editing. If `undefined`, internally defined view will be the used.
-  static member inline viewRenderers (?day: Func<obj, obj>, ?hours: Func<obj, obj>, ?minutes: Func<obj, obj>, ?month: Func<obj, obj>, ?seconds: Func<obj, obj>, ?year: Func<obj, obj>) = Interop.mkAttr "viewRenderers" (let x = createEmpty<obj> in (if day.IsSome then x?``day`` <- day.Value); (if hours.IsSome then x?``hours`` <- hours.Value); (if minutes.IsSome then x?``minutes`` <- minutes.Value); (if month.IsSome then x?``month`` <- month.Value); (if seconds.IsSome then x?``seconds`` <- seconds.Value); (if year.IsSome then x?``year`` <- year.Value); x)
+  static member inline viewRenderers (?day: Func<obj, obj>, ?hours: Func<obj, obj>, ?meridiem: Func<obj, obj>, ?minutes: Func<obj, obj>, ?month: Func<obj, obj>, ?seconds: Func<obj, obj>, ?year: Func<obj, obj>) = Interop.mkAttr "viewRenderers" (let x = createEmpty<obj> in (if day.IsSome then x?``day`` <- day.Value); (if hours.IsSome then x?``hours`` <- hours.Value); (if meridiem.IsSome then x?``meridiem`` <- meridiem.Value); (if minutes.IsSome then x?``minutes`` <- minutes.Value); (if month.IsSome then x?``month`` <- month.Value); (if seconds.IsSome then x?``seconds`` <- seconds.Value); (if year.IsSome then x?``year`` <- year.Value); x)
   /// Available views.
   static member inline views ([<ParamArray>] views: DateTimePickerView []) = Interop.mkAttr "views" views
   /// This component does not support children.
@@ -1426,6 +1446,7 @@ module dateTimePicker =
   type openTo =
     static member inline day = Interop.mkAttr "openTo" "day"
     static member inline hours = Interop.mkAttr "openTo" "hours"
+    static member inline meridiem = Interop.mkAttr "openTo" "meridiem"
     static member inline minutes = Interop.mkAttr "openTo" "minutes"
     static member inline month = Interop.mkAttr "openTo" "month"
     static member inline seconds = Interop.mkAttr "openTo" "seconds"
@@ -1455,6 +1476,7 @@ module dateTimePicker =
   type view =
     static member inline day = Interop.mkAttr "view" "day"
     static member inline hours = Interop.mkAttr "view" "hours"
+    static member inline meridiem = Interop.mkAttr "view" "meridiem"
     static member inline minutes = Interop.mkAttr "view" "minutes"
     static member inline month = Interop.mkAttr "view" "month"
     static member inline seconds = Interop.mkAttr "view" "seconds"
@@ -1493,6 +1515,7 @@ module dateTimePickerTabs =
   type view =
     static member inline day = Interop.mkAttr "view" "day"
     static member inline hours = Interop.mkAttr "view" "hours"
+    static member inline meridiem = Interop.mkAttr "view" "meridiem"
     static member inline minutes = Interop.mkAttr "view" "minutes"
     static member inline month = Interop.mkAttr "view" "month"
     static member inline seconds = Interop.mkAttr "view" "seconds"
@@ -1537,6 +1560,7 @@ module dateTimePickerToolbar =
   type view =
     static member inline day = Interop.mkAttr "view" "day"
     static member inline hours = Interop.mkAttr "view" "hours"
+    static member inline meridiem = Interop.mkAttr "view" "meridiem"
     static member inline minutes = Interop.mkAttr "view" "minutes"
     static member inline month = Interop.mkAttr "view" "month"
     static member inline seconds = Interop.mkAttr "view" "seconds"
@@ -1597,7 +1621,7 @@ type desktopDatePicker =
   ///
   /// *returns* (string): The name to display.
   static member inline dayOfWeekFormatter (formatter: string -> string) = Interop.mkAttr "dayOfWeekFormatter" (Func<_, _> formatter)
-  /// Default calendar month displayed when `value={null}`.
+  /// Default calendar month displayed when `value` and `defaultValue` are empty.
   static member inline defaultCalendarMonth (value: 'T) = Interop.mkAttr "defaultCalendarMonth" value
   /// The default value. Used when the component is not controlled.
   static member inline defaultValue (value: 'T) = Interop.mkAttr "defaultValue" value
@@ -1789,6 +1813,8 @@ type desktopDatePicker =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Define custom view renderers for each section. If `null`, the section will only have field editing. If `undefined`, internally defined view will be the used.
@@ -1890,7 +1916,7 @@ type desktopDateTimePicker =
   ///
   /// *returns* (string): The name to display.
   static member inline dayOfWeekFormatter (formatter: string -> string) = Interop.mkAttr "dayOfWeekFormatter" (Func<_, _> formatter)
-  /// Default calendar month displayed when `value={null}`.
+  /// Default calendar month displayed when `value` and `defaultValue` are empty.
   static member inline defaultCalendarMonth (value: 'T) = Interop.mkAttr "defaultCalendarMonth" value
   /// The default value. Used when the component is not controlled.
   static member inline defaultValue (value: 'T) = Interop.mkAttr "defaultValue" value
@@ -2108,6 +2134,8 @@ type desktopDateTimePicker =
   ///
   /// - ignored if `calendars` equals more than `1` on range pickers.
   static member inline showDaysOutsideCurrentMonth (value: bool) = Interop.mkAttr "showDaysOutsideCurrentMonth" value
+  /// If `true`, disabled digital clock items will not be rendered.
+  static member inline skipDisabled (value: bool) = Interop.mkAttr "skipDisabled" value
   /// The props used for each component slot.
   static member inline slotProps (props: IReactProperty list) = Interop.mkAttr "slotProps" (createObj !!props)
   /// Overridable component slots.
@@ -2126,10 +2154,14 @@ type desktopDateTimePicker =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// The time steps between two time unit options. For example, if `timeStep.minutes = 8`, then the available minute options will be `[0, 8, 16, 24, 32, 40, 48, 56]`. When single column time renderer is used, only `timeStep.minutes` will be used.
+  static member inline timeSteps (?hours: float, ?minutes: float, ?seconds: float) = Interop.mkAttr "timeSteps" (let x = createEmpty<obj> in (if hours.IsSome then x?``hours`` <- hours.Value); (if minutes.IsSome then x?``minutes`` <- minutes.Value); (if seconds.IsSome then x?``seconds`` <- seconds.Value); x)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Define custom view renderers for each section. If `null`, the section will only have field editing. If `undefined`, internally defined view will be the used.
-  static member inline viewRenderers (?day: Func<obj, obj>, ?hours: Func<obj, obj>, ?minutes: Func<obj, obj>, ?month: Func<obj, obj>, ?seconds: Func<obj, obj>, ?year: Func<obj, obj>) = Interop.mkAttr "viewRenderers" (let x = createEmpty<obj> in (if day.IsSome then x?``day`` <- day.Value); (if hours.IsSome then x?``hours`` <- hours.Value); (if minutes.IsSome then x?``minutes`` <- minutes.Value); (if month.IsSome then x?``month`` <- month.Value); (if seconds.IsSome then x?``seconds`` <- seconds.Value); (if year.IsSome then x?``year`` <- year.Value); x)
+  static member inline viewRenderers (?day: Func<obj, obj>, ?hours: Func<obj, obj>, ?meridiem: Func<obj, obj>, ?minutes: Func<obj, obj>, ?month: Func<obj, obj>, ?seconds: Func<obj, obj>, ?year: Func<obj, obj>) = Interop.mkAttr "viewRenderers" (let x = createEmpty<obj> in (if day.IsSome then x?``day`` <- day.Value); (if hours.IsSome then x?``hours`` <- hours.Value); (if meridiem.IsSome then x?``meridiem`` <- meridiem.Value); (if minutes.IsSome then x?``minutes`` <- minutes.Value); (if month.IsSome then x?``month`` <- month.Value); (if seconds.IsSome then x?``seconds`` <- seconds.Value); (if year.IsSome then x?``year`` <- year.Value); x)
   /// Available views.
   static member inline views ([<ParamArray>] views: DateTimePickerView []) = Interop.mkAttr "views" views
   /// This component does not support children.
@@ -2154,6 +2186,7 @@ module desktopDateTimePicker =
   type openTo =
     static member inline day = Interop.mkAttr "openTo" "day"
     static member inline hours = Interop.mkAttr "openTo" "hours"
+    static member inline meridiem = Interop.mkAttr "openTo" "meridiem"
     static member inline minutes = Interop.mkAttr "openTo" "minutes"
     static member inline month = Interop.mkAttr "openTo" "month"
     static member inline seconds = Interop.mkAttr "openTo" "seconds"
@@ -2183,6 +2216,7 @@ module desktopDateTimePicker =
   type view =
     static member inline day = Interop.mkAttr "view" "day"
     static member inline hours = Interop.mkAttr "view" "hours"
+    static member inline meridiem = Interop.mkAttr "view" "meridiem"
     static member inline minutes = Interop.mkAttr "view" "minutes"
     static member inline month = Interop.mkAttr "view" "month"
     static member inline seconds = Interop.mkAttr "view" "seconds"
@@ -2375,6 +2409,8 @@ type desktopTimePicker =
   static member inline thresholdToRenderTimeInASingleColumn (value: float) = Interop.mkAttr "thresholdToRenderTimeInASingleColumn" value
   /// The time steps between two time unit options. For example, if `timeStep.minutes = 8`, then the available minute options will be `[0, 8, 16, 24, 32, 40, 48, 56]`. When single column time renderer is used, only `timeStep.minutes` will be used.
   static member inline timeSteps (?hours: float, ?minutes: float, ?seconds: float) = Interop.mkAttr "timeSteps" (let x = createEmpty<obj> in (if hours.IsSome then x?``hours`` <- hours.Value); (if minutes.IsSome then x?``minutes`` <- minutes.Value); (if seconds.IsSome then x?``seconds`` <- seconds.Value); x)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Define custom view renderers for each section. If `null`, the section will only have field editing. If `undefined`, internally defined view will be the used.
@@ -2500,6 +2536,8 @@ type digitalClock =
   static member inline onViewChange (handler: Event -> unit) = Interop.mkAttr "onViewChange" handler
   /// If `true`, the picker views and text field are read-only.
   static member inline readOnly (value: bool) = Interop.mkAttr "readOnly" value
+  /// The date used to generate the new value when both `value` and `defaultValue` are empty.
+  static member inline referenceDate (value: 'T) = Interop.mkAttr "referenceDate" value
   /// <svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeInherit css-1cw4hi4" focusable="false" aria-hidden="true" viewbox="0 0 24 24" data-testid="ReportProblemOutlinedIcon"><br><br>      <path d="M12 5.99L19.53 19H4.47L12 5.99M12 2L1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z"></path><br><br>    </svg>
   ///
   ///     **Deprecated** -
@@ -2554,6 +2592,8 @@ type digitalClock =
   static member inline timeStep (value: int) = Interop.mkAttr "timeStep" value
   /// The time steps between two time options. For example, if `timeStep = 45`, then the available time options will be `[00:00, 00:45, 01:30, 02:15, 03:00, etc.]`.
   static member inline timeStep (value: float) = Interop.mkAttr "timeStep" value
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Available views.
@@ -2584,7 +2624,7 @@ type localizationProvider =
   /// Locale for the date library you are using
   static member inline adapterLocale (value: 'T) = Interop.mkAttr "adapterLocale" value
   /// Formats that are used for any child pickers
-  static member inline dateFormats (?dayOfMonth: string, ?fullDate: string, ?fullDateTime: string, ?fullDateTime12h: string, ?fullDateTime24h: string, ?fullDateWithWeekday: string, ?fullTime: string, ?fullTime12h: string, ?fullTime24h: string, ?hours12h: string, ?hours24h: string, ?keyboardDate: string, ?keyboardDateTime: string, ?keyboardDateTime12h: string, ?keyboardDateTime24h: string, ?minutes: string, ?month: string, ?monthAndDate: string, ?monthAndYear: string, ?monthShort: string, ?normalDate: string, ?normalDateWithWeekday: string, ?seconds: string, ?shortDate: string, ?weekday: string, ?weekdayShort: string, ?year: string) = Interop.mkAttr "dateFormats" (let x = createEmpty<obj> in (if dayOfMonth.IsSome then x?``dayOfMonth`` <- dayOfMonth); (if fullDate.IsSome then x?``fullDate`` <- fullDate); (if fullDateTime.IsSome then x?``fullDateTime`` <- fullDateTime); (if fullDateTime12h.IsSome then x?``fullDateTime12h`` <- fullDateTime12h); (if fullDateTime24h.IsSome then x?``fullDateTime24h`` <- fullDateTime24h); (if fullDateWithWeekday.IsSome then x?``fullDateWithWeekday`` <- fullDateWithWeekday); (if fullTime.IsSome then x?``fullTime`` <- fullTime); (if fullTime12h.IsSome then x?``fullTime12h`` <- fullTime12h); (if fullTime24h.IsSome then x?``fullTime24h`` <- fullTime24h); (if hours12h.IsSome then x?``hours12h`` <- hours12h); (if hours24h.IsSome then x?``hours24h`` <- hours24h); (if keyboardDate.IsSome then x?``keyboardDate`` <- keyboardDate); (if keyboardDateTime.IsSome then x?``keyboardDateTime`` <- keyboardDateTime); (if keyboardDateTime12h.IsSome then x?``keyboardDateTime12h`` <- keyboardDateTime12h); (if keyboardDateTime24h.IsSome then x?``keyboardDateTime24h`` <- keyboardDateTime24h); (if minutes.IsSome then x?``minutes`` <- minutes); (if month.IsSome then x?``month`` <- month); (if monthAndDate.IsSome then x?``monthAndDate`` <- monthAndDate); (if monthAndYear.IsSome then x?``monthAndYear`` <- monthAndYear); (if monthShort.IsSome then x?``monthShort`` <- monthShort); (if normalDate.IsSome then x?``normalDate`` <- normalDate); (if normalDateWithWeekday.IsSome then x?``normalDateWithWeekday`` <- normalDateWithWeekday); (if seconds.IsSome then x?``seconds`` <- seconds); (if shortDate.IsSome then x?``shortDate`` <- shortDate); (if weekday.IsSome then x?``weekday`` <- weekday); (if weekdayShort.IsSome then x?``weekdayShort`` <- weekdayShort); (if year.IsSome then x?``year`` <- year); x)
+  static member inline dateFormats (?dayOfMonth: string, ?fullDate: string, ?fullDateTime: string, ?fullDateTime12h: string, ?fullDateTime24h: string, ?fullDateWithWeekday: string, ?fullTime: string, ?fullTime12h: string, ?fullTime24h: string, ?hours12h: string, ?hours24h: string, ?keyboardDate: string, ?keyboardDateTime: string, ?keyboardDateTime12h: string, ?keyboardDateTime24h: string, ?meridiem: string, ?minutes: string, ?month: string, ?monthAndDate: string, ?monthAndYear: string, ?monthShort: string, ?normalDate: string, ?normalDateWithWeekday: string, ?seconds: string, ?shortDate: string, ?weekday: string, ?weekdayShort: string, ?year: string) = Interop.mkAttr "dateFormats" (let x = createEmpty<obj> in (if dayOfMonth.IsSome then x?``dayOfMonth`` <- dayOfMonth); (if fullDate.IsSome then x?``fullDate`` <- fullDate); (if fullDateTime.IsSome then x?``fullDateTime`` <- fullDateTime); (if fullDateTime12h.IsSome then x?``fullDateTime12h`` <- fullDateTime12h); (if fullDateTime24h.IsSome then x?``fullDateTime24h`` <- fullDateTime24h); (if fullDateWithWeekday.IsSome then x?``fullDateWithWeekday`` <- fullDateWithWeekday); (if fullTime.IsSome then x?``fullTime`` <- fullTime); (if fullTime12h.IsSome then x?``fullTime12h`` <- fullTime12h); (if fullTime24h.IsSome then x?``fullTime24h`` <- fullTime24h); (if hours12h.IsSome then x?``hours12h`` <- hours12h); (if hours24h.IsSome then x?``hours24h`` <- hours24h); (if keyboardDate.IsSome then x?``keyboardDate`` <- keyboardDate); (if keyboardDateTime.IsSome then x?``keyboardDateTime`` <- keyboardDateTime); (if keyboardDateTime12h.IsSome then x?``keyboardDateTime12h`` <- keyboardDateTime12h); (if keyboardDateTime24h.IsSome then x?``keyboardDateTime24h`` <- keyboardDateTime24h); (if meridiem.IsSome then x?``meridiem`` <- meridiem); (if minutes.IsSome then x?``minutes`` <- minutes); (if month.IsSome then x?``month`` <- month); (if monthAndDate.IsSome then x?``monthAndDate`` <- monthAndDate); (if monthAndYear.IsSome then x?``monthAndYear`` <- monthAndYear); (if monthShort.IsSome then x?``monthShort`` <- monthShort); (if normalDate.IsSome then x?``normalDate`` <- normalDate); (if normalDateWithWeekday.IsSome then x?``normalDateWithWeekday`` <- normalDateWithWeekday); (if seconds.IsSome then x?``seconds`` <- seconds); (if shortDate.IsSome then x?``shortDate`` <- shortDate); (if weekday.IsSome then x?``weekday`` <- weekday); (if weekdayShort.IsSome then x?``weekdayShort`` <- weekdayShort); (if year.IsSome then x?``year`` <- year); x)
   /// Date library instance you are using, if it has some global overrides `jsx dateLibInstance={momentTimeZone} `
   static member inline dateLibInstance (value: obj) = Interop.mkAttr "dateLibInstance" value
   /// Locale for components texts
@@ -2637,7 +2677,7 @@ type mobileDatePicker =
   ///
   /// *returns* (string): The name to display.
   static member inline dayOfWeekFormatter (formatter: string -> string) = Interop.mkAttr "dayOfWeekFormatter" (Func<_, _> formatter)
-  /// Default calendar month displayed when `value={null}`.
+  /// Default calendar month displayed when `value` and `defaultValue` are empty.
   static member inline defaultCalendarMonth (value: 'T) = Interop.mkAttr "defaultCalendarMonth" value
   /// The default value. Used when the component is not controlled.
   static member inline defaultValue (value: 'T) = Interop.mkAttr "defaultValue" value
@@ -2829,6 +2869,8 @@ type mobileDatePicker =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Define custom view renderers for each section. If `null`, the section will only have field editing. If `undefined`, internally defined view will be the used.
@@ -2930,7 +2972,7 @@ type mobileDateTimePicker =
   ///
   /// *returns* (string): The name to display.
   static member inline dayOfWeekFormatter (formatter: string -> string) = Interop.mkAttr "dayOfWeekFormatter" (Func<_, _> formatter)
-  /// Default calendar month displayed when `value={null}`.
+  /// Default calendar month displayed when `value` and `defaultValue` are empty.
   static member inline defaultCalendarMonth (value: 'T) = Interop.mkAttr "defaultCalendarMonth" value
   /// The default value. Used when the component is not controlled.
   static member inline defaultValue (value: 'T) = Interop.mkAttr "defaultValue" value
@@ -3166,6 +3208,8 @@ type mobileDateTimePicker =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Define custom view renderers for each section. If `null`, the section will only have field editing. If `undefined`, internally defined view will be the used.
@@ -3407,6 +3451,8 @@ type mobileTimePicker =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Define custom view renderers for each section. If `null`, the section will only have field editing. If `undefined`, internally defined view will be the used.
@@ -3480,12 +3526,14 @@ type monthCalendar =
   ///
   /// **Signature:**
   ///
-  /// `function(value: TDate | null) => void`
+  /// `function(value: TDate) => void`
   ///
   /// *value:* The new value.
   static member inline onChange (handler: Event -> unit) = Interop.mkAttr "onChange" handler
   /// If `true` picker is readonly
   static member inline readOnly (value: bool) = Interop.mkAttr "readOnly" value
+  /// The date used to generate the new value when both `value` and `defaultValue` are empty.
+  static member inline referenceDate (value: 'T) = Interop.mkAttr "referenceDate" value
   /// Disable specific month.
   ///
   /// **Signature:**
@@ -3510,6 +3558,8 @@ type monthCalendar =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// This component does not support children.
@@ -3596,6 +3646,8 @@ type multiSectionDigitalClock =
   static member inline onViewChange (handler: Event -> unit) = Interop.mkAttr "onViewChange" handler
   /// If `true`, the picker views and text field are read-only.
   static member inline readOnly (value: bool) = Interop.mkAttr "readOnly" value
+  /// The date used to generate the new value when both `value` and `defaultValue` are empty.
+  static member inline referenceDate (value: 'T) = Interop.mkAttr "referenceDate" value
   /// <svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeInherit css-1cw4hi4" focusable="false" aria-hidden="true" viewbox="0 0 24 24" data-testid="ReportProblemOutlinedIcon"><br><br>      <path d="M12 5.99L19.53 19H4.47L12 5.99M12 2L1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z"></path><br><br>    </svg>
   ///
   ///     **Deprecated** -
@@ -3648,6 +3700,8 @@ type multiSectionDigitalClock =
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
   /// The time steps between two time unit options. For example, if `timeStep.minutes = 8`, then the available minute options will be `[0, 8, 16, 24, 32, 40, 48, 56]`.
   static member inline timeSteps (?hours: float, ?minutes: float, ?seconds: float) = Interop.mkAttr "timeSteps" (let x = createEmpty<obj> in (if hours.IsSome then x?``hours`` <- hours.Value); (if minutes.IsSome then x?``minutes`` <- minutes.Value); (if seconds.IsSome then x?``seconds`` <- seconds.Value); x)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Available views.
@@ -3847,6 +3901,14 @@ type pickersShortcuts =
   /// This component does not support children.
   static member inline children  = UnsupportedProp ()
 
+module pickersShortcuts =
+
+  /// Importance of the change when picking a shortcut: - "accept": fires `onChange`, fires `onAccept` and closes the picker. - "set": fires `onChange` but do not fire `onAccept` and does not close the picker.
+  [<Erase>]
+  type changeImportance =
+    static member inline accept = Interop.mkAttr "changeImportance" "accept"
+    static member inline set = Interop.mkAttr "changeImportance" "set"
+
 
 [<Erase>]
 type staticDatePicker =
@@ -3880,7 +3942,7 @@ type staticDatePicker =
   ///
   /// *returns* (string): The name to display.
   static member inline dayOfWeekFormatter (formatter: string -> string) = Interop.mkAttr "dayOfWeekFormatter" (Func<_, _> formatter)
-  /// Default calendar month displayed when `value={null}`.
+  /// Default calendar month displayed when `value` and `defaultValue` are empty.
   static member inline defaultCalendarMonth (value: 'T) = Interop.mkAttr "defaultCalendarMonth" value
   /// The default value. Used when the component is not controlled.
   static member inline defaultValue (value: 'T) = Interop.mkAttr "defaultValue" value
@@ -4038,6 +4100,8 @@ type staticDatePicker =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Define custom view renderers for each section. If `null`, the section will only have field editing. If `undefined`, internally defined view will be the used.
@@ -4124,7 +4188,7 @@ type staticDateTimePicker =
   ///
   /// *returns* (string): The name to display.
   static member inline dayOfWeekFormatter (formatter: string -> string) = Interop.mkAttr "dayOfWeekFormatter" (Func<_, _> formatter)
-  /// Default calendar month displayed when `value={null}`.
+  /// Default calendar month displayed when `value` and `defaultValue` are empty.
   static member inline defaultCalendarMonth (value: 'T) = Interop.mkAttr "defaultCalendarMonth" value
   /// The default value. Used when the component is not controlled.
   static member inline defaultValue (value: 'T) = Interop.mkAttr "defaultValue" value
@@ -4326,6 +4390,8 @@ type staticDateTimePicker =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Define custom view renderers for each section. If `null`, the section will only have field editing. If `undefined`, internally defined view will be the used.
@@ -4518,6 +4584,8 @@ type staticTimePicker =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Define custom view renderers for each section. If `null`, the section will only have field editing. If `undefined`, internally defined view will be the used.
@@ -4630,6 +4698,8 @@ type timeClock =
   static member inline onViewChange (handler: Event -> unit) = Interop.mkAttr "onViewChange" handler
   /// If `true`, the picker views and text field are read-only.
   static member inline readOnly (value: bool) = Interop.mkAttr "readOnly" value
+  /// The date used to generate the new value when both `value` and `defaultValue` are empty.
+  static member inline referenceDate (value: 'T) = Interop.mkAttr "referenceDate" value
   /// <svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeInherit css-1cw4hi4" focusable="false" aria-hidden="true" viewbox="0 0 24 24" data-testid="ReportProblemOutlinedIcon"><br><br>      <path d="M12 5.99L19.53 19H4.47L12 5.99M12 2L1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z"></path><br><br>    </svg>
   ///
   ///     **Deprecated** -
@@ -4678,6 +4748,8 @@ type timeClock =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Available views.
@@ -4837,6 +4909,8 @@ type timeField =
   static member inline onSelectedSectionsChange (handler: Event -> unit) = Interop.mkAttr "onSelectedSectionsChange" handler
   /// It prevents the user from changing the value of the field (not from interacting with the field).
   static member inline readOnly (value: bool) = Interop.mkAttr "readOnly" value
+  /// The date used to generate a part of the new value that is not present in the format when both `value` and `defaultValue` are empty. For example, on time fields it will be used to determine the date to set.
+  static member inline referenceDate (value: 'T) = Interop.mkAttr "referenceDate" value
   /// If `true`, the label is displayed as required and the `input` element is required.
   static member inline required (value: bool) = Interop.mkAttr "required" value
   /// The currently selected sections. This prop accept four formats: 1. If a number is provided, the section at this index will be selected. 2. If an object with a `startIndex` and `endIndex` properties are provided, the sections between those two indexes will be selected. 3. If a string of type `FieldSectionType` is provided, the first section with that name will be selected. 4. If `null` is provided, no section will be selected If not provided, the selected sections will be handled internally.
@@ -4901,6 +4975,8 @@ type timeField =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The ref object used to imperatively interact with the field.
   static member inline unstableFieldRef (value: Func<obj, obj>) = Interop.mkAttr "unstableFieldRef" value
   /// The ref object used to imperatively interact with the field.
@@ -5144,6 +5220,8 @@ type timePicker =
   static member inline thresholdToRenderTimeInASingleColumn (value: float) = Interop.mkAttr "thresholdToRenderTimeInASingleColumn" value
   /// The time steps between two time unit options. For example, if `timeStep.minutes = 8`, then the available minute options will be `[0, 8, 16, 24, 32, 40, 48, 56]`. When single column time renderer is used, only `timeStep.minutes` will be used.
   static member inline timeSteps (?hours: float, ?minutes: float, ?seconds: float) = Interop.mkAttr "timeSteps" (let x = createEmpty<obj> in (if hours.IsSome then x?``hours`` <- hours.Value); (if minutes.IsSome then x?``minutes`` <- minutes.Value); (if seconds.IsSome then x?``seconds`` <- seconds.Value); x)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// Define custom view renderers for each section. If `null`, the section will only have field editing. If `undefined`, internally defined view will be the used.
@@ -5261,12 +5339,14 @@ type yearCalendar =
   ///
   /// **Signature:**
   ///
-  /// `function(value: TDate | null) => void`
+  /// `function(value: TDate) => void`
   ///
   /// *value:* The new value.
   static member inline onChange (handler: Event -> unit) = Interop.mkAttr "onChange" handler
   /// If `true` picker is readonly
   static member inline readOnly (value: bool) = Interop.mkAttr "readOnly" value
+  /// The date used to generate the new value when both `value` and `defaultValue` are empty.
+  static member inline referenceDate (value: 'T) = Interop.mkAttr "referenceDate" value
   /// Disable specific year.
   ///
   /// **Signature:**
@@ -5291,6 +5371,8 @@ type yearCalendar =
   static member inline sx (?xs: (Theme -> #seq<IStyleAttribute>), ?sm: (Theme -> #seq<IStyleAttribute>), ?md: (Theme -> #seq<IStyleAttribute>), ?lg: (Theme -> #seq<IStyleAttribute>), ?xl: (Theme -> #seq<IStyleAttribute>)) = Interop.mkAttr "sx" (let inline paramValue p = p |> Helpers.themeStylesOverride in let x = createEmpty<obj> in (if xs.IsSome then x?``xs`` <- (paramValue xs.Value)); (if sm.IsSome then x?``sm`` <- (paramValue sm.Value)); (if md.IsSome then x?``md`` <- (paramValue md.Value)); (if lg.IsSome then x?``lg`` <- (paramValue lg.Value)); (if xl.IsSome then x?``xl`` <- (paramValue xl.Value)); x)
   /// The system prop that allows defining system overrides as well as additional CSS styles. See the [`sx` page](https://mui.com/system/getting-started/the-sx-prop/) for more details.
   static member inline sx (themeBreakpointOverrides: (Theme -> (IBreakpointKey * #seq<IStyleAttribute>) list) []) = Interop.mkAttr "sx" (Helpers.themeBreakpointStylesOverrides themeBreakpointOverrides)
+  /// Choose which timezone to use for the value. Example: "default", "system", "UTC", "America/New\_York". If you pass values from other timezones to some props, they will be converted to this timezone before being used. See the [timezones documention](https://mui.com/x/react-date-pickers/timezone/) for more details.
+  static member inline timezone (value: string) = Interop.mkAttr "timezone" value
   /// The selected value. Used when the component is controlled.
   static member inline value (value: 'T) = Interop.mkAttr "value" value
   /// This component does not support children.

@@ -2,10 +2,7 @@
 
 #nowarn "44" // Supress "deprecated" warnings, caused by `Feliz.Markdown` package
 
-open Browser
-open System
 open Elmish
-open Fable.Core
 open Fable.Core.JsInterop
 open Fable.SimpleHttp
 open Feliz
@@ -47,12 +44,10 @@ let update (msg: Msg) (state: State) =
 
         let loadSource () =
             async {
-                console.time "Getting sample"
                 let! statusCode, responseText = Http.get url
-                console.timeEnd "Getting sample"
 
                 if statusCode = 200 then
-                    let codeBlock = sprintf "```fsharp\n%s\n```" responseText
+                    let codeBlock = $"```fsharp\n%s{responseText}\n```"
                     let sampleName = responseText.Split('\n').[0].Trim().Substring (7)
 
                     let sample =
@@ -61,12 +56,12 @@ let update (msg: Msg) (state: State) =
                             Mui.typography [
                                 typography.sx (fun t -> [ style.color t.palette.error.main ])
                                 typography.paragraph true
-                                typography.children (sprintf "Sample not found: '%s'" sampleName)
+                                typography.children $"Sample not found: '%s{sampleName}'"
                             ])
 
                     return Ok (sample, codeBlock, path)
                 else
-                    return Error (sprintf "Failed with status %i when loading %s" statusCode url)
+                    return Error $"Failed with status %i{statusCode} when loading %s{url}"
             }
 
         Loading, Cmd.OfAsync.perform loadSource () LoadCompleted
@@ -79,33 +74,6 @@ type DemoProps =
         MarkdownCodeBlock: string
         Path: string list
     |}
-
-//let useDemoStyles =
-//    Styles.makeStyles (fun styles theme ->
-//        let bgColor =
-//            if theme.palette.mode = PaletteType.Light then
-//                theme.palette.grey.``100``
-//            else
-//                theme.palette.grey.A400
-
-//        {|
-//            demoPaper =
-//                styles.create [
-//                    style.padding (theme.spacing 3)
-//                    style.backgroundColor bgColor
-//                ]
-//            codePanel =
-//                styles.create [
-//                    style.backgroundColor bgColor
-//                ]
-//            resetSampleButton =
-//                styles.create [
-//                    style.floatStyle.right
-//                    style.marginTop (-theme.spacing 2)
-//                    style.marginRight (-theme.spacing 2)
-//                ]
-//        |})
-
 
 [<ReactMemoComponent>]
 let Demo (getSample: string -> Sample) (markdownCodeBlock: string) (path: string list) = //(props: DemoProps) =
@@ -128,9 +96,9 @@ let Demo (getSample: string -> Sample) (markdownCodeBlock: string) (path: string
         React.useMemo ((fun () -> getSample (string sampleKey)), [| string sampleKey |])
 
     Html.div [
+
         // Sample
         Mui.paper [
-            //paper.classes.root c.demoPaper
             paper.sx [
                 style.padding (theme.spacing 3)
                 style.backgroundColor bgColor
@@ -140,7 +108,6 @@ let Demo (getSample: string -> Sample) (markdownCodeBlock: string) (path: string
                     tooltip.title ("Reset sample")
                     tooltip.children (
                         Mui.iconButton [
-                            //iconButton.classes.root c.resetSampleButton
                             iconButton.sx [
                                 style.floatStyle.right
                                 style.marginTop (-theme.spacing 2)
@@ -205,36 +172,15 @@ let Demo (getSample: string -> Sample) (markdownCodeBlock: string) (path: string
             ]
             collapse.children [
                 Markdown.markdown [
-                    //prop.className c.codePanel
                     markdown.source markdownCodeBlock
                     markdown.escapeHtml false
-                    markdown.components [
-                        markdown.components.code (fun props -> CommonViews.Code props.language props.value)
+                    markdown.renderers [
+                        markdown.renderers.code (fun props -> CommonViews.Code props.language props.value)
                     ]
                 ]
             ]
         ]
-
-        //Mui.expansionPanel [
-        //  prop.className c.codePanel
-        //  expansionPanel.expanded isExpanded
-        //  expansionPanel.onChange setIsExpanded
-        //  expansionPanel.children [
-        //    Mui.expansionPanelSummary [
-        //      expansionPanelSummary.expandIcon (expandMoreIcon [])
-        //      expansionPanelSummary.children [
-        //        Mui.typography (if isExpanded then "Hide code" else "Show code")
-
-        //      ]
-        //    ]
-        //    Mui.expansionPanelDetails [
-
-        //    ]
-        //  ]
-        //]
-
-        ]
-
+    ]
 
 [<ReactComponent>]
 let SampleViewer path =

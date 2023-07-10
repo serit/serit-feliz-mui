@@ -42,7 +42,7 @@ let refresh =
             Console.WriteLine($"Deleting cache {cacheFolder}")
             Directory.Delete(cacheFolder, true)
 
-        let! testApiPage = ComponentApiPage.AsyncLoad(baseUrl + "/material-ui/api/app-bar")
+        let! testApiPage = ComponentApiPage.AsyncLoad(baseUrl + "/material-ui/api/container/")
 
         let apiPageUrls =
             (testApiPage.Html.CssSelect("nav ul li")[2]).CssSelect("ul li")

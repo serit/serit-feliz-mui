@@ -1,6 +1,5 @@
 ﻿module Samples.Samples.SignIn.SignIn
 
-open System
 open System.Text.RegularExpressions
 open Fable.Core.JsInterop
 open Elmish
@@ -83,14 +82,9 @@ let update msg m =
         },
         Cmd.none
     | SubmitValid _ when m.IsBusy -> m, Cmd.none
-    | SubmitValid data ->
-        let signIn =
-            async {
-                do! Async.Sleep 1000
-                return SignInCompleted
-            }
-
-        { m with IsBusy = true }, Cmd.OfAsync.result signIn
+    | SubmitValid _ ->
+        let signIn () = Async.Sleep 1000
+        { m with IsBusy = true }, Cmd.OfAsync.perform signIn () (fun () -> SignInCompleted)
     | SignInCompleted -> { m with IsBusy = false }, Cmd.none
 
 let useStyles =
@@ -134,18 +128,18 @@ let SignIn (key: string) =
     Mui.container [
         container.component' "main"
         container.maxWidth.xs
-        container.children [
+        prop.children [
             Html.div [
                 prop.className classes.paper
                 prop.children [
                     if model.IsBusy then
                         Mui.circularProgress [
-                            //circularProgress.classes.root classes.progressBar
+                            circularProgress.classes.root classes.progressBar
                             circularProgress.color.secondary
                         ]
                     else
                         Mui.avatar [
-                            //avatar.classes.root classes.avatar
+                            avatar.classes.root classes.avatar
                             avatar.children [
                                 lockOutlinedIcon []
                             ]
@@ -217,7 +211,7 @@ let SignIn (key: string) =
                                 button.fullWidth true
                                 button.variant.contained
                                 button.color.primary
-                                //button.classes.root classes.submit
+                                button.classes.root classes.submit
                                 button.children "Sign In"
                                 button.disabled model.IsBusy
                                 prop.onClick (fun e ->

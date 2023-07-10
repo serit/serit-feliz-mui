@@ -1,9 +1,5 @@
 module App
 
-open Fable.Core
-open Fable.Core.JsInterop
-open Fable.React
-open Browser.Dom
 open Feliz
 open Feliz.MaterialUI
 open Feliz.Router
@@ -103,41 +99,6 @@ let update (msg: Msg) (m: Model) =
 module Constants =
     let [<Literal>] drawerWidth = 300
 
-//let private useStyles =
-//    Styles.makeStyles (fun styles theme ->
-
-//        {|
-//            root = styles.create [ style.display.flex ]
-//            appBar =
-//                styles.create [
-//                    style.zIndex (theme.zIndex.drawer + 1)
-//                ]
-//            appBarTitle = styles.create [ style.flexGrow 1 ]
-//            drawer =
-//                styles.create [
-//                    style.width (length.px Constants.drawerWidth)
-//                    style.flexShrink 0 // TODO: Does this do anything?
-//                ]
-//            drawerPaper =
-//                styles.create [
-//                    style.width (length.px Constants.drawerWidth)
-//                ]
-//            content =
-//                styles.create [
-//                    style.width 0 // TODO: is there a better way to prevent long code boxes extending past the screen?
-//                    style.flexGrow 1
-//                    style.padding (theme.spacing 3)
-//                ]
-//            nestedMenuItem =
-//                styles.create [
-//                    style.paddingLeft (theme.spacing 4)
-//                ]
-//            toolbar =
-//                styles.create [
-//                    yield! theme.mixins.toolbar
-//                ]
-//        |})
-
 module Theme =
 
     let defaultTheme = Styles.createTheme ()
@@ -185,7 +146,6 @@ module Theme =
 
 [<ReactComponent>]
 let Toolbar model dispatch =
-    //let c = useStyles ()
 
     Mui.toolbar [
         Mui.typography [
@@ -233,7 +193,6 @@ let Toolbar model dispatch =
         ]
     ]
 
-
 [<ReactComponent>]
 let MenuContainer (name: string) (pathPrefix: string) (currentPath: string list) (children: seq<ReactElement>) =
     let isInPath =
@@ -262,11 +221,8 @@ let MenuContainer (name: string) (pathPrefix: string) (currentPath: string list)
         ]
     ]
 
-
 [<ReactComponent>]
 let Drawer model dispatch =
-    //let c = useStyles ()
-
     let menuItem isNested (name: string) (path: string list) =
         let fragment = Router.format(path)
 
@@ -295,8 +251,6 @@ let Drawer model dispatch =
         ]
 
     Mui.drawer [
-        //drawer.classes.root c.drawer
-        //drawer.classes.paper c.drawerPaper
         drawer.sx [
             //style.display.block
             style.width Constants.drawerWidth
@@ -309,8 +263,6 @@ let Drawer model dispatch =
         ]
         drawer.variant.permanent; drawer.open' true
         drawer.children [
-            //Html.div [ prop.className c.toolbar ]
-            //Mui.box [box.sx (fun t -> t.mixins.toolbar)]
             Mui.toolbar []
             Mui.list [
                 list.component' "nav"
@@ -359,8 +311,6 @@ let Drawer model dispatch =
 let AppView model dispatch =
     let isDarkMode = Hooks.useMediaQuery "(prefers-color-scheme: dark)"
     let systemThemeMode = if isDarkMode then Dark else Light
-    //let c = useStyles ()
-    //let t = Styles.useTheme()
 
     React.router [
         router.onUrlChanged (SetPath >> dispatch)
@@ -375,19 +325,18 @@ let AppView model dispatch =
                         | Light -> Theme.light
                 )
                 themeProvider.children [
-                    Html.div [
-                        //prop.className c.root
-                        // box.sx (fun t -> [
-                        //     style.display.flex
-                        // ])
+                    Mui.box [
+                        box.sx ([
+                            style.display.flex
+                        ])
                         prop.children [
                             Mui.cssBaseline []
 
                             Mui.appBar [
                                 appBar.position.fixed'
                                 appBar.sx (fun t -> [
-                                    //style.width (length.calc (sprintf "100%% - %ipx" Constants.drawerWidth))
-                                    //style.marginLeft (length.px Constants.drawerWidth)
+                                    // style.width (length.calc (sprintf "100%% - %ipx" Constants.drawerWidth))
+                                    // style.marginLeft (length.px Constants.drawerWidth)
                                     style.zIndex (t.zIndex.drawer + 1)
                                 ])
                                 appBar.children [
@@ -395,26 +344,25 @@ let AppView model dispatch =
                                 ]
                             ]
 
-                            Html.div [
-                                prop.style [
+                            Mui.box [
+                                box.component' "nav"
+                                box.sx [
                                     style.width (length.px Constants.drawerWidth)
                                     style.flexShrink 0
                                 ]
                                 prop.children (Drawer model dispatch)
                             ]
 
-                            Html.div [
-                                prop.style [
+                            Mui.box [
+                                box.component' "main"
+                                box.sx ([
                                     style.flexGrow 1
                                     style.padding 3
                                     style.width (length.calc (sprintf "100%% - %ipx" Constants.drawerWidth))
-                                ]
-                                //prop.className c.content
-
+                                ])
                                 prop.children [
                                     Mui.toolbar []
-                                    //Html.div [ prop.className c.toolbar ]
-                                    //Mui.box [ box.sx(fun t -> t.mixins.toolbar) ]
+                                    // Mui.box [ box.sx(fun t -> t.mixins.toolbar) ]
                                     MarkdownViewer
                                         (Url.pages :: model.CurrentPath @ [ Url.indexMd ])
                                 ]
