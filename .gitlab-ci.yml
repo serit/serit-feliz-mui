@@ -8,6 +8,9 @@ include:
     ref: pnpm-support
     file: DotnetPackage.gitlab-ci.yml
 
+.docker-build:
+  tags: []
+
 pages:
   image: alpine:latest
   stage: deploy
