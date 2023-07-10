@@ -1,6 +1,11 @@
 Changelog
 =========
 
+### 5.13.7-alpha.0 (2023-07-10)
+* Fork to Serit.Feliz.MaterialUI
+* Updated for @mui/material 5.13.7 and @mui/lab 5.0.0-alpha.135
+* Update to latest icons (@mui/icons-material), MUI-X DatePickers Community and Pro (@mui/x-date-pickers and @mui/x-date-pickers-pro).
+
 ### 5.10.0-alpha.6 (2023-02-15)
 * Add `anchorPosition` prop (of `Popover` and `Menu`) overload with `float` parameters.
 
