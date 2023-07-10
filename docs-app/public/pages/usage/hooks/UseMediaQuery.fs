@@ -1,6 +1,5 @@
 ﻿module Samples.Usage.Hooks.UseMediaQuery
 
-open Elmish
 open Feliz
 open Feliz.MaterialUI
 
@@ -12,6 +11,7 @@ let UseMediaQuerySample (sampleKey: string) =
 
     Html.div [
         Mui.typography [
+            prop.key sampleKey
             typography.children (
                 "System dark mode is currently " +
                 (if isDarkMode then "enabled" else "disabled")

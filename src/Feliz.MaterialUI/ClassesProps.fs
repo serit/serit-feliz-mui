@@ -41,6 +41,38 @@ module classesProps =
       static member inline spacing(className: string) : IReactProperty = unbox ("classes.spacing", className)
   
   
+  module accordionDetails =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+  
+  
+  module accordionSummary =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// State class applied to the root element, children wrapper element and `IconButton` component if `expanded={true}`.
+      static member inline expandedSTATE(className: string) : IReactProperty = unbox ("classes.expandedSTATE", className)
+      /// State class applied to the ButtonBase root element if the button is keyboard focused.
+      static member inline focusVisibleSTATE(className: string) : IReactProperty = unbox ("classes.focusVisibleSTATE", className)
+      /// State class applied to the root element if `disabled={true}`.
+      static member inline disabledSTATE(className: string) : IReactProperty = unbox ("classes.disabledSTATE", className)
+      /// Styles applied to the root element unless `disableGutters={true}`.
+      static member inline gutters(className: string) : IReactProperty = unbox ("classes.gutters", className)
+      /// Styles applied to the children wrapper element unless `disableGutters={true}`.
+      static member inline contentGutters(className: string) : IReactProperty = unbox ("classes.contentGutters", className)
+      /// Styles applied to the children wrapper element.
+      static member inline content(className: string) : IReactProperty = unbox ("classes.content", className)
+      /// Styles applied to the `expandIcon`'s wrapper element.
+      static member inline expandIconWrapper(className: string) : IReactProperty = unbox ("classes.expandIconWrapper", className)
+  
+  
   module alert =
   
     /// Override or extend the styles applied to the component.
@@ -86,6 +118,15 @@ module classesProps =
       static member inline action(className: string) : IReactProperty = unbox ("classes.action", className)
   
   
+  module alertTitle =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+  
+  
   module appBar =
   
     /// Override or extend the styles applied to the component.
@@ -128,6 +169,8 @@ module classesProps =
       static member inline expandedSTATE(className: string) : IReactProperty = unbox ("classes.expandedSTATE", className)
       /// State class applied to the root element if focused.
       static member inline focusedSTATE(className: string) : IReactProperty = unbox ("classes.focusedSTATE", className)
+      /// Styles applied to the option elements if they are keyboard focused.
+      static member inline focusVisibleSTATE(className: string) : IReactProperty = unbox ("classes.focusVisibleSTATE", className)
       /// Styles applied to the tag elements, e.g. the chips.
       static member inline tag(className: string) : IReactProperty = unbox ("classes.tag", className)
       /// Styles applied to the tag elements, e.g. the chips if `size="small"`.
@@ -279,6 +322,21 @@ module classesProps =
     type classes =
       /// Styles applied to the root element.
       static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+  
+  
+  module bottomNavigationAction =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// State class applied to the root element if selected.
+      static member inline selectedSTATE(className: string) : IReactProperty = unbox ("classes.selectedSTATE", className)
+      /// State class applied to the root element if `showLabel={false}` and not selected.
+      static member inline iconOnly(className: string) : IReactProperty = unbox ("classes.iconOnly", className)
+      /// Styles applied to the label's span element.
+      static member inline label(className: string) : IReactProperty = unbox ("classes.label", className)
   
   
   module breadcrumbs =
@@ -478,6 +536,19 @@ module classesProps =
       static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
   
   
+  module cardActionArea =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// State class applied to the ButtonBase root element if the action area is keyboard focused.
+      static member inline focusVisibleSTATE(className: string) : IReactProperty = unbox ("classes.focusVisibleSTATE", className)
+      /// Styles applied to the overlay that covers the action area when it is keyboard focused.
+      static member inline focusHighlight(className: string) : IReactProperty = unbox ("classes.focusHighlight", className)
+  
+  
   module cardActions =
   
     /// Override or extend the styles applied to the component.
@@ -487,6 +558,15 @@ module classesProps =
       static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
       /// Styles applied to the root element unless `disableSpacing={true}`.
       static member inline spacing(className: string) : IReactProperty = unbox ("classes.spacing", className)
+  
+  
+  module cardContent =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
   
   
   module cardHeader =
@@ -506,6 +586,19 @@ module classesProps =
       static member inline title(className: string) : IReactProperty = unbox ("classes.title", className)
       /// Styles applied to the subheader Typography element.
       static member inline subheader(className: string) : IReactProperty = unbox ("classes.subheader", className)
+  
+  
+  module cardMedia =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// Styles applied to the root element if `component="video, audio, picture, iframe, or img"`.
+      static member inline media(className: string) : IReactProperty = unbox ("classes.media", className)
+      /// Styles applied to the root element if `component="picture or img"`.
+      static member inline img(className: string) : IReactProperty = unbox ("classes.img", className)
   
   
   module checkbox =
@@ -670,6 +763,29 @@ module classesProps =
       static member inline wrapperInner(className: string) : IReactProperty = unbox ("classes.wrapperInner", className)
   
   
+  module container =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// Styles applied to the root element if `disableGutters={true}`.
+      static member inline disableGutters(className: string) : IReactProperty = unbox ("classes.disableGutters", className)
+      /// Styles applied to the root element if `fixed={true}`.
+      static member inline fixed'(className: string) : IReactProperty = unbox ("classes.fixed", className)
+      /// Styles applied to the root element if `maxWidth="xs"`.
+      static member inline maxWidthXs(className: string) : IReactProperty = unbox ("classes.maxWidthXs", className)
+      /// Styles applied to the root element if `maxWidth="sm"`.
+      static member inline maxWidthSm(className: string) : IReactProperty = unbox ("classes.maxWidthSm", className)
+      /// Styles applied to the root element if `maxWidth="md"`.
+      static member inline maxWidthMd(className: string) : IReactProperty = unbox ("classes.maxWidthMd", className)
+      /// Styles applied to the root element if `maxWidth="lg"`.
+      static member inline maxWidthLg(className: string) : IReactProperty = unbox ("classes.maxWidthLg", className)
+      /// Styles applied to the root element if `maxWidth="xl"`.
+      static member inline maxWidthXl(className: string) : IReactProperty = unbox ("classes.maxWidthXl", className)
+  
+  
   module dialog =
   
     /// Override or extend the styles applied to the component.
@@ -727,6 +843,24 @@ module classesProps =
       static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
       /// Styles applied to the root element if `dividers={true}`.
       static member inline dividers(className: string) : IReactProperty = unbox ("classes.dividers", className)
+  
+  
+  module dialogContentText =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+  
+  
+  module dialogTitle =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
   
   
   module divider =
@@ -916,6 +1050,52 @@ module classesProps =
       static member inline row(className: string) : IReactProperty = unbox ("classes.row", className)
       /// State class applied to the root element if `error={true}`.
       static member inline errorSTATE(className: string) : IReactProperty = unbox ("classes.errorSTATE", className)
+  
+  
+  module formHelperText =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// State class applied to the root element if `error={true}`.
+      static member inline errorSTATE(className: string) : IReactProperty = unbox ("classes.errorSTATE", className)
+      /// State class applied to the root element if `disabled={true}`.
+      static member inline disabledSTATE(className: string) : IReactProperty = unbox ("classes.disabledSTATE", className)
+      /// Styles applied to the root element if `size="small"`.
+      static member inline sizeSmall(className: string) : IReactProperty = unbox ("classes.sizeSmall", className)
+      /// Styles applied to the root element if `variant="filled"` or `variant="outlined"`.
+      static member inline contained(className: string) : IReactProperty = unbox ("classes.contained", className)
+      /// State class applied to the root element if `focused={true}`.
+      static member inline focusedSTATE(className: string) : IReactProperty = unbox ("classes.focusedSTATE", className)
+      /// State class applied to the root element if `filled={true}`.
+      static member inline filled(className: string) : IReactProperty = unbox ("classes.filled", className)
+      /// State class applied to the root element if `required={true}`.
+      static member inline requiredSTATE(className: string) : IReactProperty = unbox ("classes.requiredSTATE", className)
+  
+  
+  module formLabel =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// Styles applied to the root element if the color is secondary.
+      static member inline colorSecondary(className: string) : IReactProperty = unbox ("classes.colorSecondary", className)
+      /// State class applied to the root element if `focused={true}`.
+      static member inline focusedSTATE(className: string) : IReactProperty = unbox ("classes.focusedSTATE", className)
+      /// State class applied to the root element if `disabled={true}`.
+      static member inline disabledSTATE(className: string) : IReactProperty = unbox ("classes.disabledSTATE", className)
+      /// State class applied to the root element if `error={true}`.
+      static member inline errorSTATE(className: string) : IReactProperty = unbox ("classes.errorSTATE", className)
+      /// State class applied to the root element if `filled={true}`.
+      static member inline filled(className: string) : IReactProperty = unbox ("classes.filled", className)
+      /// State class applied to the root element if `required={true}`.
+      static member inline requiredSTATE(className: string) : IReactProperty = unbox ("classes.requiredSTATE", className)
+      /// Styles applied to the asterisk element.
+      static member inline asterisk(className: string) : IReactProperty = unbox ("classes.asterisk", className)
   
   
   module grid =
@@ -1387,6 +1567,17 @@ module classesProps =
       static member inline selectedSTATE(className: string) : IReactProperty = unbox ("classes.selectedSTATE", className)
   
   
+  module listItemAvatar =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// Styles applied to the root element when the parent `ListItem` uses `alignItems="flex-start"`.
+      static member inline alignItemsFlexStart(className: string) : IReactProperty = unbox ("classes.alignItemsFlexStart", className)
+  
+  
   module listItemButton =
   
     /// Override or extend the styles applied to the component.
@@ -1408,6 +1599,28 @@ module classesProps =
       static member inline gutters(className: string) : IReactProperty = unbox ("classes.gutters", className)
       /// State class applied to the root element if `selected={true}`.
       static member inline selectedSTATE(className: string) : IReactProperty = unbox ("classes.selectedSTATE", className)
+  
+  
+  module listItemIcon =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// Styles applied to the root element when the parent `ListItem` uses `alignItems="flex-start"`.
+      static member inline alignItemsFlexStart(className: string) : IReactProperty = unbox ("classes.alignItemsFlexStart", className)
+  
+  
+  module listItemSecondaryAction =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// Styles applied to the root element when the parent `ListItem` has `disableGutters={true}`.
+      static member inline disableGutters(className: string) : IReactProperty = unbox ("classes.disableGutters", className)
   
   
   module listItemText =
@@ -1893,6 +2106,15 @@ module classesProps =
       static member inline decimal(className: string) : IReactProperty = unbox ("classes.decimal", className)
   
   
+  module scopedCssBaseline =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+  
+  
   module select =
   
     /// Override or extend the styles applied to the component.
@@ -2120,6 +2342,25 @@ module classesProps =
       static member inline tooltipPlacementBottom(className: string) : IReactProperty = unbox ("TooltipClasses.tooltipPlacementBottom", className)
   
   
+  module speedDialIcon =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// Styles applied to the icon component.
+      static member inline icon(className: string) : IReactProperty = unbox ("classes.icon", className)
+      /// Styles applied to the icon component if `open={true}`.
+      static member inline iconOpen(className: string) : IReactProperty = unbox ("classes.iconOpen", className)
+      /// Styles applied to the icon when an `openIcon` is provided and if `open={true}`.
+      static member inline iconWithOpenIconOpen(className: string) : IReactProperty = unbox ("classes.iconWithOpenIconOpen", className)
+      /// Styles applied to the `openIcon` if provided.
+      static member inline openIcon(className: string) : IReactProperty = unbox ("classes.openIcon", className)
+      /// Styles applied to the `openIcon` if provided and if `open={true}`.
+      static member inline openIconOpen(className: string) : IReactProperty = unbox ("classes.openIconOpen", className)
+  
+  
   module step =
   
     /// Override or extend the styles applied to the component.
@@ -2135,6 +2376,48 @@ module classesProps =
       static member inline alternativeLabel(className: string) : IReactProperty = unbox ("classes.alternativeLabel", className)
       /// State class applied to the root element if `completed={true}`.
       static member inline completedSTATE(className: string) : IReactProperty = unbox ("classes.completedSTATE", className)
+  
+  
+  module stepButton =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// Styles applied to the root element if `orientation="horizontal"`.
+      static member inline horizontal(className: string) : IReactProperty = unbox ("classes.horizontal", className)
+      /// Styles applied to the root element if `orientation="vertical"`.
+      static member inline vertical(className: string) : IReactProperty = unbox ("classes.vertical", className)
+      /// Styles applied to the `ButtonBase` touch-ripple.
+      static member inline touchRipple(className: string) : IReactProperty = unbox ("classes.touchRipple", className)
+  
+  
+  module stepConnector =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// Styles applied to the root element if `orientation="horizontal"`.
+      static member inline horizontal(className: string) : IReactProperty = unbox ("classes.horizontal", className)
+      /// Styles applied to the root element if `orientation="vertical"`.
+      static member inline vertical(className: string) : IReactProperty = unbox ("classes.vertical", className)
+      /// Styles applied to the root element if `alternativeLabel={true}`.
+      static member inline alternativeLabel(className: string) : IReactProperty = unbox ("classes.alternativeLabel", className)
+      /// State class applied to the root element if `active={true}`.
+      static member inline activeSTATE(className: string) : IReactProperty = unbox ("classes.activeSTATE", className)
+      /// State class applied to the root element if `completed={true}`.
+      static member inline completedSTATE(className: string) : IReactProperty = unbox ("classes.completedSTATE", className)
+      /// State class applied to the root element if `disabled={true}`.
+      static member inline disabledSTATE(className: string) : IReactProperty = unbox ("classes.disabledSTATE", className)
+      /// Styles applied to the line element.
+      static member inline line(className: string) : IReactProperty = unbox ("classes.line", className)
+      /// Styles applied to the root element if `orientation="horizontal"`.
+      static member inline lineHorizontal(className: string) : IReactProperty = unbox ("classes.lineHorizontal", className)
+      /// Styles applied to the root element if `orientation="vertical"`.
+      static member inline lineVertical(className: string) : IReactProperty = unbox ("classes.lineVertical", className)
   
   
   module stepContent =
@@ -2280,11 +2563,11 @@ module classesProps =
       static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
       /// Styles applied to the root element if both `icon` and `label` are provided.
       static member inline labelIcon(className: string) : IReactProperty = unbox ("classes.labelIcon", className)
-      /// Styles applied to the root element if the parent [`Tabs`](/material-ui/api/tabs/) has `textColor="inherit"`.
+      /// Styles applied to the root element if the parent [`Tabs`](https://mui.com/material-ui/api/tabs/) has `textColor="inherit"`.
       static member inline textColorInherit(className: string) : IReactProperty = unbox ("classes.textColorInherit", className)
-      /// Styles applied to the root element if the parent [`Tabs`](/material-ui/api/tabs/) has `textColor="primary"`.
+      /// Styles applied to the root element if the parent [`Tabs`](https://mui.com/material-ui/api/tabs/) has `textColor="primary"`.
       static member inline textColorPrimary(className: string) : IReactProperty = unbox ("classes.textColorPrimary", className)
-      /// Styles applied to the root element if the parent [`Tabs`](/material-ui/api/tabs/) has `textColor="secondary"`.
+      /// Styles applied to the root element if the parent [`Tabs`](https://mui.com/material-ui/api/tabs/) has `textColor="secondary"`.
       static member inline textColorSecondary(className: string) : IReactProperty = unbox ("classes.textColorSecondary", className)
       /// State class applied to the root element if `selected={true}` (controlled by the Tabs component).
       static member inline selectedSTATE(className: string) : IReactProperty = unbox ("classes.selectedSTATE", className)
@@ -2307,6 +2590,15 @@ module classesProps =
       static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
       /// Styles applied to the root element if `stickyHeader={true}`.
       static member inline stickyHeader(className: string) : IReactProperty = unbox ("classes.stickyHeader", className)
+  
+  
+  module tableBody =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
   
   
   module tableCell =
@@ -2340,6 +2632,33 @@ module classesProps =
       static member inline alignJustify(className: string) : IReactProperty = unbox ("classes.alignJustify", className)
       /// Styles applied to the root element if `context.table.stickyHeader={true}`.
       static member inline stickyHeader(className: string) : IReactProperty = unbox ("classes.stickyHeader", className)
+  
+  
+  module tableContainer =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+  
+  
+  module tableFooter =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+  
+  
+  module tableHead =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
   
   
   module tablePagination =
@@ -2403,6 +2722,15 @@ module classesProps =
       static member inline iconDirectionDesc(className: string) : IReactProperty = unbox ("classes.iconDirectionDesc", className)
       /// Styles applied to the icon component if `direction="asc"`.
       static member inline iconDirectionAsc(className: string) : IReactProperty = unbox ("classes.iconDirectionAsc", className)
+  
+  
+  module tabPanel =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
   
   
   module tabs =
@@ -2473,6 +2801,34 @@ module classesProps =
       static member inline positionRight(className: string) : IReactProperty = unbox ("classes.positionRight", className)
       /// Styles applied to the root element if `position="alternate"`.
       static member inline positionAlternate(className: string) : IReactProperty = unbox ("classes.positionAlternate", className)
+      /// Styles applied to the root element if `position="alternate-reverse"`.
+      static member inline positionAlternateReverse(className: string) : IReactProperty = unbox ("classes.positionAlternateReverse", className)
+  
+  
+  module timelineConnector =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+  
+  
+  module timelineContent =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// Styles applied to the root element if `position="right"`.
+      static member inline positionRight(className: string) : IReactProperty = unbox ("classes.positionRight", className)
+      /// Styles applied to the root element if `position="left"`.
+      static member inline positionLeft(className: string) : IReactProperty = unbox ("classes.positionLeft", className)
+      /// Styles applied to the root element if `position="alternate"`.
+      static member inline positionAlternate(className: string) : IReactProperty = unbox ("classes.positionAlternate", className)
+      /// Styles applied to the root element if `position="alternate-reverse"`.
+      static member inline positionAlternateReverse(className: string) : IReactProperty = unbox ("classes.positionAlternateReverse", className)
   
   
   module timelineDot =
@@ -2498,6 +2854,51 @@ module classesProps =
       static member inline filledSecondary(className: string) : IReactProperty = unbox ("classes.filledSecondary", className)
       /// Styles applied to the root element if `color="secondary"` and `variant="outlined"`.
       static member inline outlinedSecondary(className: string) : IReactProperty = unbox ("classes.outlinedSecondary", className)
+  
+  
+  module timelineItem =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// Styles applied to the root element if `position="left"`.
+      static member inline positionLeft(className: string) : IReactProperty = unbox ("classes.positionLeft", className)
+      /// Styles applied to the root element if `position="right"`.
+      static member inline positionRight(className: string) : IReactProperty = unbox ("classes.positionRight", className)
+      /// Styles applied to the root element if `position="alternate"`.
+      static member inline positionAlternate(className: string) : IReactProperty = unbox ("classes.positionAlternate", className)
+      /// Styles applied to the root element if `position="alternate-reverse"`.
+      static member inline positionAlternateReverse(className: string) : IReactProperty = unbox ("classes.positionAlternateReverse", className)
+      /// Styles applied to the root element if TimelineOppositeContent isn't provided.
+      static member inline missingOppositeContent(className: string) : IReactProperty = unbox ("classes.missingOppositeContent", className)
+  
+  
+  module timelineOppositeContent =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
+      /// Styles applied to the root element if `position="right"`.
+      static member inline positionRight(className: string) : IReactProperty = unbox ("classes.positionRight", className)
+      /// Styles applied to the root element if `position="left"`.
+      static member inline positionLeft(className: string) : IReactProperty = unbox ("classes.positionLeft", className)
+      /// Styles applied to the root element if `position="alternate"`.
+      static member inline positionAlternate(className: string) : IReactProperty = unbox ("classes.positionAlternate", className)
+      /// Styles applied to the root element if `position="alternate-reverse"`.
+      static member inline positionAlternateReverse(className: string) : IReactProperty = unbox ("classes.positionAlternateReverse", className)
+  
+  
+  module timelineSeparator =
+  
+    /// Override or extend the styles applied to the component.
+    [<Erase>]
+    type classes =
+      /// Styles applied to the root element.
+      static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
   
   
   module toggleButton =

@@ -2,17 +2,15 @@ module Main
 
 open Fable.Core.JsInterop
 
-importAll "../sass/main.sass"
-importAll "../react-highlight-vs2019-custom.css"
+importAll "./sass/main.sass"
+importAll "./sass/react-highlight-vs2019-custom.css"
 
 open Feliz
 open Feliz.Router
 open Elmish
 open Elmish.React
-open Elmish.Debug
 open Elmish.HMR
 
-open Fable.Core.JsInterop
 open Fable.Core.DynamicExtensions
 open Browser.Dom
 
@@ -21,8 +19,5 @@ open Browser.Dom
 window.Item("process") <- {| cwd = fun () -> "" |}
 
 Program.mkSimple App.init App.update App.AppView
-#if DEBUG
-|> Program.withDebugger
-#endif
 |> Program.withReactBatched "feliz-app"
 |> Program.runWith (Router.currentUrl())

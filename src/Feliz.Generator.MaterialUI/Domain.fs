@@ -2,7 +2,6 @@
 
 open Feliz.Generator
 
-
 type ClassRule = {
     DocLines: string list
     MethodName: string
@@ -21,7 +20,10 @@ type MuiComponentApi = {
     MuiComponents: MuiComponent list
 }
 
-type Locale = { Name: string; ImportName: string }
+type Locale = {
+    Name: string
+    ImportName: string
+}
 
 type Localization = { Locales: Locale list }
 

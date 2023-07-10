@@ -1,31 +1,30 @@
 module Samples.Samples.DateTimePickers.DateTimePickers
 
 open System
-open Fable.Core
-open Fable.Core.JsInterop
 open Feliz
 open Feliz.MaterialUI
 open Feliz.MaterialUI.X
-
 
 [<ReactComponent>]
 let DateTimePickersSample (key: string) =
 
     let dtValue, setDtValue = React.useState<DateTime option>(Some DateTime.Now)
-    
+
     MuiX.localizationProvider[
         localizationProvider.dateAdapter.dateFns
-        localizationProvider.children [
+        prop.children [
             Mui.container [
-                container.children [
+                prop.children [
                     MuiX.dateTimePicker [
+                        prop.key key
                         dateTimePicker.ampm false
-                        dateTimePicker.inputFormat "dd.MM.yyyy HH:mm"
+                        dateTimePicker.format "dd.MM.yyyy HH:mm"
                         dateTimePicker.onChange (fun dt _ -> setDtValue dt)
-                        dateTimePicker.renderInput (fun props -> Mui.textField props)
+                        dateTimePicker.slotProps [ textField.variant.outlined ]
                         dateTimePicker.value dtValue
                     ]
                 ]
             ]
         ]
     ]
+

@@ -6,14 +6,14 @@ open ReverseMarkdown
 open Domain
 
 [<Literal>]
-let MUI_V5_COMPONENT_EXAMPLE_URL = "https://mui.com/material-ui/api/app-bar/"
+let MUI_V5_COMPONENT_EXAMPLE_URL = "https://mui.com/material-ui/api/container/"
 type ComponentApiPage = HtmlProvider<MUI_V5_COMPONENT_EXAMPLE_URL>
 
 type LocalizationPage = HtmlProvider<"https://mui.com/material-ui/guides/localization/">
 
 type MuiXDatePickersApiIndex = HtmlProvider<"https://mui.com/x/api/date-pickers/">
 
-// type SystemPropertiesApi = HtmlProvider<"https://mui.com/system/properties">
+type SystemPropertiesApi = HtmlProvider<"https://mui.com/system/properties">
 
 type MaterialIconsPage = HtmlProvider<"https://mui.com/material-ui/material-icons/">
 
@@ -99,14 +99,14 @@ let (|PropsTypeUnion|_|) (componentName: string) (propName: string) (types: stri
     | 1 -> Some types[0]
     | n when n > 0 && n <= 9 ->
         let unionTypeParams = types |> String.concat ", "
-        Some(sprintf "U%i<%s>" n unionTypeParams)
+        Some $"U%i{n}<%s{unionTypeParams}>"
 
     | 0 ->
-        printfn "No type information provided for component %A, prop %A" componentName propName
+        printfn $"No type information provided for component %A{componentName}, prop %A{propName}"
         None
 
     | n ->
-        printfn "Unions with more than 9 cases are not supported. (Component: %A, prop: %A)" componentName propName
+        printfn $"Unions with more than 9 cases are not supported. (Component: %A{componentName}, prop: %A{propName})"
         None
 
 
@@ -122,9 +122,9 @@ let jsObjectFromParamsCode (toSafeName) (objEntries: (ParamName * ParamTypeSigna
     |> List.map (fun (name, _, isOptional) ->
         let fsParamName = toSafeName name
         if isOptional then
-            sprintf "(if %s.IsSome then x?``%s`` <- %s)" fsParamName name fsParamName
+            $"(if %s{fsParamName}.IsSome then x?``%s{name}`` <- %s{fsParamName})"
         else
-            sprintf "x?``%s`` <- %s" name fsParamName)
+            $"x?``%s{name}`` <- %s{fsParamName}")
         |> String.concat "; "
         |> sprintf "(let x = createEmpty<obj> in %s; x)"
 
@@ -134,12 +134,12 @@ let jsObjectFromParamsCodeWithCustomParamValueTransform
     (objEntries: (ParamName * ParamTypeSignature * IsOptional) list)=
     objEntries
     |> List.map (fun (jsParamName, _, isOptional) ->
-        let paramValue pname = sprintf "(paramValue %s)" pname
+        let paramValue pname = $"(paramValue %s{pname})"
         let fsParamName = toSafeName jsParamName
         if isOptional then
             sprintf "(if %s.IsSome then x?``%s`` <- %s)" fsParamName jsParamName (paramValue (fsParamName + ".Value"))
         else
-            sprintf "x?``%s`` <- %s" jsParamName (paramValue fsParamName)
+            $"x?``%s{jsParamName}`` <- %s{paramValue fsParamName}"
     )
     |> String.concat "; "
     |> sprintf "(let inline paramValue p = p |> %s in let x = createEmpty<obj> in %s; x)" paramValueTransformExpr
@@ -154,14 +154,14 @@ let jsObjectFromParamsCodeWithCustomParamValueTransformByParamType
         let paramValue pname =
             customTransforms
             |> List.tryPick (fun (t, exprCode) ->
-                if t = paramType then Some (sprintf "(%s %s)" exprCode pname)
+                if t = paramType then Some $"(%s{exprCode} %s{pname})"
                 else None)
             |> Option.defaultValue pname
         let fsParamName = toSafeName jsParamName
         if isOptional then
             sprintf "(if %s.IsSome then x?``%s`` <- %s)" fsParamName jsParamName (paramValue (fsParamName + ".Value"))
         else
-            sprintf "x?``%s`` <- %s" jsParamName (paramValue fsParamName)
+            $"x?``%s{jsParamName}`` <- %s{paramValue fsParamName}"
     )
     |> String.concat "; "
     |> sprintf "(let x = createEmpty<obj> in %s; x)"
@@ -200,6 +200,7 @@ type PropObjectBuilderParamInfo = {
 /// <summary> Generates method's parameters list and body-code, that constructs and returns JS-object.
 /// Allows to specify expr for parameter value transformation. </summary>
 /// <param name="paramValueTransformExpr">Body of the function that handles paramValue.
+/// <param name="paramsData">A list of tuples having the form: (parameter-name, parameter-type, is-optional).</param>
 /// Example: `!!createObj`. </param>
 let paramListAndObjCreatorWithParamValueTransform
     (paramValueTransformExpr: FsExprCode)
@@ -215,17 +216,16 @@ let paramListAndObjCreatorWithParamValueTransform
     let outputObjCretionCode =
         paramsData
         |> List.map (fun p ->
-            let paramValue pname = sprintf "(paramValue %s)" pname
+            let paramValue pname = $"(paramValue %s{pname})"
             if p.IsOptional then
                 sprintf "(if %s.IsSome then x?``%s`` <- %s)" (p.FsParamName) p.JsParamName (paramValue (p.FsParamName + ".Value"))
             else
-                sprintf "x?``%s`` <- %s" p.JsParamName (paramValue p.FsParamName)
+                $"x?``%s{p.JsParamName}`` <- %s{paramValue p.FsParamName}"
         )
         |> String.concat "; "
         |> sprintf "(let inline paramValue p = p |> %s in let x = createEmpty<obj> in %s; x)" paramValueTransformExpr
 
     paramList, outputObjCretionCode
-
 
 module RegularPropOverload =
 
@@ -240,12 +240,12 @@ module RegularPropOverload =
     /// useful for props that take so-called "configuration object".
     /// A parameter is a list of tuples having the form: (parameter-name, parameter-type, is-optional) --
     /// to represent object fields. </summary>
-    /// <param name="paramData">A list of tuples having the form: (parameter-name, parameter-type, is-optional).</param>
+    /// <param name="paramsInfo">A list of tuples having the form: (parameter-name, parameter-type, is-optional).</param>
     let createConfigObjectLike (paramsInfo: (ParamName * ParamTypeSignature * IsOptional) list) =
         paramsInfo |> paramListAndObjCreator ||> RegularPropOverload.create
 
 
-    // Overoad with an optional parameter for each of the provided breakpoints.
+    // Overload with an optional parameter for each of the provided breakpoints.
     let createWithBreakpoints (breakpointKeys: BreakpointKey list) (propType: ParamTypeSignature) =
         [for bpKey in breakpointKeys -> bpKey, propType, true]
         |> createConfigObjectLike
@@ -259,7 +259,7 @@ module RegularPropOverload =
 
     /// Overload with a `seq` of mappings: (breakpoint-key, value) -- to allow to set custom breakpoints.
     let createWithCustomBreakpoints (breakPointPropType: ParamTypeSignature) =
-        let paramCode = sprintf "(breakpointMappings: seq<string * %s>)" breakPointPropType
+        let paramCode = $"(breakpointMappings: seq<string * {breakPointPropType}>)"
         let valueCode = "(createObj !!breakpointMappings)"
         RegularPropOverload.create paramCode valueCode
 

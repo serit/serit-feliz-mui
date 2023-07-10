@@ -5,5 +5,23 @@ variables:
 
 include:
   - project: serit/gitlab-ci
-    ref: gitops
+    ref: pnpm-support
     file: DotnetPackage.gitlab-ci.yml
+
+pages:
+  image: alpine:latest
+  stage: deploy
+  variables:
+    PUBLIC_URL: https://serit.gitlab.io/fable/serit.feliz.materialui/
+  cache:
+    paths:
+      - node_modules/
+  script:
+      - echo "Please work"
+  artifacts:
+    paths:
+      - deploy/public
+  publish: deploy/public
+# Later only deploy on main
+#    only:
+#        - main

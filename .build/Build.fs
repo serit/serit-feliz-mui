@@ -1,5 +1,4 @@
-﻿open System
-open System.Text.Json
+﻿open System.Text.Json
 open Fake.Core
 open Fake.Core.Xml
 open Fake.DotNet
@@ -14,7 +13,7 @@ let getExitCode (res: ProcessResult) = res.ExitCode
 
 let failIfNonZero (exitCode: int) =
     if exitCode <> 0 then
-        failwithf "Failed with exit code %i" exitCode
+        failwithf $"Failed with exit code %i{exitCode}"
 
 module NpmPackages =
 
@@ -34,13 +33,10 @@ let srcPath = root </> "src"
 
 let muiGeneratorProjDirPath = srcPath </> "Feliz.Generator.MaterialUI"
 
-let muiGeneratorReleaseAppPath = muiGeneratorProjDirPath </> "bin" </> "Release" </> "net6.0"
+let muiGeneratorReleaseAppPath = muiGeneratorProjDirPath </> "bin" </> "Release" </> "net7.0"
 
 
 let docsAppDirPath = root </> "docs-app"
-
-let docsAppSrcDirPath = docsAppDirPath </> "src"
-
 
 let muiLibProjectPath = srcPath </> "Feliz.MaterialUI" </> "Feliz.MaterialUI.fsproj"
 let muiIconsLibProjectPath = srcPath </> "Feliz.MaterialUI.Icons" </> "Feliz.MaterialUI.Icons.fsproj"
@@ -87,7 +83,15 @@ Target.create "Bundle" (fun _ ->
     DotNet.build (fun c -> { c with Configuration = DotNet.BuildConfiguration.Release }) slnPath)
 
 Target.create "BundleDebug" (fun _ ->
-    DotNet.build (fun c -> { c with Configuration = DotNet.BuildConfiguration.Debug }) slnPath)
+    Shell.mkdir "./deploy/public"
+
+    DotNet.exec
+        (fun c -> { c with WorkingDirectory = docsAppDirPath})
+        "fable"
+        "--noCache -s -o .build --run vite build --mode production -c ../vite.config.ts"
+    |> getExitCode
+    |> failIfNonZero
+)
 
 Target.create "RegenerateFromLive" (fun _ ->
     DotNet.exec
@@ -107,33 +111,49 @@ Target.create "RegenerateFromCache" (fun _ ->
     |> getExitCode
     |> failIfNonZero)
 
-
-Target.create "Docs:NpmInstall" (fun _ ->
-    Npm.install (fun c -> { c with WorkingDirectory = docsAppDirPath }))
+Target.create "Docs:PnpmInstall" (fun _ ->
+    Pnpm.install (fun c -> { c with WorkingDirectory = root }))
 
 Target.create "Docs:Run" (fun _ ->
-    Npm.exec [ "start" ] (fun c -> { c with WorkingDirectory = docsAppDirPath }))
+    Shell.mkdir "./deploy/public"
 
-Target.create "Docs:Build" (fun _ ->
-    Npm.run "build" (fun c -> { c with WorkingDirectory = docsAppDirPath }))
+    DotNet.exec
+        (fun c -> { c with WorkingDirectory = docsAppDirPath})
+        "fable"
+        "watch -s -o .build --run vite --mode development -c ../vite.config.ts"
+    |> getExitCode
+    |> failIfNonZero
+)
+
+// start process which publishes the docs project into binaries for production
+Target.create "Docs:Bundle" (fun _ ->
+    Shell.mkdir "./deploy/public"
+
+    DotNet.exec
+        (fun c -> { c with WorkingDirectory = docsAppDirPath})
+        "fable"
+        "--noCache -s -o .build --run vite build --mode production -c ../vite.config.ts"
+    |> getExitCode
+    |> failIfNonZero
+)
 
 Target.create "Docs:Publish" (fun _ ->
     Shell.Exec("node", "publish.js", docsAppDirPath)
     |> failIfNonZero)
 
 Target.create "UpdatePackages" (fun _ ->
-    Npm.exec [ "up" ] (fun c -> { c with WorkingDirectory = docsAppDirPath })
+    Pnpm.exec [ "up" ] (fun c -> { c with WorkingDirectory = root })
 
-    DotnetExecFromRoot "femto" $"--resolve {docsAppSrcDirPath}"
+    DotnetExecFromRoot "femto" $"--resolve {docsAppDirPath}"
     |> getExitCode
     |> failIfNonZero)
 
 Target.create "UpdateFemtoVersionMetadata" (fun _ ->
-    let npm = ProcessUtils.findFilesOnPath "npm" |> Seq.head
+    let pnpm = ProcessUtils.findFilesOnPath "pnpm" |> Seq.head
 
     let getLatestNpmPackageStableVersion (packageName: string) =
         CreateProcess.fromRawCommand
-            npm
+            pnpm
             [ "show"
               packageName
               "versions"
@@ -143,7 +163,7 @@ Target.create "UpdateFemtoVersionMetadata" (fun _ ->
         |> Proc.run
         |> fun r -> r.Result.Output
         |> fun s ->
-            printfn "%s" s
+            printfn $"%s{s}"
             s
         |> JsonSerializer.Deserialize<seq<string>>
         |> Seq.map SemVer.parse
@@ -155,7 +175,7 @@ Target.create "UpdateFemtoVersionMetadata" (fun _ ->
 
     let latestLabVersion =
         CreateProcess.fromRawCommand
-            npm
+            pnpm
             [ "show"
               NpmPackages.muiLab
               "version" ]
@@ -182,7 +202,7 @@ Target.create "UpdateFemtoVersionMetadata" (fun _ ->
     poke
         muiLibProjectPath
         $"//NpmPackage[@Name='{NpmPackages.muiMaterial}']/@Version"
-        (sprintf "gte %i.%i lt %i" muiV.Major muiV.Minor (muiV.Major + 1u))
+        $"gte %i{muiV.Major}.%i{muiV.Minor} lt %i{muiV.Major + 1u}"
 
     poke
         muiLibProjectPath
@@ -192,17 +212,17 @@ Target.create "UpdateFemtoVersionMetadata" (fun _ ->
     poke
         muiIconsLibProjectPath
         $"//NpmPackage[@Name='{NpmPackages.muiIconsMaterial}']/@Version"
-        (sprintf "gte %i.%i lt %i" iconsV.Major iconsV.Minor (iconsV.Major + 1u))
+        $"gte %i{iconsV.Major}.%i{iconsV.Minor} lt %i{iconsV.Major + 1u}"
 
     poke
         muiXDatePickersProjPath
         $"//NpmPackage[@Name='{NpmPackages.muiXDatePickers}']/@Version"
-        (sprintf "gte %i.%i lt %i" datepickersV.Major datepickersV.Minor (datepickersV.Major + 1u))
+        $"gte %i{datepickersV.Major}.%i{datepickersV.Minor} lt %i{datepickersV.Major + 1u}"
 
     poke
         muiXDatePickersProProjPath
         $"//NpmPackage[@Name='{NpmPackages.muiXDatePickersPro}']/@Version"
-        (sprintf "gte %i.%i lt %i" datepickersProV.Major datepickersProV.Minor (datepickersProV.Major + 1u))
+        $"gte %i{datepickersProV.Major}.%i{datepickersProV.Minor} lt %i{datepickersProV.Major + 1u}"
 )
 
 Target.create "Pack" (fun _ ->
@@ -231,15 +251,19 @@ let dependencies = [
 
     "DotNetRestore" ==> "Docs:Run"
 
-    "Docs:NpmInstall" ==> "Docs:Run"
+    "Docs:PnpmInstall" ==> "Docs:Run"
 
-    "DotNetRestore" ==> "Docs:Build"
+    "DotNetRestore" ==> "Docs:Bundle"
 
-    "Docs:NpmInstall" ==> "Docs:Build"
+    "Docs:PnpmInstall" ==> "Docs:Bundle"
 
-    "Bundle" ==> "Docs:Build"
+    "DotNetRestore" ==> "BundleDebug"
 
-    "Docs:Build" ==> "Docs:Publish"
+    "Docs:PnpmInstall" ==> "BundleDebug"
+
+    "Bundle" ==> "Docs:Bundle"
+
+    "Docs:Bundle" ==> "Docs:Publish"
 ]
 
 
@@ -251,5 +275,5 @@ let main args =
         | _ -> Target.runOrDefault "Bundle"
         0
     with e ->
-        printfn "%A" e
+        printfn $"%A{e}"
         1

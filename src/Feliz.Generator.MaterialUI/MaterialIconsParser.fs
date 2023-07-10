@@ -8,7 +8,7 @@ open Domain
 let parseIcons () =
     printfn "Processing Material Icons"
 
-    let nodeModulesPath = @"../../../../../docs-app/node_modules"
+    let nodeModulesPath = @"../../../../../node_modules"
     let iconsDirPath = nodeModulesPath + @"/@mui/icons-material"
     let iconTitles =
         Directory.GetFiles(iconsDirPath, "*.d.ts")

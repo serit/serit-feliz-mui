@@ -142,6 +142,8 @@ type [<Erase>] autocomplete =
   static member inline expandedSTATE : string = ".Mui-expanded"
   /// State class applied to the root element if focused.
   static member inline focusedSTATE : string = ".Mui-focused"
+  /// Styles applied to the option elements if they are keyboard focused.
+  static member inline focusVisibleSTATE : string = ".Mui-focusVisible"
   /// Styles applied to the tag elements, e.g. the chips.
   static member inline tag : string = ".MuiAutocomplete-tag"
   /// Styles applied to the tag elements, e.g. the chips if `size="small"`.
@@ -2202,11 +2204,11 @@ type [<Erase>] tab =
   static member inline root : string = ".MuiTab-root"
   /// Styles applied to the root element if both `icon` and `label` are provided.
   static member inline labelIcon : string = ".MuiTab-labelIcon"
-  /// Styles applied to the root element if the parent [`Tabs`](/material-ui/api/tabs/) has `textColor="inherit"`.
+  /// Styles applied to the root element if the parent [`Tabs`](https://mui.com/material-ui/api/tabs/) has `textColor="inherit"`.
   static member inline textColorInherit : string = ".MuiTab-textColorInherit"
-  /// Styles applied to the root element if the parent [`Tabs`](/material-ui/api/tabs/) has `textColor="primary"`.
+  /// Styles applied to the root element if the parent [`Tabs`](https://mui.com/material-ui/api/tabs/) has `textColor="primary"`.
   static member inline textColorPrimary : string = ".MuiTab-textColorPrimary"
-  /// Styles applied to the root element if the parent [`Tabs`](/material-ui/api/tabs/) has `textColor="secondary"`.
+  /// Styles applied to the root element if the parent [`Tabs`](https://mui.com/material-ui/api/tabs/) has `textColor="secondary"`.
   static member inline textColorSecondary : string = ".MuiTab-textColorSecondary"
   /// State class applied to the root element if `selected={true}` (controlled by the Tabs component).
   static member inline selectedSTATE : string = ".Mui-selected"
@@ -2428,6 +2430,8 @@ type [<Erase>] timeline =
   static member inline positionRight : string = ".MuiTimeline-positionRight"
   /// Styles applied to the root element if `position="alternate"`.
   static member inline positionAlternate : string = ".MuiTimeline-positionAlternate"
+  /// Styles applied to the root element if `position="alternate-reverse"`.
+  static member inline positionAlternateReverse : string = ".MuiTimeline-positionAlternateReverse"
 
 
 type [<Erase>] timelineConnector =
@@ -2446,6 +2450,8 @@ type [<Erase>] timelineContent =
   static member inline positionLeft : string = ".MuiTimelineContent-positionLeft"
   /// Styles applied to the root element if `position="alternate"`.
   static member inline positionAlternate : string = ".MuiTimelineContent-positionAlternate"
+  /// Styles applied to the root element if `position="alternate-reverse"`.
+  static member inline positionAlternateReverse : string = ".MuiTimelineContent-positionAlternateReverse"
 
 
 type [<Erase>] timelineDot =
@@ -2480,6 +2486,8 @@ type [<Erase>] timelineItem =
   static member inline positionRight : string = ".MuiTimelineItem-positionRight"
   /// Styles applied to the root element if `position="alternate"`.
   static member inline positionAlternate : string = ".MuiTimelineItem-positionAlternate"
+  /// Styles applied to the root element if `position="alternate-reverse"`.
+  static member inline positionAlternateReverse : string = ".MuiTimelineItem-positionAlternateReverse"
   /// Styles applied to the root element if TimelineOppositeContent isn't provided.
   static member inline missingOppositeContent : string = ".MuiTimelineItem-missingOppositeContent"
 
@@ -2494,6 +2502,8 @@ type [<Erase>] timelineOppositeContent =
   static member inline positionLeft : string = ".MuiTimelineOppositeContent-positionLeft"
   /// Styles applied to the root element if `position="alternate"`.
   static member inline positionAlternate : string = ".MuiTimelineOppositeContent-positionAlternate"
+  /// Styles applied to the root element if `position="alternate-reverse"`.
+  static member inline positionAlternateReverse : string = ".MuiTimelineOppositeContent-positionAlternateReverse"
 
 
 type [<Erase>] timelineSeparator =
