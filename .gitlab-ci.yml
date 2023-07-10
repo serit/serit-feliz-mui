@@ -8,7 +8,7 @@ include:
     ref: pnpm-support
     file: DotnetPackage.gitlab-ci.yml
 
-.docker-build:
+.dotnet-build:
   tags: []
 
 pages:
