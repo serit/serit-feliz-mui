@@ -10,7 +10,7 @@ let LocalizationSample (sampleKey: string) =
         // this documentation's styling solution; there is also a createMuiTheme overload
         // accepting theme props as the first argument as described in the theming
         // documentation.
-        themeProvider.theme (fun theme -> Styles.createTheme (theme, Locale.svSE))
+        themeProvider.theme (fun theme -> Styles.createTheme (theme, Locale.nbNO))
         themeProvider.children [
             Mui.container [
                 container.maxWidth.xs

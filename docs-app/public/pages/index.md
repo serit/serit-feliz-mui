@@ -21,4 +21,4 @@ Note that all components from `@mui/lab` are experimental, and there will be fre
 Feedback welcome!
 -----------------
 
-If you have suggestions or feedback, please [open an issue on GitLab](https://gitlab.com/serit/fable/serit.feliz.materialui)
+If you have suggestions or feedback, please [open an issue on GitLab](https://gitlab.com/serit/fable/serit.feliz.materialui/issues)
