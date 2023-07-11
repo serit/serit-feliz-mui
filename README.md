@@ -36,13 +36,8 @@ dotnet run <target>
 4. Update `RELEASE_NOTES.md`
 5. Update relevant docs/samples (typically in `docs-app/public/pages`,
    potentially also by adding menu items in `App.fs`)
-6. Run the `CiBuild` target to check that everything compiles
 7. Run the `Docs:Run` target to verify that the docs are still working
-
-TODO: Update with new docs build target
-
-8. Commit and tag the commit (this is what triggers deployment from  AppVeyor).
+8. Commit and tag the commit (this is what triggers deployment from  Gitlab).
    For consistency, the tag should be identical to the version (e.g. `1.2.3`).
-9. Push the changes and the tag to the repo. If AppVeyor build succeeds, the
-   package is automatically published to NuGet.
-10. Publish the docs by running the `Docs:Publish` target.
+9. Push the changes and the tag to the repo. If it succeds, the package is automatically published to NuGet.
+10. Publish the docs by running the `Bundle` target.

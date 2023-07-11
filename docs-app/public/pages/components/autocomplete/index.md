@@ -1,7 +1,7 @@
 Autocomplete
 ============
 
-This is currently just a test of the doc app’s demo functionality.
+The autocomplete is a normal text input enhanced by a panel of suggested options.
 
 ```sample
 Autocomplete.fs

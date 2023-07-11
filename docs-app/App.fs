@@ -97,7 +97,7 @@ let update (msg: Msg) (m: Model) =
         }
 
 module Constants =
-    let [<Literal>] drawerWidth = 300
+    let [<Literal>] drawerWidth = 240
 
 module Theme =
 
@@ -128,7 +128,7 @@ module Theme =
                 theme.typography.h3.fontSize "1.5rem"
 
                 theme.styleOverrides.muiAppBar.colorDefault [
-                    style.backgroundColor defaultTheme.palette.grey.A700
+                    style.backgroundColor defaultTheme.palette.grey.``900``
                 ]
                 theme.styleOverrides.muiPaper.root [
                     style.backgroundColor defaultTheme.palette.grey.A700
@@ -179,9 +179,9 @@ let Toolbar model dispatch =
             )
         ]
 
-        // GitHub button
+        // Gitlab button
         Mui.tooltip [
-            tooltip.title "Feliz.MaterialUI on GitHub"
+            tooltip.title "Feliz.MaterialUI on Gitlab"
             tooltip.children (
                 Mui.iconButton [
                     prop.href Constants.SourceRepoUrl

@@ -127,7 +127,7 @@ let Demo (getSample: string -> Sample) (markdownCodeBlock: string) (path: string
             grid.container
             grid.sx [ style.justifyContent.flexEnd; style.flexDirection.row ]
             grid.children [
-                // GitHub button
+                // Code button
                 Mui.tooltip [
                     tooltip.title (
                         if isExpanded then
@@ -144,9 +144,9 @@ let Demo (getSample: string -> Sample) (markdownCodeBlock: string) (path: string
                     )
                 ]
 
-                // GitHub button
+                // Gitlab button
                 Mui.tooltip [
-                    tooltip.title "View the source on GitHub"
+                    tooltip.title "View the source on Gitlab"
                     tooltip.children (
                         Mui.iconButton [
                             prop.href (

@@ -30,7 +30,7 @@ The template includes a test project that ready to go which you can either run i
 ```
 npm run test:live
 ```
-This command starts a development server for the test application and makes it available at http://localhost:8085.
+This command starts a development server for the test application and makes it available at http://localhost:8080.
 
 To run the tests using the command line and of course in your CI server, you have to use the mocha test runner which doesn't use the browser but instead runs the code using node.js:
 ```
