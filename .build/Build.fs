@@ -80,7 +80,15 @@ Target.create "CleanLibsOnly" (fun _ ->
 Target.create "DotNetRestore" (fun _ -> DotNet.restore id slnPath)
 
 Target.create "Bundle" (fun _ ->
-    DotNet.build (fun c -> { c with Configuration = DotNet.BuildConfiguration.Release }) slnPath)
+    Shell.mkdir "./deploy/public"
+
+    DotNet.exec
+        (fun c -> { c with WorkingDirectory = docsAppDirPath})
+        "fable"
+        "--noCache -s -o .build --run vite build --mode production -c ../vite.config.ts"
+    |> getExitCode
+    |> failIfNonZero
+)
 
 Target.create "BundleDebug" (fun _ ->
     Shell.mkdir "./deploy/public"
