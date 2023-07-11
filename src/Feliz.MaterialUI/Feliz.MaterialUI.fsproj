@@ -8,6 +8,7 @@
     <VersionSuffix>alpha.0</VersionSuffix>
     <PackageReleaseNotes>https://gitlab.com/serit/fable/serit.feliz.materialui/blob/main/RELEASE_NOTES.md</PackageReleaseNotes>
     <LangVersion>7.0</LangVersion>
+    <IsPackable>true</IsPackable>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Flatten.fs" />

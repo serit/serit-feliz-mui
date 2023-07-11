@@ -6,6 +6,7 @@
     <VersionPrefix>6.9.3</VersionPrefix>
     <VersionSuffix>alpha.0</VersionSuffix>
     <LangVersion>7.0</LangVersion>
+    <IsPackable>true</IsPackable>
   </PropertyGroup>
   <PropertyGroup>
     <NpmDependencies>
