@@ -7,7 +7,6 @@ open Fable.Core.JsInterop
 open Feliz
 open Feliz.Styles
 
-
 [<Erase>]
 type theme =
   static member inline spacing (px: int) : IThemeProp = unbox ("spacing", px)
@@ -26,13 +25,12 @@ type theme =
             |})
     let componentVariantsKey = sprintf "components.%s.variants" componentStylesheetName
     unbox (componentVariantsKey, variants)
-  
+
 
 [<AutoOpen; EditorBrowsable(EditorBrowsableState.Never)>]
 module themeStatic =
 
   module theme =
-
 
     [<Erase>]
     type direction =

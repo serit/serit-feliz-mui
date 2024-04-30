@@ -2,20 +2,20 @@
   "version": 1,
   "isRoot": true,
   "tools": {
-    "femto": {
-      "version": "0.17.1",
+    "fantomas": {
+      "version": "6.3.4",
       "commands": [
-        "femto"
+        "fantomas"
       ]
     },
-    "fake-cli": {
-      "version": "5.23.0",
+    "fsharp-analyzers": {
+      "version": "0.25.0",
       "commands": [
-        "fake"
+        "fsharp-analyzers"
       ]
     },
     "fable": {
-      "version": "4.1.4",
+      "version": "4.17.0",
       "commands": [
         "fable"
       ]

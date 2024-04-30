@@ -1,0 +1,46 @@
+<Project>
+    <!-- Make F# support Central Package Management -->
+    <PropertyGroup>
+        <DisableImplicitSystemValueTupleReference>true</DisableImplicitSystemValueTupleReference>
+        <DisableImplicitFSharpCoreReference>true</DisableImplicitFSharpCoreReference>
+    </PropertyGroup>
+    <PropertyGroup>
+        <!-- Set up version and package release note generation from this changelog. -->
+        <ChangelogFile>CHANGELOG.md</ChangelogFile>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <Description>
+            Feliz-style Fable bindings for MUI (aka Material-UI).
+        </Description>
+        <Copyright>Copyright © $([System.DateTime]::UtcNow.Year)</Copyright>
+        <PackageTags>F# fable fable-binding fable-javascript feliz</PackageTags>
+        <EmbedUntrackedSources>true</EmbedUntrackedSources>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <UseArtifactsOutput>true</UseArtifactsOutput>
+        <DebugType>embedded</DebugType>
+<!--        <PackageIcon>fantomas_logo.png</PackageIcon>-->
+<!--        <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>-->
+<!--        <PackageReadmeFile>README.md</PackageReadmeFile>-->
+<!--        <PackageProjectUrl>https://fsprojects.github.io/fantomas/</PackageProjectUrl>-->
+        <DisableImplicitNuGetFallbackFolder>true</DisableImplicitNuGetFallbackFolder>
+        <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+        <RestoreLockedMode>true</RestoreLockedMode>
+        <!-- https://www.gresearch.co.uk/blog/article/improve-nuget-restores-with-static-graph-evaluation/ -->
+        <RestoreUseStaticGraphEvaluation>true</RestoreUseStaticGraphEvaluation>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="FSharp.Analyzers.Build">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>build</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="G-Research.FSharp.Analyzers">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>analyzers</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Ionide.Analyzers">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+</Project>
+

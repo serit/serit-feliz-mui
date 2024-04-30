@@ -1,9 +1,5 @@
 module Feliz.MaterialUI.Icons
 
-(*////////////////////////////////
-/// THIS FILE IS AUTO-GENERATED //
-////////////////////////////////*)
-
 open Fable.Core
 open Fable.Core.JsInterop
 open Fable.React

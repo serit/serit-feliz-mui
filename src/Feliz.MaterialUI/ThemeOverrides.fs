@@ -1,9 +1,5 @@
 namespace Feliz.MaterialUI
 
-(*////////////////////////////////
-/// THIS FILE IS AUTO-GENERATED //
-////////////////////////////////*)
-
 open System
 open System.ComponentModel
 open Fable.Core

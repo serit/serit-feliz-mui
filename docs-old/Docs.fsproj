@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <DisableImplicitFSharpCoreReference>true</DisableImplicitFSharpCoreReference>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Common.fs" />
+    <Compile Include="public/**/*.fs" />
+    <None Include="public/**/*.md" />
+    <Compile Include="Bindings.fs" />
+    <Compile Include="CommonViews.fs" />
+    <Compile Include="SampleViewer.fs" />
+    <Compile Include="MarkdownViewer.fs" />
+    <Compile Include="App.fs" />
+    <Compile Include="Main.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="index.html" />
+  </ItemGroup>
+  <ItemGroup>
+   <ProjectReference Include="../src/Feliz.MaterialUI.Icons/Feliz.MaterialUI.Icons.fsproj" />
+    <ProjectReference Include="../src/Feliz.MaterialUI/Feliz.MaterialUI.fsproj" />
+    <ProjectReference Include="../src/Feliz.MuiX.DatePickers/Feliz.MuiX.DatePickers.fsproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Fable.Core" />
+    <PackageReference Include="Fable.DateFunctions" />
+    <PackageReference Include="Fable.Elmish.HMR" />
+    <PackageReference Include="Fable.Elmish.React" />
+    <PackageReference Include="Fable.React" />
+    <PackageReference Include="Fable.SimpleHttp" />
+    <PackageReference Include="Feliz" />
+    <PackageReference Include="Feliz.Markdown" />
+    <PackageReference Include="Feliz.Router" />
+    <PackageReference Include="Feliz.UseElmish" />
+  </ItemGroup>
+</Project>
