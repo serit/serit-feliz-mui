@@ -5,7 +5,7 @@ RUN apk add --no-cache ca-certificates bash openssl curl yq
 
 RUN rm /etc/ssl/openssl.cnf
 
-COPY dist/ /app
+COPY deploy/ /app
 
 WORKDIR /app
 

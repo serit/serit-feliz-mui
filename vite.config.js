@@ -19,7 +19,7 @@ const chunksFromDeps = (deps, vendorDeps) => {
 export default defineConfig({
     plugins: [react()],
     clearScreen: false,
-    // base: '/mui/docs-old',
+    base: "/fable/serit.feliz.materialui",
     root: '.',
     publicDir: "./public",
     assetsInclude: "./**/*.md",
