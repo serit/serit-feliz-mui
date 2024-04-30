@@ -1,9 +1,5 @@
 namespace Feliz.MaterialUI.X
 
-(*////////////////////////////////
-/// THIS FILE IS AUTO-GENERATED //
-////////////////////////////////*)
-
 open System.ComponentModel
 open Fable.Core
 open Feliz
@@ -13,16 +9,16 @@ open Feliz.MaterialUI
 module classesProps =
 
   module dateTimePickerTabs =
-  
+
     /// Override or extend the styles applied to the component.
     [<Erase>]
     type classes =
       /// Styles applied to the root element.
       static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
-  
-  
+
+
   module dateTimePickerToolbar =
-  
+
     /// Override or extend the styles applied to the component.
     [<Erase>]
     type classes =
@@ -44,10 +40,10 @@ module classesProps =
       static member inline ampmLandscape(className: string) : IReactProperty = unbox ("classes.ampmLandscape", className)
       /// Styles applied to am/pm labels.
       static member inline ampmLabel(className: string) : IReactProperty = unbox ("classes.ampmLabel", className)
-  
-  
+
+
   module dayCalendarSkeleton =
-  
+
     /// Override or extend the styles applied to the component.
     [<Erase>]
     type classes =
@@ -57,10 +53,10 @@ module classesProps =
       static member inline week(className: string) : IReactProperty = unbox ("classes.week", className)
       /// Styles applied to the day element.
       static member inline daySkeleton(className: string) : IReactProperty = unbox ("classes.daySkeleton", className)
-  
-  
+
+
   module digitalClock =
-  
+
     /// Override or extend the styles applied to the component.
     [<Erase>]
     type classes =
@@ -70,28 +66,28 @@ module classesProps =
       static member inline list(className: string) : IReactProperty = unbox ("classes.list", className)
       /// Styles applied to the list item (by default: MenuItem) element.
       static member inline item(className: string) : IReactProperty = unbox ("classes.item", className)
-  
-  
+
+
   module monthCalendar =
-  
+
     /// Override or extend the styles applied to the component.
     [<Erase>]
     type classes =
       /// Styles applied to the root element.
       static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
-  
-  
+
+
   module multiSectionDigitalClock =
-  
+
     /// Override or extend the styles applied to the component.
     [<Erase>]
     type classes =
       /// Styles applied to the root element.
       static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
-  
-  
+
+
   module pickersDay =
-  
+
     /// Override or extend the styles applied to the component.
     [<Erase>]
     type classes =
@@ -109,10 +105,10 @@ module classesProps =
       static member inline selected(className: string) : IReactProperty = unbox ("classes.selected", className)
       /// State class applied to the root element if `disabled=true`.
       static member inline disabled(className: string) : IReactProperty = unbox ("classes.disabled", className)
-  
-  
+
+
   module timeClock =
-  
+
     /// Override or extend the styles applied to the component.
     [<Erase>]
     type classes =
@@ -120,14 +116,13 @@ module classesProps =
       static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
       /// Styles applied to the arrowSwitcher element.
       static member inline arrowSwitcher(className: string) : IReactProperty = unbox ("classes.arrowSwitcher", className)
-  
-  
+
+
   module yearCalendar =
-  
+
     /// Override or extend the styles applied to the component.
     [<Erase>]
     type classes =
       /// Styles applied to the root element.
       static member inline root(className: string) : IReactProperty = unbox ("classes.root", className)
-  
-  
+

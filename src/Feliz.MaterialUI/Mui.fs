@@ -1,9 +1,5 @@
 namespace Feliz.MaterialUI
 
-(*////////////////////////////////
-/// THIS FILE IS AUTO-GENERATED //
-////////////////////////////////*)
-
 open System.ComponentModel
 open Fable.Core
 open Fable.Core.JsInterop
@@ -95,7 +91,7 @@ type Mui =
 
   static member inline bottomNavigationAction props = createElement (import "BottomNavigationAction" "@mui/material") props
 
-  static member inline box props = createElement (import "Box" "@mui/material") props
+  static member inline box' props = createElement (import "Box" "@mui/material") props
 
   static member inline breadcrumbs props = createElement (import "Breadcrumbs" "@mui/material") props
 

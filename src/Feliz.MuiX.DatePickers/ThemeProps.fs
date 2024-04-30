@@ -1,15 +1,10 @@
 namespace Feliz.MaterialUI.X
 
-(*////////////////////////////////
-/// THIS FILE IS AUTO-GENERATED //
-////////////////////////////////*)
-
 open System.ComponentModel
 open Fable.Core
 open Fable.Core.JsInterop
 open Feliz
 open Feliz.MaterialUI
-
 
 [<AutoOpen; EditorBrowsable(EditorBrowsableState.Never)>]
 module themeProps =

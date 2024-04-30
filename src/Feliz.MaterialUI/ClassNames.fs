@@ -1,9 +1,5 @@
 module Feliz.MaterialUI.MuiClasses
 
-(*////////////////////////////////
-/// THIS FILE IS AUTO-GENERATED //
-////////////////////////////////*)
-
 open System.ComponentModel
 open Fable.Core
 open Feliz

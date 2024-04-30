@@ -202,9 +202,15 @@ type Breakpoints =
 
     /// Returns a media query string ready to be used with most styling solutions, which
     /// matches screen widths greater than the screen size given by the breakpoint key in
-    /// the first argument and less than the the screen size given by the breakpoint key in
+    /// the first argument and less than the screen size given by the breakpoint key in
     /// the second argument.
     abstract between: start: MuiBreakpointKey * ``end``: MuiBreakpointKey -> string
+
+// type Spacing =
+//       abstract m: n: int: IThemeProp = unbox ("spacing.m", n)
+//       static member inline mt (n: int) : IThemeProp = unbox ("spacing.margin-top", n)
+//       static member inline mr (n: int) : IThemeProp = unbox ("spacing.margin-right", n)
+//       static member inline mb (n: int) : IThemeProp = unbox ("spacing.margin-bottom", n)
 
 [<AutoOpen>]
 module Extensions =
@@ -390,6 +396,8 @@ type Theme =
     abstract spacing: a: int * b: int -> ICssUnit
     abstract spacing: a: int * b: int * c: int -> ICssUnit
     abstract spacing: a: int * b: int * c: int * d: int -> ICssUnit
+
+    // abstract spacing: Spacing
     abstract shape: Shape
     abstract transitions: Transitions
     abstract zIndex: ZIndex

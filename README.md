@@ -1,43 +1,21 @@
-# Feliz.MaterialUI
+# Material UI
 
 [Feliz](https://github.com/Zaid-Ajaj/Feliz)-style Fable bindings for [MUI (aka Material-UI)](https://mui.com).
 
-Documentation
---------------
+## Build & run Project
 
-https://serit.gitlab.io/fable/serit.feliz.materialui/
+Navigate to the project root and run the following commands:
 
-Contributing
-------------
-
-This project uses `fable` and `femto` as .NET local tools. Therefore,
-`dotnet tool restore` is needed to work with the project. However `build.fs` scripts already include this step.
-
-To run build targets using the `dotnet` command, run:
-```cmd
-dotnet run <target>
+```bash
+dotnet fsi build.fsx -- -p watch
 ```
 
-### Regular maintenance
+which will start the docs on `localhost:8080`.
 
-1. Run the `RegularMaintenance` target, which will update all packages as well
-   as the Femto metadata in `Feliz.MaterialUI.fsproj`,
-   `Feliz.MaterialUI.Icons.fsproj`, `Feliz.MuiX.DatePickers.fsproj` and
-   `Feliz.MuiX.DatePickersPro.fsproj`, and regenerate the bindings based on the
-   live MUI docs.
-2. Check all changes to Feliz.MaterialUI and adjust the generator’s API parser
-   as needed. Remember to check all doc comment updates too, since changes
-   there may indicate that something must be changed elsewhere. Run the
-   `RegenerateFromCache` target (or run the generator project in VS) to
-   re-generate based on the recently downloaded HTML pages.
-3. Update the version number in `Feliz.MaterialUI.fsproj`,
-   `Feliz.MaterialUI.Icons.fsproj`, `Feliz.MuiX.DatePickers.fsproj` and
-   `Feliz.MuiX.DatePickersPro.fsproj`.
-4. Update `RELEASE_NOTES.md`
-5. Update relevant docs/samples (typically in `docs-app/public/pages`,
-   potentially also by adding menu items in `App.fs`)
-7. Run the `Docs:Run` target to verify that the docs are still working
-8. Commit and tag the commit (this is what triggers deployment from  Gitlab).
-   For consistency, the tag should be identical to the version (e.g. `1.2.3`).
-9. Push the changes and the tag to the repo. If it succeds, the package is automatically published to NuGet.
-10. Publish the docs by running the `Bundle` target.
+Or alternatively run 
+
+```bash
+dotnet fsi build.fsx -- -p build
+```
+
+to build and package the Packages.
