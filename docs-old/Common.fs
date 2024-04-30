@@ -9,4 +9,4 @@ module Constants =
     let SourceRepoEditUrl = SourceRepoUrl + "/edit/main"
 
     [<Literal>]
-    let SourceRepoDocsAppArticleDirEditUrl = SourceRepoEditUrl + "/docs-app/public/"
+    let SourceRepoDocsAppArticleDirEditUrl = SourceRepoEditUrl + "/docs-old/public/"
