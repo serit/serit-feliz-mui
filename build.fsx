@@ -32,13 +32,13 @@ let clean (input: string seq) =
 
 pipeline "Bundle" {
     workingDir __SOURCE_DIRECTORY__
-    stage "Clean" {run (clean [|"dist"; "reports"|])}
+    stage "Clean" {run (clean [|"deploy"; "reports"|])}
     restoreStage
-    stage "Install" {run "bun i"}
+    stage "Install" {run "pnpm i"}
     stage "CheckFormat" {run "dotnet fantomas docs-old build.fsx --check"}
     stage "Build" {
         workingDir docsPath
-        run "dotnet fable --noCache -s -o .build --run bunx --bunb vite build -c ../vite.config.js"
+        run "dotnet fable --noCache -s -o .build --run vite build -c ../vite.config.js"
     }
 
     runIfOnlySpecified true
@@ -46,12 +46,12 @@ pipeline "Bundle" {
 
 pipeline "Watch" {
     workingDir __SOURCE_DIRECTORY__
-    stage "Clean" {run (clean [|"dist"; "reports"|])}
+    stage "Clean" {run (clean [|"deploy"; "reports"|])}
     restoreStage
-    stage "Install" {run "bun i"}
+    stage "Install" {run "pnpm i"}
     stage "Docs" {
         workingDir docsPath
-        run "dotnet fable watch -s -o .build --run bunx --bun vite -c ../vite.config.js"
+        run "dotnet fable watch -s -o .build --run vite -c ../vite.config.js"
     }
 
     runIfOnlySpecified false
@@ -59,9 +59,9 @@ pipeline "Watch" {
 
 pipeline "Build" {
     workingDir __SOURCE_DIRECTORY__
-    stage "Clean" {run (clean [|"dist"; "reports"|])}
+    stage "Clean" {run (clean [|"deploy"; "reports"|])}
     restoreStage
-    stage "Install" {run "bun i"}
+    stage "Install" {run "pnpm i"}
     stage "CheckFormat" {run "dotnet fantomas docs-old build.fsx --check"}
     stage "Build" {run "dotnet build -c Release ./mui.sln -tl"}
     stage "Pack" {run "dotnet pack --no-restore -c Release ./mui.sln -tl"}
@@ -71,7 +71,7 @@ pipeline "Build" {
 
 pipeline "Pack" {
     workingDir __SOURCE_DIRECTORY__
-    stage "Clean" {run (clean [|"dist"; "reports"|])}
+    stage "Clean" {run (clean [|"deploy"; "reports"|])}
     restoreStage
     stage "Pack" {run "dotnet pack --no-restore -c Release ./mui.sln -tl -o packages"}
     runIfOnlySpecified true

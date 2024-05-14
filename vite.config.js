@@ -19,6 +19,7 @@ const chunksFromDeps = (deps, vendorDeps) => {
 export default defineConfig({
     plugins: [react()],
     clearScreen: false,
+    // Needed in prod for Gitlab-Pages
     base: "/fable/serit.feliz.materialui",
     root: '.',
     publicDir: "./public",
