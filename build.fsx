@@ -30,6 +30,18 @@ let clean (input: string seq) =
         )
     }
 
+pipeline "BundleDebug" {
+    workingDir __SOURCE_DIRECTORY__
+    stage "Clean" {run (clean [|"deploy"; "reports"|])}
+    restoreStage
+    stage "Install" {run "pnpm i"}
+    stage "Build" {
+        workingDir docsPath
+        run "dotnet fable --noCache -s -o .build --run vite build -c ../vite.config.js"
+    }
+
+    runIfOnlySpecified true
+}
 pipeline "Bundle" {
     workingDir __SOURCE_DIRECTORY__
     stage "Clean" {run (clean [|"deploy"; "reports"|])}
