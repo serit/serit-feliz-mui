@@ -1490,7 +1490,7 @@ type bottomNavigationAction =
 
 
 [<Erase>]
-type box =
+type box' =
   /// The component used for the root node. Either a string to use a HTML element or a component.
   static member inline component' (value: string) = Interop.mkAttr "component" value
   /// The component used for the root node. Either a string to use a HTML element or a component.

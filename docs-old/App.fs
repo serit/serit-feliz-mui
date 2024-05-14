@@ -302,7 +302,7 @@ let AppView model dispatch =
                 )
                 themeProvider.children [
                     Mui.box' [
-                        box.sx ([style.display.flex])
+                        box'.sx ([style.display.flex])
                         prop.children [
                             Mui.cssBaseline []
 
@@ -317,8 +317,8 @@ let AppView model dispatch =
                             ]
 
                             Mui.box' [
-                                box.component' "nav"
-                                box.sx [
+                                box'.component' "nav"
+                                box'.sx [
                                     style.width (length.px Constants.drawerWidth)
                                     style.flexShrink 0
                                 ]
@@ -326,8 +326,8 @@ let AppView model dispatch =
                             ]
 
                             Mui.box' [
-                                box.component' "main"
-                                box.sx (
+                                box'.component' "main"
+                                box'.sx (
                                     [
                                         style.flexGrow 1
                                         style.padding 3
@@ -336,7 +336,7 @@ let AppView model dispatch =
                                 )
                                 prop.children [
                                     Mui.toolbar []
-                                    Mui.box' [box.sx (fun t -> t.mixins.toolbar)]
+                                    Mui.box' [box'.sx (fun t -> t.mixins.toolbar)]
                                     MarkdownViewer (Url.pages :: model.CurrentPath @ [Url.indexMd])
                                 ]
                             ]
