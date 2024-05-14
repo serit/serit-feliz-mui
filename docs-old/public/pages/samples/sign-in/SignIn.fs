@@ -1,4 +1,4 @@
-﻿module Samples.Samples.SignIn.SignIn
+module Samples.Samples.SignIn.SignIn
 
 open System.Text.RegularExpressions
 open Fable.Core.JsInterop
@@ -91,7 +91,7 @@ let SignIn (key: string) =
                 prop.children [
                     Mui.cssBaseline []
                     Mui.box' [
-                        box.sx [
+                        box'.sx [
                             style.display.flex
                             style.flexDirection.column
                             style.alignItems.center
@@ -116,8 +116,8 @@ let SignIn (key: string) =
                                 typography.children "Sign in"
                             ]
                             Mui.box' [
-                                box.component' "form"
-                                box.sx [
+                                box'.component' "form"
+                                box'.sx [
                                     style.width (length.perc 100) // Allegedly fixes an IE 11 issue
                                     style.marginTop (defaultTheme.spacing 1)
                                 ]
