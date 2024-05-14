@@ -1,6 +1,11 @@
 Changelog
 =========
 
+### 5.13.7-alpha.3 (2024-05-14)
+
+* Update TargetFramework to netstandard2.0.
+* Remove MuiX.DatePickers.Pro.
+
 ### 5.13.7-alpha.0 (2023-07-10)
 * Fork to Serit.Feliz.MaterialUI
 * Updated for @mui/material 5.13.7 and @mui/lab 5.0.0-alpha.135
