@@ -1,9 +1,13 @@
 Changelog
 =========
 
+### 5.13.7-alpha.5 (2024-06-04)
+
+* Add re-exported Portal component.
+
 ### 5.13.7-alpha.4 (2024-05-14)
 
-* Update property type name box -> box'
+* Update property type name box -> box'.
 
 ### 5.13.7-alpha.3 (2024-05-14)
 
