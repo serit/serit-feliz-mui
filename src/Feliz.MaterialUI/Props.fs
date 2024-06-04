@@ -7376,6 +7376,38 @@ module popper =
     static member inline topStart = Interop.mkAttr "placement" "top-start"
     static member inline top = Interop.mkAttr "placement" "top"
 
+[<Erase>]
+type portal =
+  /// The children to render into the `container`.
+  static member inline children (element: ReactElement) = prop.children element
+  /// The children to render into the `container`.
+  static member inline children (elements: seq<ReactElement>) = prop.children elements
+  /// The children to render into the `container`.
+  static member inline children (value: string) = Interop.mkAttr "children" value
+  /// The children to render into the `container`.
+  static member inline children (values: string seq) = Interop.mkAttr "children" values
+  /// The children to render into the `container`.
+  static member inline children (value: int) = Interop.mkAttr "children" value
+  /// The children to render into the `container`.
+  static member inline children (value: float) = Interop.mkAttr "children" value
+  /// An HTML element or function that returns one. The `container` will have the portal children appended to it.
+  ///
+  /// By default, it uses the body of the top-level document object, so it's simply `document.body` most of the time.
+  static member inline container (element: #Element option) = Interop.mkAttr "container" element
+  /// An HTML element or function that returns one. The `container` will have the portal children appended to it.
+  ///
+  /// By default, it uses the body of the top-level document object, so it's simply `document.body` most of the time.
+  static member inline container (element: ReactElement option) = Interop.mkAttr "container" element
+  /// An HTML element or function that returns one. The `container` will have the portal children appended to it.
+  ///
+  /// By default, it uses the body of the top-level document object, so it's simply `document.body` most of the time.
+  static member inline container (getElement: unit -> #Element option) = Interop.mkAttr "container" getElement
+  /// An HTML element or function that returns one. The `container` will have the portal children appended to it.
+  ///
+  /// By default, it uses the body of the top-level document object, so it's simply `document.body` most of the time.
+  static member inline container (getElement: unit -> ReactElement option) = Interop.mkAttr "container" getElement
+  /// The `children` will be under the DOM hierarchy of the parent component.
+  static member inline disablePortal (value: bool) = Interop.mkAttr "disablePortal" value
 
 [<Erase>]
 type radio =

@@ -351,6 +351,10 @@ type Mui =
 
   static member inline popper (children: #seq<ReactElement>) = createElement (import "Popper" "@mui/material") [ popper.children (children :> seq<ReactElement>) ]
 
+  static member inline portal props = createElement (import "Portal" "@mui/material") props
+
+  static member inline portal (children: #seq<ReactElement>) = createElement (import "Portal" "@mui/material") [ portal.children (children :> seq<ReactElement>) ]
+
   static member inline radio props = createElement (import "Radio" "@mui/material") props
 
   static member inline radioGroup props = createElement (import "RadioGroup" "@mui/material") props

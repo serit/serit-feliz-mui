@@ -95,6 +95,7 @@ module themeProps =
       static member inline muiPaper(props: IReactProperty list) : IThemeProp = unbox ("components.MuiPaper.defaultProps", createObj !!props)
       static member inline muiPopover(props: IReactProperty list) : IThemeProp = unbox ("components.MuiPopover.defaultProps", createObj !!props)
       static member inline muiPopper(props: IReactProperty list) : IThemeProp = unbox ("components.MuiPopper.defaultProps", createObj !!props)
+      static member inline muiPortal(props: IReactProperty list) : IThemeProp = unbox ("components.MuiPortal.defaultProps", createObj !!props)
       static member inline muiRadio(props: IReactProperty list) : IThemeProp = unbox ("components.MuiRadio.defaultProps", createObj !!props)
       static member inline muiRadioGroup(props: IReactProperty list) : IThemeProp = unbox ("components.MuiRadioGroup.defaultProps", createObj !!props)
       static member inline muiRating(props: IReactProperty list) : IThemeProp = unbox ("components.MuiRating.defaultProps", createObj !!props)
