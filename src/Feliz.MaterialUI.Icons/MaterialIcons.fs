@@ -1,4 +1,4 @@
-module Feliz.MaterialUI.Icons
+module rec Feliz.MaterialUI.Icons
 
 open Fable.Core
 open Fable.Core.JsInterop

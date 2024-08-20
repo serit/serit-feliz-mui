@@ -1,0 +1,11 @@
+{
+  "pins": {
+    "nixpkgs": {
+      "type": "Channel",
+      "name": "nixpkgs-unstable",
+      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-24.11pre669261.f02fa2f654c7/nixexprs.tar.xz",
+      "hash": "1l4pbqkdxjrsw4fqirqak7gcimqp9l5y0hgyi2c1n6rdv9wxyaxl"
+    }
+  },
+  "version": 3
+}

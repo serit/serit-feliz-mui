@@ -7,7 +7,7 @@ open Fable.Core.JsInterop
 open Feliz
 
 [<AutoOpen; EditorBrowsable(EditorBrowsableState.Never)>]
-module themeOverrides =
+module rec themeOverrides =
 
   module theme =
 
