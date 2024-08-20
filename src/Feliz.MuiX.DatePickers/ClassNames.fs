@@ -1,4 +1,4 @@
-module Feliz.MaterialUI.X.MuiClasses
+module rec Feliz.MaterialUI.X.MuiClasses
 
 open System.ComponentModel
 open Fable.Core

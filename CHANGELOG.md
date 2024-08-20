@@ -1,6 +1,10 @@
 Changelog
 =========
 
+### 5.13.7-alpha.6 (2024-08-20)
+
+* Fix issue of compilation by Fable >= 4.8.0 [issue #6](https://gitlab.com/serit/fable/serit.feliz.materialui/-/issues/6)
+
 ### 5.13.7-alpha.5 (2024-06-04)
 
 * Add re-exported Portal component.
