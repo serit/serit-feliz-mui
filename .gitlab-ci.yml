@@ -12,6 +12,9 @@ include:
 .dotnet-build:
     tags: []
 
+semantic-release:
+    tags: []
+
 pages:
     image: alpine:latest
     stage: deploy
