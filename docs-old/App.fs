@@ -342,7 +342,7 @@ let AppView model dispatch =
                   ]
                 )
                 prop.children [
-                  // TODO: What is this box?
+                  // TODO: Why is this box here with this weird mixin shenanigans?
                   Mui.box' [ box'.sx (fun t -> t.mixins.toolbar) ]
 
                   MarkdownViewer(Url.pages :: model.CurrentPath @ [ Url.indexMd ])
