@@ -2455,6 +2455,10 @@ module circularProgress =
     static member inline determinate = Interop.mkAttr "variant" "determinate"
     static member inline indeterminate = Interop.mkAttr "variant" "indeterminate"
 
+[<Erase>]
+type clickAwayListener =
+    static member inline children (element: ReactElement) = prop.children element
+    static member inline onClickAway (handler: Event -> unit) = Interop.mkAttr "onClickAway" handler
 
 [<Erase>]
 type collapse =
@@ -7294,6 +7298,8 @@ type popper =
   static member inline children (value: int) = Interop.mkAttr "children" value
   /// Popper render function or node.
   static member inline children (value: float) = Interop.mkAttr "children" value
+  /// Popper render function or node.
+  static member inline children (handler: PopperTransitionProps -> ReactElement) = Interop.mkAttr "children" handler
   /// The component used for the root node. Either a string to use a HTML element or a component.
   static member inline component' (value: string) = Interop.mkAttr "component" value
   /// The component used for the root node. Either a string to use a HTML element or a component.

@@ -12,19 +12,15 @@
     name = "mui";
     nativeBuildInputs = with pkgs; [
       # fsautocomplete
-      dotnetCorePackages.sdk_8_0_3xx
+      dotnet-sdk_8
       nodejs_20
       pnpm
       npins
     ];
 
-    DOTNET_ROOT = "${pkgs.dotnetCorePackages.sdk_8_0_3xx}";
+    DOTNET_ROOT = "${pkgs.dotnet-sdk_8}";
     DOTNET_CLI_TELEMETRY_OPTOUT = "true";
-    VITE_PLUGIN_FABLE_DEBUG=0;
-
-    shellHook = ''
-      set -a; source .env; set +a
-    '';
+    VITE_PLUGIN_FABLE_DEBUG = 0;
   };
 }
 

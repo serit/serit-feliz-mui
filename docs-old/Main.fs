@@ -16,7 +16,7 @@ open Browser.Dom
 
 // This is a tweak to get rid of errors during react-markdown rendering.
 // Taken from: https://github.com/remarkjs/react-markdown/issues/339#issuecomment-653396337
-window.Item("process") <- {|cwd = fun () -> ""|}
+window.Item("process") <- {| cwd = fun () -> "" |}
 
 Program.mkSimple App.init App.update App.AppView
 |> Program.withReactBatched "feliz-app"

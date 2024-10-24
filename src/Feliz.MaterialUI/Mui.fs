@@ -137,6 +137,10 @@ type Mui =
 
   static member inline circularProgress props = createElement (import "CircularProgress" "@mui/material") props
 
+  static member inline clickAwayListener props = createElement (import "ClickAwayListener" "@mui/base/ClickAwayListener") props
+
+  static member inline clickAwayListener children = createElement (import "ClickAwayListener" "@mui/base/ClickAwayListener") [ clickAwayListener.children children ]
+
   static member inline collapse props = createElement (import "Collapse" "@mui/material") props
 
   static member inline collapse (children: #seq<ReactElement>) = createElement (import "Collapse" "@mui/material") [ collapse.children (children :> seq<ReactElement>) ]
