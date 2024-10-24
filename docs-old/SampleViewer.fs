@@ -28,177 +28,177 @@ type ErrorMessage = string
 type StatusCode = int
 
 type State =
-    | Initial
-    | Loading
-    | Loaded of Result<(string -> Sample) * CodeBlock * Path, ErrorMessage>
+  | Initial
+  | Loading
+  | Loaded of Result<(string -> Sample) * CodeBlock * Path, ErrorMessage>
 
 type Msg =
-    | StartLoad of path: Path
-    | LoadCompleted of Result<(string -> Sample) * CodeBlock * Path, ErrorMessage>
+  | StartLoad of path: Path
+  | LoadCompleted of Result<(string -> Sample) * CodeBlock * Path, ErrorMessage>
 
 let init path = Initial, Cmd.ofMsg (StartLoad path)
 
 let update (msg: Msg) (state: State) =
-    match msg with
-    | StartLoad path ->
-        let url = path |> String.concat "/"
+  match msg with
+  | LoadCompleted res -> Loaded res, Cmd.none
+  | StartLoad path ->
+    let url = path |> String.concat "/"
 
-        let loadSource () =
-            async {
-                let! statusCode, responseText = Http.get url
+    let loadSource () =
+      async {
+        let! statusCode, responseText = Http.get url
 
-                if statusCode = 200 then
-                    let codeBlock = $"```fsharp\n%s{responseText}\n```"
-                    let sampleName = responseText.Split('\n').[0].Trim().Substring (7)
+        if statusCode = 200 then
+          let codeBlock = $"```fsharp\n%s{responseText}\n```"
+          let sampleName = responseText.Split('\n').[0].Trim().Substring(7)
 
-                    let sample =
-                        samples.TryFind sampleName
-                        |> Option.defaultWith (fun () _ ->
-                            Mui.typography [
-                                typography.sx (fun t -> [style.color t.palette.error.main])
-                                typography.paragraph true
-                                typography.children $"Sample not found: '%s{sampleName}'"
-                            ]
-                        )
+          let sample =
+            samples
+            |> Map.tryFind sampleName
+            |> Option.defaultWith (fun () _ ->
+              Mui.typography [
+                typography.sx (fun t -> [ style.color t.palette.error.main ])
+                typography.paragraph true
+                typography.children $"Sample not found: '%s{sampleName}'"
+              ]
+            )
 
-                    return Ok (sample, codeBlock, path)
-                else
-                    return Error $"Failed with status %i{statusCode} when loading %s{url}"
-            }
+          return Ok(sample, codeBlock, path)
+        else
+          return Error $"Failed with status %i{statusCode} when loading %s{url}"
+      }
 
-        Loading, Cmd.OfAsync.perform loadSource () LoadCompleted
+    Loading, Cmd.OfAsync.perform loadSource () LoadCompleted
 
-    | LoadCompleted res -> Loaded res, Cmd.none
-
-type DemoProps = {|GetSample: string -> Sample; MarkdownCodeBlock: string; Path: string list|}
+type DemoProps = {| GetSample: string -> Sample; MarkdownCodeBlock: string; Path: string list |}
 
 [<ReactMemoComponent>]
-let Demo (getSample: string -> Sample) (markdownCodeBlock: string) (path: string list) = //(props: DemoProps) =
-    //let c = useDemoStyles ()
-    let isExpanded, setIsExpanded = React.useState false
-    let sampleKey, updateSampleKey = React.useStateWithUpdater 0
+let private Demo (getSample: string -> Sample) (markdownCodeBlock: string) (path: string list) = //(props: DemoProps) =
+  //let c = useDemoStyles ()
+  let isExpanded, setIsExpanded = React.useState false
+  let sampleKey, updateSampleKey = React.useStateWithUpdater 0
 
-    let theme = Styles.useTheme ()
+  let theme = Styles.useTheme ()
 
-    let bgColor =
-        React.useMemo (
-            (fun () ->
-                if theme.palette.mode = PaletteType.Light then
-                    theme.palette.grey.``100``
-                else
-                    theme.palette.grey.A700
-            ),
-            [|
-                theme.palette.mode
-                theme.palette.grey
-            |]
-        )
+  let bgColor =
+    React.useMemo (
+      (fun () ->
+        if theme.palette.mode = PaletteType.Light then
+          theme.palette.grey.``100``
+        else
+          theme.palette.grey.A700
+      ),
+      [|
+        theme.palette.mode
+        theme.palette.grey
+      |]
+    )
 
-    let sample =
-        React.useMemo ((fun () -> getSample (string sampleKey)), [|string sampleKey|])
+  let sample =
+    React.useMemo ((fun () -> getSample (string sampleKey)), [| string sampleKey |])
 
-    Html.div [
+  Html.div [
 
-        // Sample
-        Mui.paper [
-            paper.sx [
-                style.padding (theme.spacing 3)
-                style.backgroundColor bgColor
+    // Sample
+    Mui.paper [
+      paper.sx [
+        style.padding (theme.spacing 3)
+        style.backgroundColor bgColor
+      ]
+      prop.children [
+        Mui.tooltip [
+          tooltip.title ("Reset sample")
+          tooltip.children (
+            Mui.iconButton [
+              iconButton.sx [
+                style.floatStyle.right
+                style.marginTop (-theme.spacing 2)
+                style.marginRight (-theme.spacing 2)
+              ]
+              button.children (Feliz.MaterialUI.Icons.undoIcon [])
+              prop.onClick (fun _ -> updateSampleKey (fun k -> k + 1))
             ]
-            prop.children [
-                Mui.tooltip [
-                    tooltip.title ("Reset sample")
-                    tooltip.children (
-                        Mui.iconButton [
-                            iconButton.sx [
-                                style.floatStyle.right
-                                style.marginTop (-theme.spacing 2)
-                                style.marginRight (-theme.spacing 2)
-                            ]
-                            button.children (Feliz.MaterialUI.Icons.undoIcon [])
-                            prop.onClick (fun _ -> updateSampleKey (fun k -> k + 1))
-                        ]
-                    )
-                ]
-                sample
-            ]
-            paper.elevation 0
+          )
         ]
-
-        Mui.grid [
-            grid.container
-            grid.sx [
-                style.justifyContent.flexEnd
-                style.flexDirection.row
-            ]
-            grid.children [
-                // Code button
-                Mui.tooltip [
-                    tooltip.title (if isExpanded then "Hide code" else "Show code")
-                    tooltip.children (
-                        Mui.iconButton [
-                            prop.onClick (fun _ -> setIsExpanded (not isExpanded))
-                            iconButton.color.inherit'
-                            iconButton.children (Feliz.MaterialUI.Icons.codeIcon [])
-                        ]
-                    )
-                ]
-
-                // Gitlab button
-                Mui.tooltip [
-                    tooltip.title "View the source on Gitlab"
-                    tooltip.children (
-                        Mui.iconButton [
-                            prop.href (
-                                Constants.SourceRepoDocsAppArticleDirEditUrl
-                                + (String.concat "/" path)
-                            )
-                            iconButton.component' "a"
-                            iconButton.color.inherit'
-                            iconButton.children (Feliz.MaterialUI.Icons.gitHubIcon [])
-                        ]
-                    )
-                ]
-            ]
-        ]
-
-        // Code
-        Mui.collapse [
-            collapse.in' isExpanded
-            collapse.sx [
-                style.display.block
-                style.inner ("&" + MuiClasses.collapse.wrapperInner) [style.backgroundColor bgColor]
-            ]
-            collapse.children [
-                Markdown.markdown [
-                    markdown.source markdownCodeBlock
-                    markdown.escapeHtml false
-                    markdown.renderers [
-                        markdown.renderers.code (fun props -> CommonViews.Code props.language props.value)
-                    ]
-                ]
-            ]
-        ]
+        sample
+      ]
+      paper.elevation 0
     ]
+
+    Mui.grid [
+      grid.container
+      grid.sx [
+        style.justifyContent.flexEnd
+        style.flexDirection.row
+      ]
+      grid.children [
+        // Code button
+        Mui.tooltip [
+          tooltip.title (if isExpanded then "Hide code" else "Show code")
+          tooltip.children (
+            Mui.iconButton [
+              prop.onClick (fun _ -> setIsExpanded (not isExpanded))
+              iconButton.color.inherit'
+              iconButton.children (Feliz.MaterialUI.Icons.codeIcon [])
+            ]
+          )
+        ]
+
+        // Gitlab button
+        Mui.tooltip [
+          tooltip.title "View the source on Gitlab"
+          tooltip.children (
+            Mui.iconButton [
+              prop.href (
+                Constants.SourceRepoDocsAppArticleDirEditUrl
+                + (String.concat "/" path)
+              )
+              iconButton.component' "a"
+              iconButton.color.inherit'
+              iconButton.children (Feliz.MaterialUI.Icons.circleIcon [])
+            ]
+          )
+        ]
+      ]
+    ]
+
+    // Code
+    Mui.collapse [
+      collapse.in' isExpanded
+      collapse.sx [
+        style.display.block
+        style.inner ("&" + MuiClasses.collapse.wrapperInner) [ style.backgroundColor bgColor ]
+      ]
+      collapse.children [
+        Markdown.markdown [
+          markdown.source markdownCodeBlock
+          markdown.escapeHtml false
+          markdown.renderers [
+            markdown.renderers.code (fun props -> CommonViews.Code props.language props.value)
+          ]
+        ]
+      ]
+    ]
+  ]
 
 [<ReactComponent>]
 let SampleViewer path =
-    let state, dispatch = React.useElmish ((init path), update, [|!!path|])
+  let state, dispatch = React.useElmish ((init path), update, [| box path |])
 
-    match state with
-    | Initial -> Html.none
-    | Loading ->
-        React.fragment [
-            Mui.skeleton [
-                skeleton.variant.rectangular
-                skeleton.height 400
-            ]
-        ]
-    | Loaded (Ok (getSample, codeBlock, path)) -> Demo getSample codeBlock path
+  match state with
+  | Initial -> Html.none
+  | Loading ->
+    React.fragment [
+      Mui.skeleton [
+        skeleton.variant.rectangular
+        skeleton.height 400
+      ]
+    ]
+  | Loaded(Ok(getSample, codeBlock, path)) -> Demo getSample codeBlock path
 
-    | Loaded (Error errorMsg) ->
-        Mui.typography [
-            typography.sx (fun t -> [style.color t.palette.error.main])
-            typography.paragraph true
-            typography.children errorMsg
-        ]
+  | Loaded(Error errorMsg) ->
+    Mui.typography [
+      typography.sx (fun t -> [ style.color t.palette.error.main ])
+      typography.paragraph true
+      typography.children errorMsg
+    ]
