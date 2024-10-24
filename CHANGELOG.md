@@ -1,6 +1,10 @@
 Changelog
 =========
 
+### 5.13.7-alpha.8 (2024-10-24)
+
+* Format code .... :((((
+
 ### 5.13.7-alpha.7 (2024-10-24)
 
 * Add Mui ClickAwayListener ([0eb6f9c](https://gitlab.com/serit/fable/serit.feliz.materialui/-/commit/0eb6f9c534d0ecd03609205817479acf0688cc9a))
