@@ -7,7 +7,10 @@ Changelog
 * Add npm dependency @mui/base for ClickAwayListener
 * Rename Docs.fsproj -> OldDocs.fsproj
     * Are we creating a new project any time soon?
+* Update .editorconfig
+    * Two spaces
 * Bump .NET SDK version 8.0.303 -> 8.0.403
+* Bump Fable 4.19.3 -> 4.22.0
 
 ### 5.13.7-alpha.6 (2024-08-20)
 
