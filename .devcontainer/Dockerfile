@@ -1,6 +1,6 @@
 FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine
 
-ENV PNPM_VERSION "8.15.6"
+ENV PNPM_VERSION "9.12.2"
 
 # Install 7zip, git, nodejs, curl, bash and process tools
 RUN apk add --no-cache git nodejs p7zip procps libgdiplus curl bash coreutils jq
