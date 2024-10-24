@@ -8,8 +8,6 @@ Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Feliz.MaterialUI.Icons", "s
 EndProject
 Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Feliz.MuiX.DatePickers", "src\Feliz.MuiX.DatePickers\Feliz.MuiX.DatePickers.fsproj", "{D24E2642-A52A-4257-B8E2-6A2A2F75A92B}"
 EndProject
-Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Docs", "docs-old\Docs.fsproj", "{90ADAFE6-5D51-4416-A6EF-1C2A4A8B7176}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution items", "Solution items", "{F67B8738-A1B5-4D2D-B5AC-50E1E49E31FA}"
 	ProjectSection(SolutionItems) = preProject
 		Dockerfile = Dockerfile
@@ -25,6 +23,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution items", "Solution 
 		vite.config.js = vite.config.js
 		package.json = package.json
 	EndProjectSection
+EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "OldDocs", "docs-old\OldDocs.fsproj", "{E4A2919C-664A-4F44-A292-BEF061EAA438}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -47,9 +47,9 @@ Global
 		{D24E2642-A52A-4257-B8E2-6A2A2F75A92B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D24E2642-A52A-4257-B8E2-6A2A2F75A92B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D24E2642-A52A-4257-B8E2-6A2A2F75A92B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{90ADAFE6-5D51-4416-A6EF-1C2A4A8B7176}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{90ADAFE6-5D51-4416-A6EF-1C2A4A8B7176}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{90ADAFE6-5D51-4416-A6EF-1C2A4A8B7176}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{90ADAFE6-5D51-4416-A6EF-1C2A4A8B7176}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E4A2919C-664A-4F44-A292-BEF061EAA438}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E4A2919C-664A-4F44-A292-BEF061EAA438}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E4A2919C-664A-4F44-A292-BEF061EAA438}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E4A2919C-664A-4F44-A292-BEF061EAA438}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

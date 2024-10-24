@@ -34,5 +34,6 @@
     <PackageReference Include="Feliz.Markdown" />
     <PackageReference Include="Feliz.Router" />
     <PackageReference Include="Feliz.UseElmish" />
+    <PackageReference Update="FSharp.Core" />
   </ItemGroup>
 </Project>
