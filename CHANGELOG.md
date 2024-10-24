@@ -1,6 +1,14 @@
 Changelog
 =========
 
+### 5.13.7-alpha.7 (2024-10-24)
+
+* Add Mui ClickAwayListener ([0eb6f9c](https://gitlab.com/serit/fable/serit.feliz.materialui/-/commit/0eb6f9c534d0ecd03609205817479acf0688cc9a))
+* Add npm dependency @mui/base for ClickAwayListener
+* Rename Docs.fsproj -> OldDocs.fsproj
+    * Are we creating a new project any time soon?
+* Bump .NET SDK version 8.0.303 -> 8.0.403
+
 ### 5.13.7-alpha.6 (2024-08-20)
 
 * Fix issue of compilation by Fable >= 4.8.0 [issue #6](https://gitlab.com/serit/fable/serit.feliz.materialui/-/issues/6)
