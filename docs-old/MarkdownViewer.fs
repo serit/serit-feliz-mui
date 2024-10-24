@@ -171,6 +171,7 @@ let MarkdownLoaderView (state: State) dispatch =
 // TODO(simkir): Why is this a memo component?
 [<ReactMemoComponent>]
 let MarkdownViewer path =
-  let state, dispatch = React.useElmish ((fun () -> init path), update, [| box path |])
+  let state, dispatch =
+    React.useElmish ((fun () -> init path), update, [| box path |])
 
   MarkdownLoaderView state dispatch

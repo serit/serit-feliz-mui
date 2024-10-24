@@ -14,17 +14,13 @@ let ClickAwayListener (key: string) =
   let isOpen = anchor.IsSome
   let id = if isOpen then "popper-test" else null
 
-  let handleClickAway ev =
-    setAnchor None
+  let handleClickAway ev = setAnchor None
 
   Html.div [
     Mui.button [
       prop.onClick (fun ev ->
-        let elem : Types.HTMLElement = unbox ev.currentTarget
-        if isOpen then
-          setAnchor None
-        else
-          setAnchor (Some elem)
+        let elem: Types.HTMLElement = unbox ev.currentTarget
+        if isOpen then setAnchor None else setAnchor (Some elem)
       )
       button.variant.contained
       button.children "Popper test"
@@ -45,9 +41,7 @@ let ClickAwayListener (key: string) =
                   clickAwayListener.onClickAway handleClickAway
                   clickAwayListener.children (
                     Mui.typography [
-                      typography.sx [
-                        style.custom("p", 1)
-                      ]
+                      typography.sx [ style.custom ("p", 1) ]
                       typography.children "This a popper test"
                     ]
                   )
