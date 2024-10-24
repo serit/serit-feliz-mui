@@ -3,8 +3,8 @@
     "nixpkgs": {
       "type": "Channel",
       "name": "nixpkgs-unstable",
-      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-24.11pre669261.f02fa2f654c7/nixexprs.tar.xz",
-      "hash": "1l4pbqkdxjrsw4fqirqak7gcimqp9l5y0hgyi2c1n6rdv9wxyaxl"
+      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-24.11pre696114.dfffb2e7a52d/nixexprs.tar.xz",
+      "hash": "15dj4hcx5wqcnxwfhh1gx2rpcwyip794bkmv0vpz4f01hibr7wd2"
     }
   },
   "version": 3
